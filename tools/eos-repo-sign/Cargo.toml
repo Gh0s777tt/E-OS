@@ -12,6 +12,9 @@ license = "MIT"
 
 [dependencies]
 ml-dsa = { version = "0.1", features = ["alloc"] }
-ed25519-dalek = { version = "2", features = ["rand_core"] }
-rand_core = { version = "0.6", features = ["getrandom"] }
-signature = "2"
+# 3.x, not 2.x: 2.x pins curve25519-dalek 4, whose AVX-512 backend miscomputes scalar
+# multiplication (RUSTSEC-2026-0620, fixed in 5.1). `rand_core` + `digest` turn on
+# `impl Generate for SigningKey`, so keygen draws the ed25519 key from the same OS RNG path
+# as the ML-DSA one; rand_core 0.6's `OsRng` no longer exists in the 0.10 line (U-249).
+ed25519-dalek = { version = "3", features = ["rand_core", "digest"] }
+signature = "3"

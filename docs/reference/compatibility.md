@@ -225,7 +225,7 @@ prawdy. Jedyna gałąź, gdzie jest odwrotnie (26/26 z `gitlab.com/e-os`), to
 | Edition | `2021` (korzeń ma `2024`) | `Cargo.toml:4` vs korzeń `Cargo.toml:5` |
 | Workspace | **własny** — nie należy do workspace'u cookbooka | `[workspace]` w linii 11 |
 | Zależności gitowe | **zero** | `grep -c 'source = "git' tools/eos-repo-sign/Cargo.lock` → `0` |
-| Zależności | `ml-dsa 0.1`, `ed25519-dalek 2`, `rand_core 0.6`, `signature 2` | linie 14–17 |
+| Zależności | `ml-dsa 0.1`, `ed25519-dalek 3` (cechy `rand_core`, `digest`), `signature 3`; od U-249 bez bezpośredniego `rand_core` | linie 14–20 |
 
 Bo nie ma tu żadnego `git+`, `--locked` kupuje co innego niż w korzeniu: **nie** egzekwowanie
 pinów (nie ma czego), tylko powtarzalność — semver-kompatybilny bump nie wejdzie nieprzejrzany.
