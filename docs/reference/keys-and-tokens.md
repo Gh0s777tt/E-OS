@@ -171,6 +171,10 @@ nieprawdziwe po zmierzeniu:
 
 ### Warstwa 2 — kopia zapasowa klucza pakietów
 
+> **2026-12-27:** klucz opisany niżej i jego kopia z Maca przepadły; klucz pakietów jest nowy
+> (`5f8a578a…`). Operator trzyma go w `~/eos-keys/id_ed25519.toml` w maszynie `EOS-Build`, a kopię
+> w pliku zaszyfrowanym hasłem. Polecenia niżej opisują poprzednie środowisko.
+
 Klucz żyje **wewnątrz maszyny podmana**, nie w katalogu projektu, i kontener go **nie
 przeczyta** (mapowanie `userns` daje `EACCES` mimo `uid=0` — to nie uszkodzenie). Dlatego
 kopię robi się przez `podman machine ssh`, i **robi ją człowiek** — materiał klucza nie
@@ -221,7 +225,7 @@ Mylenie ich kończy się wygenerowaniem niewłaściwego albo nadpisaniem działa
 
 ### Warstwa 4 — sytuacja wymaga decyzji
 
-Klucz publiczny `keys/eos-release.pub` (minisign `8A627C8113176141` (zrotowany z `DCEC85BA6057ED4A`)) jest **zacommitowany w
+Klucz publiczny `keys/eos-release.pub` (minisign `3238A322E0055DA1`, od 2026-12-27; wcześniej `8A627C8113176141` i `DCEC85BA6057ED4A`) jest **zacommitowany w
 repozytorium**, a `docs/getting-started/install.md` i `docs/security/hardening.md` **instruują użytkowników**, żeby nim
 weryfikowali pobrane pliki.
 
@@ -233,7 +237,10 @@ weryfikowali pobrane pliki.
 > **co** trafiło, to ten sam błąd, który §20.6 każe wyłapywać u siebie. Konsekwencja jest
 > dobra: rotacja **nie wymaga przebudowy obrazu ani przeobrazowania klientów**.
 
-Połowy prywatnej nikt nie posiada. Wynikają z tego dwie rzeczy, i obie są prawdziwe naraz:
+> **Stan od 2026-12-27:** operator wygenerował nową parę i ma jej połowę prywatną. Poniższy opis
+> dotyczy sytuacji sprzed rotacji i zostaje jako uzasadnienie.
+
+Połowy prywatnej nikt nie posiadał. Wynikały z tego dwie rzeczy, i obie były prawdziwe naraz:
 
 * **Nic się nie psuje po cichu.** `scripts/make-release.sh` **zawodzi bezpiecznie**: bez
   `MINISIGN_SECRET_KEY` odmawia złożenia wydania, zamiast wypuścić niepodpisane. Niepodpisane

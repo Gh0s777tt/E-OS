@@ -9,7 +9,10 @@ Release checksums (`SHA256SUMS`) are signed with
 [minisign](https://jedisct1.github.io/minisign/).
 
 **Public key:** [`eos-release.pub`](eos-release.pub)
-(`RWRK7VdguoXs3DzsgMNdzZg1tpSCIrl6WtFw+QvbSJtauj4OvkiuFM4V`)
+(`RWShXQXgIqM4MtRROH3LmWarS7EbtlA/Heiu2pcSWWNVIfOBevmvE0yJ`, id `3238A322E0055DA1`)
+
+Retired minisign and index public keys are kept in [`wycofane/`](wycofane/) so that what they signed can still be
+verified; the table in [Rotation of 2026-12-27](#rotation-of-2026-12-27) says which is which.
 
 `SHA256SUMS` + `SHA256SUMS.minisig` are **release assets** — produced per-release
 by `scripts/make-release.sh` over the actual built images and attached to the
@@ -133,6 +136,27 @@ disabled account-wide (see `ROADMAP.md`, R-004). Signing runs locally via the
 scripts above until the release + signing jobs move to GitLab CI (with the secret
 supplied as a masked/protected CI *file* variable). Rotate to a password-protected
 key for production releases.
+
+## Rotation of 2026-12-27
+
+The private halves of all three E-OS keys below were **lost** with the machines that held them (no
+copy was found on the operator's drives). No compromise is known. The operator generated
+replacements and an encrypted backup. This is handled as loss, so signatures made by
+the retired keys stay meaningful, but nothing new can be signed with them.
+
+| Key | Current | Retired |
+|---|---|---|
+| Release checksums (minisign) | `3238A322E0055DA1` | `8A627C8113176141`, `DCEC85BA6057ED4A` |
+| Package index (hybrid, ed25519 half) | `a31b14b9…dbf16f` | `719dd886…b5cc9b` |
+| Packages (pkgar) | `5f8a578a…68ca08` | `abf34ee5b1a40c63357bea86e514aa59a33e7edb2d751649d39b5e5860a0bff3` |
+
+The retired pkgar public key is written out here instead of being kept as a file: the secret scanner
+flags any other file with a `pkey` field, and this table does not need an exception from it.
+
+**Until the index is re-signed and published with the new key, an image built from this tree
+refuses the live aarch64 index**, which still carries the old signature. Fail-closed is the intended
+behaviour. Once the new index is live, images that pinned the old key refuse it in turn and must be
+re-imaged; there is no on-device rotation (`R-711`). No tagged release (`v0.1.0`, `v0.2.0`) pins it.
 
 ## Jedno polecenie (`U-184`)
 

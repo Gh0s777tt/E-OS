@@ -77,10 +77,10 @@ it says so.
 
 | # | Key | Public half | Private half | Rotatable? |
 |---|---|---|---|---|
-| 1 | Commit/tag signing | `allowed_signers`, git config (`gpg.format = ssh`) | `~/.ssh/` on the build Mac | Yes — cheap |
-| 2 | Per-package pkgar ed25519 | `keys/eos-pkg-signing.pub.toml` in this repo. **Not pinned on the client** — see the note below | `build/id_ed25519.toml` inside the `eos-work` podman volume; verified byte-identical copy at `~/.eos-keys/eos-pkg-signing.secret.toml` (`U-216`) | Yes — expensive, see §6.2 |
-| 3 | Repo-manifest hybrid ed25519 + ML-DSA-65 | `keys/eos-repo-sign.pub.toml` (4075 B), pinned **inline** into `config/{aarch64,x86_64}/eos.toml` and shipped at `/etc/pkg/eos-repo-sign.pub.toml` | operator store, off-repo, off the project volume | **No** — see §6.3 |
-| 4 | Release checksums (minisign) | `keys/eos-release.pub`, fingerprint `8A627C8113176141` | `~/klucze-eos/eos-release.key` (path is the operator's choice) | Yes — cheapest of all, done once already |
+| 1 | Commit/tag signing | `allowed_signers`, git config (`gpg.format = ssh`) | `~/.ssh/` in the operator's `EOS-Build` VM (new key since 2026-12-27; the old one is lost) | Yes — cheap |
+| 2 | Per-package pkgar ed25519 | `keys/eos-pkg-signing.pub.toml` in this repo. **Not pinned on the client** — see the note below | `~/eos-keys/id_ed25519.toml` in `EOS-Build` (rotated 2026-12-27 after loss); a signing build needs it copied to `build/id_ed25519.toml` in the `eos-work` volume | Yes — expensive, see §6.2 |
+| 3 | Repo-manifest hybrid ed25519 + ML-DSA-65 | `keys/eos-repo-sign.pub.toml` (4075 B), pinned **inline** into `config/{aarch64,x86_64}/eos.toml` and shipped at `/etc/pkg/eos-repo-sign.pub.toml` | `~/eos-keys/eos-repo-sign.secret.toml` in `EOS-Build` (rotated 2026-12-27 after loss) | **No** — see §6.3 |
+| 4 | Release checksums (minisign) | `keys/eos-release.pub`, fingerprint `3238A322E0055DA1` | `~/eos-keys/eos-release.key` in `EOS-Build` (path is the operator's choice) | Yes — cheapest of all, done twice already |
 | 5 | Secure Boot MOK (`CN=E-OS Secure Boot`, `-days 3650` — so ~2036) | enrolled in each user's firmware | `build/sb-signing/mok.key` in `eos-work` during a signing build; operator copy via `EOS_SB_KEY` | Yes — needs user re-enrolment |
 | 6 | Boot verification (kernel + initfs) | `boot.pub.bin` compiled into the bootloader | `build/boot-signing/` in `eos-work`; operator copy via `EOS_BOOT_KEY` | Yes — needs an image rebuild |
 
@@ -496,6 +496,9 @@ The cheap one, and there is a worked example: it was rotated at `U-205` from fin
 `keys/wycofane/eos-release-DCEC85BA6057ED4A.pub` rather than deleted, so signatures made
 before the rotation can still be checked. Repeat that shape.
 
+It was rotated a second time on 2026-12-27, to `3238A322E0055DA1`, because the private half was lost;
+`8A627C8113176141` is retired in the same directory.
+
 It is cheap for one measured reason: the key is **not in the image**. An earlier version of
 `docs/reference/keys-and-tokens.md` claimed it was, on the strength of two `grep` hits that both turned out to
 concern `/usr/share/eos/eos-release`, the release *identifier*. A probe of a running image
@@ -511,7 +514,7 @@ a release re-covers its bill of materials.
 
 ```sh
 mkdir -p keys/wycofane
-git mv keys/eos-release.pub keys/wycofane/eos-release-8A627C8113176141.pub
+git mv keys/eos-release.pub keys/wycofane/eos-release-3238A322E0055DA1.pub
 minisign -G -p keys/eos-release.pub -s ~/klucze-eos/eos-release.key
 chmod 600 ~/klucze-eos/eos-release.key
 VERSION=<version> MINISIGN_SECRET_KEY=~/klucze-eos/eos-release.key scripts/make-release.sh
