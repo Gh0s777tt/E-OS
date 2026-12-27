@@ -435,3 +435,6 @@ upstream = "https://gitlab.redox-os.org/redox-os/users.git"
 # Fork of the redox_users crate carrying the argon2id default (#27, R-602g).
 # Not pinned in a recipe: consumers take it through [patch.crates-io] by tag.
 pinned_in_recipe = false
+# The fork has no `master`: its work lives on `eos` (tag v0.4.6-eos.1). Without this line
+# eos-mirror-drift.sh and eos-rebase-check.sh read `master` and saw nothing (U-248).
+pinned_branch = "eos"

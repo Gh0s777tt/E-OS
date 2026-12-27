@@ -7,25 +7,89 @@
 #
 # The bar for adding one: say which code path would have to exist for the finding to be
 # reachable, and show that it does not. "Probably fine" is not a reason.
+#
+# `ignoreUntil`, not `effectiveUntil`: osv-scanner 2.7 warns that the first is deprecated, but
+# security.yml pins osv-scanner-action v2.2.3 and nobody has checked that it honours the new
+# name. An expiry one of the two scanners silently drops is a permanent exception, so switch
+# only together with that pin (U-249).
+#
+# 2026-12-13 (U-249): the lru entry (RUSTSEC-2026-0253) is gone, not renewed. ratatui moved, as
+# its review note asked: ratatui-core 0.1.2 takes lru ^0.18 and the lockfile now has 0.18.5.
+#
+# The three entries below share one cause: pkgar-core (pkgar ee2bcb2a, vendored via
+# redox_cookbook) is written against dryoc 0.7.2, which pulls curve25519-dalek 4.1.3. They cover
+# Cargo.lock only. tools/eos-repo-sign/Cargo.lock has neither crate any more.
+#
+# Why updating cannot clear them: the dryoc fixes are in 1.0.0 (0603) and 2.0.1 (0602), and only
+# dryoc 2.x moves to curve25519-dalek 5 (0620; dryoc 1.0.0 still requires ^4.1.3). Upstream pkgar
+# master (8d06c08, 2026-11-17, 47 commits past ee2bcb2a) has reached dryoc 1.x, which still has
+# 0602 and 0620. Moving pkgar is a change to vendored upstream code with its own API churn and
+# would not clear these advisories anyway.
 
 [[IgnoredVulns]]
-id = "RUSTSEC-2026-0253"
-ignoreUntil = 2026-11-30
+id = "RUSTSEC-2026-0602"
+ignoreUntil = 2027-03-31
 reason = """
-lru 0.16.4: use-after-free in LruCache::pop(), reachable only when the Drop implementation of a
-stored KEY panics, which skips detach() and leaves a dangling node in the list.
+dryoc 0.7.2: an Ed25519 secret key is seed || public key, and signing hashes the EMBEDDED public
+key without checking it against the seed. If a key pair whose two halves disagree reaches the
+signer, two signatures over one message leak the private scalar. The advisory names the entry
+points 2.0.1 fixes: SigningKeyPair::from_slices and SigningKeyPair's serde Deserialize.
 
 Not reachable here, checked rather than assumed:
-  - lru is pulled only by ratatui-core 0.1.0 (cargo tree -i lru), which uses exactly one cache:
-    `type Cache = LruCache<(Rect, Layout), (Segments, Spacers)>` (layout/layout.rs:36).
-  - The key type is (Rect, Layout). `grep -rn "impl Drop"` over the whole of ratatui-core/src
-    returns nothing, so neither half of the key has a Drop that can panic.
-  - This is the build tool's terminal UI in the vendored redox_cookbook. It runs on a
-    developer's machine and is not part of the shipped image, so it is not product surface.
+  - dryoc is pulled only by pkgar-core (cargo tree -i dryoc). redox_cookbook never names dryoc
+    (grep -rn dryoc src/ is empty).
+  - pkgar, pkgar-core and pkgar-keys use only the classic API: crypto_sign_keypair,
+    crypto_sign_seed_keypair, crypto_sign_detached, crypto_sign_open, crypto_pwhash,
+    crypto_secretbox_easy / _open_easy. SigningKeyPair appears nowhere in them.
+  - The one signing path, pkgar::create / create_with_flags (called from cook/package.rs and
+    bin/repo_builder.rs), calls SecretKeyFile::public_key() before it signs
+    (pkgar/src/bin.rs:99). That re-derives the pair from the seed and returns None when the
+    stored 64 bytes differ from it (pkgar-keys/src/lib.rs:294-303), and create() then returns
+    an error. A key whose halves disagree is refused, never used to sign.
 
-Cannot be fixed by updating: the advisory is fixed in 0.18.2, and ratatui-core 0.1.0 constrains
-lru to ^0.16 (0.16.4 is the newest that resolves). Clearing it needs a ratatui bump in vendored
-upstream code, which is a deliberate change to make on its own rather than inside a CI commit.
+Review by 2027-03-31: either upstream pkgar is on dryoc >= 2.0.1, or argue this again.
+"""
 
-Review by 2026-11-30: either ratatui has moved, or this exception has to be argued again.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0603"
+ignoreUntil = 2027-03-31
+reason = """
+dryoc 0.7.2: X25519 accepts low-order public keys. The advisory lists the affected functions:
+crypto_scalarmult, crypto_kx_*_session_keys, kx::Session::new_*, crypto_box_*,
+DryocBox::{encrypt,seal,decrypt,unseal}*, PrecalcSecretKey::precalculate, KeyPair::precalculate.
+
+Not reachable here, checked rather than assumed: none of them is called. pkgar, pkgar-core and
+pkgar-keys at ee2bcb2a sign (crypto_sign_*) and encrypt the secret key under a passphrase
+(crypto_pwhash + crypto_secretbox_*). grep for crypto_box, crypto_kx, scalarmult, DryocBox,
+precalc and Session::new over all three returns nothing, and redox_cookbook does not call dryoc
+directly. There is no key exchange anywhere in this graph.
+
+Review by 2027-03-31, together with RUSTSEC-2026-0602.
+"""
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0620"
+ignoreUntil = 2027-03-31
+reason = """
+curve25519-dalek 4.1.3, pulled only by dryoc 0.7.2 under pkgar-core. The AVX-512 backend can
+compute a wrong scalar multiplication with an attacker-chosen point. In 4.0.0-4.1.3 that backend
+is compiled only on nightly (this tree is on nightly-2026-05-24) and picked at run time on CPUs
+with avx512ifma and avx512vl.
+
+Not reachable in a way that changes a verdict, checked rather than assumed:
+  - In dryoc 0.7.2 the only variable-base scalar multiplication is Ed25519 verification,
+    src/classic/crypto_sign_ed25519.rs:253, vartime_double_scalar_mul_basepoint(k, -A, s), where
+    A is the public key the CALLER passes. X25519 there is x-only Montgomery, which the advisory
+    says is unaffected, and signing uses the fixed basepoint table.
+  - pkgar verifies with keys redox_cookbook supplies, never one carried by the package: the
+    pinned upstream key that fetch_repo.rs writes before cook_build.rs:748 calls pkgar::extract,
+    and build/id_ed25519.pub.toml.
+  - The advisory gives the worst case for Ed25519 itself: a VALID signature under an
+    attacker-chosen public key is reported invalid. That is a false rejection, never a false
+    acceptance, so it cannot make a forged package pass.
+  - Also, measured 2026-12-13: the build host, which is also the eos-heavy runner
+    (i7-13645HX), has no avx512ifma in /proc/cpuinfo, so run-time selection picks AVX2, which the
+    advisory says is fine.
+
+Review by 2027-03-31, together with RUSTSEC-2026-0602.
 """

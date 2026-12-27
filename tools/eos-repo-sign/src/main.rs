@@ -18,16 +18,15 @@ use eos_repo_sign::{get, hex_decode, hex_encode, hybrid_ok, parse_kv};
 
 use std::process::exit;
 
+// ed25519-dalek 3 and ml-dsa share signature 3, so one `Signer` import serves both.
 use ed25519_dalek::{
-    Signature as EdSignature, Signer as _, SigningKey as EdSigningKey,
-    VerifyingKey as EdVerifyingKey,
+    Signature as EdSignature, SigningKey as EdSigningKey, VerifyingKey as EdVerifyingKey,
 };
 use ml_dsa::{
     signature::{Keypair as _, Signer as _, Verifier as _},
     EncodedSignature, EncodedVerifyingKey, Generate, MlDsa65, Signature as PqSignature,
     SigningKey as PqSigningKey, VerifyingKey as PqVerifyingKey, B32,
 };
-use rand_core::OsRng;
 
 const SIG_VERSION: u32 = 1;
 
@@ -67,8 +66,10 @@ fn keygen(secret_path: &str, public_path: &str) {
         }
     }
 
-    // ed25519 (classical)
-    let ed_sk = EdSigningKey::generate(&mut OsRng);
+    // ed25519 (classical). Fully qualified: with the `rand_core` feature the inherent
+    // `SigningKey::generate(&mut rng)` would shadow the trait method. Same OS RNG (getrandom)
+    // as the ML-DSA key below.
+    let ed_sk = <EdSigningKey as Generate>::generate();
     let ed_vk = ed_sk.verifying_key();
 
     // ML-DSA-65 (post-quantum). Store the 32-byte seed as the secret so the key

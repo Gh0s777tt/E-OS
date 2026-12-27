@@ -4,7 +4,19 @@
 [advisories]
 version = 2
 yanked = "deny"
-# ignore = []   # add RUSTSEC-ids here only with a justification comment
+# Add RUSTSEC ids here only with a justification. One file serves both runs in verify.sh: the
+# full check of tools/eos-repo-sign and `check advisories` on the vendored workspace.
+#
+# The three below are the vendored workspace's (dryoc 0.7.2 and curve25519-dalek 4.1.3, both
+# under pkgar-core). eos-repo-sign has neither crate (it is on curve25519-dalek 5.1.0), so the
+# ids hide nothing there. The full argument lives in osv-scanner.toml. cargo-deny has no expiry
+# date of its own; the osv-scanner entries expire 2027-03-31 and turn local-gates red then,
+# which is when these get argued again or removed (U-249).
+ignore = [
+    { id = "RUSTSEC-2026-0602", reason = "dryoc via pkgar-core: SigningKeyPair is never used; pkgar::create refuses a key whose halves disagree (osv-scanner.toml)" },
+    { id = "RUSTSEC-2026-0603", reason = "dryoc via pkgar-core: no X25519, crypto_box or kx call anywhere in pkgar or redox_cookbook (osv-scanner.toml)" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via dryoc: only Ed25519 verify with caller-supplied keys; worst case is a false rejection (osv-scanner.toml)" },
+]
 
 [licenses]
 version = 2
