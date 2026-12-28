@@ -7,7 +7,7 @@ owner: Gh0s777tt
 
 # ADR-0002 — Przepisy z forkiem E-OS budują się ze źródła, nie z binarek upstreamu
 
-- **Status:** Przyjęty
+- **Status:** Przyjęty. Odrzucenie `REPO_BINARY=0` globalnie zastąpione przez [ADR-0012](0012-build-everything-from-source.md)
 - **Data:** 2026-08-23
 - **Dowód:** `U-163`, `U-164`, `U-165`, `R-F20`, `scripts/eos-source-rules.sh`, `cookbook.lock`
 

@@ -120,7 +120,22 @@ They download cleanly from `static.redox-os.org`; cooking them explicitly publis
 them to the local repo with a valid state. For aarch64, prefix the cook with
 `ARCH=aarch64`.
 
+## `prefix-fetch: SHA256 MISMATCH` or `libreadline.so` missing on a clean build
+
+Both come from upstream's prebuilt files, which are always the latest build. Since 2026-12-28 the
+tracked `.config` builds the compiler and all packages from source
+([ADR-0012](../adr/0012-build-everything-from-source.md)), so a clean clone does not hit this. If you do, something sets
+`PREFIX_BINARY=1` or `REPO_BINARY=1`: check your environment and the `make` command line.
+
+Do not copy the new checksum into `mk/fetch-sha256.txt`. The newer gcc needs `dl_iterate_phdr`, which
+eos-relibc does not have, and the build then fails later in libgcc.
+
+**A tree that already holds downloaded packages** keeps using them. Clean them once:
+`make CI=1 c.<recipe>` for each affected recipe, or start from an empty build volume.
+
 ## Fresh clone + `REPO_BINARY=1` silently ships UPSTREAM binaries for the pinned forks
+
+> `REPO_BINARY=1` is no longer the default ([ADR-0012](../adr/0012-build-everything-from-source.md)). This applies only if you turn it on.
 
 **Symptom** — the build succeeds, but the image is unbranded and unfixed:
 `strings harddrive.img | grep -c 'eos login:'` → **0**, `'E-OS Bootloader'` → **0**,

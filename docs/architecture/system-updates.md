@@ -297,7 +297,8 @@ Fakt 1: pkgar **gotowany lokalnie** jest nieskompresowany. `cook` woła
 nadpisuje. Czyli dla tych pakietów dziś: `Packaging::Uncompressed`.
 
 **Fakt 1 ma granicę i trzeba ją podać razem z nim, bo inaczej cała ta sekcja obiecuje więcej,
-niż pokrywa.** `.config` ustawia `REPO_BINARY?=1`, więc cookbook **domyślnie pobiera** gotowy
+niż pokrywa.** *(Stan do 2026-12-28; od `ADR-0012` `.config` ustawia `REPO_BINARY?=0` i pakiety
+gotują się w tym drzewie, więc granica dotyczy tylko artefaktów wydanych wcześniej.)* `.config` ustawiał `REPO_BINARY?=1`, więc cookbook **domyślnie pobiera** gotowy
 `<przepis>.pkgar` ze `static.redox-os.org`, a gotuje ze źródła wyłącznie te przepisy, które
 mają w `cookbook.lock` wpis `fsrule = "source"` — dziś **28 z nich** (`CLAUDE.md` §9,
 `ADR-0002`). Opublikowany indeks liczył **85 pakietów** (`U-224`), więc część artefaktów w
@@ -1271,7 +1272,7 @@ Pozycje oznaczone **[NIEZWERYFIKOWANE]**, z jawnym wskazaniem, co trzeba sprawdz
     raz, zamiast dopisywać do każdego wiersza.
 
 12. **[NIEZWERYFIKOWANE] Flaga `Packaging` pakietów pobranych jako binarki upstreamu.**
-    `REPO_BINARY?=1` sprawia, że przepisy spoza 28 pozycji `cookbook.lock` wjeżdżają jako
+    *(Stan do 2026-12-28, zob. `ADR-0012`.)* `REPO_BINARY?=1` sprawiało, że przepisy spoza 28 pozycji `cookbook.lock` wjeżdżają jako
     gotowe `.pkgar` ze `static.redox-os.org` (§2.3). Nie odczytałem nagłówków tych pakietów,
     więc **nie wiem, ile z 85 opublikowanych pakietów jest nieskompresowanych** — a od tego
     zależy, jaką część kanału pokrywa delta z §2.3. **Sprawdzić:** odczyt flagi `Packaging`

@@ -1,6 +1,9 @@
 [source]
 git = "https://gitlab.redox-os.org/redox-os/gcc"
 branch = "redox-13.2.0"
+# Held back on purpose: from 4f29d03 (2026-10-25) this branch needs dl_iterate_phdr and link.h,
+# which eos-relibc does not have. Raise it only together with relibc.
+rev = "92885e26ab78f5bbbcb00bb9056f593629f6d7e2"
 shallow_clone = true
 script = """
 DYNAMIC_INIT

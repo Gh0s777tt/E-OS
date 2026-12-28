@@ -159,7 +159,7 @@ full inventory + rationale in
 
 | Gate | Where | Behaviour |
 |---|---|---|
-| Prebuilt Redox toolchain (gcc/rust/clang archives) | `mk/prefix.mk` + pins in `mk/fetch-sha256.txt` | pin mismatch → **hard fail**; unpinned combo → warning (`EOS_STRICT_FETCH=1` makes it fatal). Re-pin procedure in the manifest header. |
+| Prebuilt Redox toolchain (gcc/rust/clang archives) | `mk/prefix.mk` + pins in `mk/fetch-sha256.txt` | pin mismatch → **hard fail**; unpinned combo → warning (`EOS_STRICT_FETCH=1` makes it fatal). Not used by default since 2026-12-28 (`PREFIX_BINARY=0`, ADR-0012). Re-pin procedure in the manifest header. |
 | Upstream rust-dist tarballs (`PREFIX_USE_UPSTREAM_RUST_COMPILER`) | `mk/prefix.mk` (`verify_rust_dist`) | verified against Rust's published `.sha256` sidecars |
 | Container bootstrap: rustup, sccache, just, cbindgen | `podman/rustinstall.sh` | versioned `rustup-init` + SHA256 pins for both container arches; no `curl \| sh`, nothing piped into `tar` unverified |
 | CI helper binaries: cargo-deny, mdbook, mdbook-mermaid | `.gitlab-ci.yml` | download-verify-extract against pins beside the version vars |

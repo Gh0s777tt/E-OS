@@ -1,7 +1,9 @@
 # This does not build update-mime-database to avoid bringing in C code to Redox
 [source]
-tar = "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.4/shared-mime-info-2.4.tar.gz"
-blake3 = "ad130f2f923ab3d5455c643e6257abf3598339fdd134ad0fac4e5dbbbf070eb9"
+# Tag 2.4. Not a tarball: GitLab generates /-/archive/ files on request, and on 2026-12-28 it served
+# bzip2 instead of gzip under the same URL, so the blake3 of identical content no longer matched.
+git = "https://gitlab.freedesktop.org/xdg/shared-mime-info.git"
+rev = "9a6d6b8e963935f145f3a1ef446552de6996dada"
 
 [build]
 template = "custom"

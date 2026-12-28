@@ -577,8 +577,7 @@ boot()
     echo "Well it looks like you are ready to go!"
     echo "---------------------------------------"
     echo "The file redox/.config was created with PODMAN_BUILD=1."
-    echo "If you need a much quicker installation, run: "
-    echo "  echo REPO_BINARY=1 >> redox/.config"
+    echo "The first build compiles the toolchain and every package from source."
     echo
     echo "Run the following commands to build Redox using Podman:"
     echo

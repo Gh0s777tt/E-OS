@@ -9,21 +9,22 @@ owner: Gh0s777tt
 
 Najważniejsze na tym diagramie jest **rozwidlenie**: cookbook może przepis skompilować albo
 pobrać gotowy pakiet. Wyborem steruje `REPO_BINARY` z pliku `.config`, a wyjątki per przepis
-trzyma `cookbook.lock`. Ten mechanizm sprawił, że kliencka weryfikacja podpisu manifestu
+trzyma `cookbook.lock`. Od 2026-12-28 domyślnie wszystko buduje się ze źródeł
+([ADR-0012](../adr/0012-build-everything-from-source.md)); pobieranie działa tylko po włączeniu `REPO_BINARY=1`. Ten mechanizm sprawił, że kliencka weryfikacja podpisu manifestu
 nie trafiała do obrazu przez wiele wydań (`R-F20`, ADR-0002).
 
 ```mermaid
 flowchart TD
     R["recipes/&lt;kat&gt;/&lt;przepis&gt;/recipe.toml<br/>git + rev"]
-    CFG[".config<br/>REPO_BINARY=1"]
+    CFG[".config<br/>REPO_BINARY=0"]
     LOCK["cookbook.lock<br/>fsrule = source<br/>(śledzony od U-168)"]
 
     R --> DEC{"reguła przepisu"}
-    CFG -- "domyślnie: binary" --> DEC
-    LOCK -- "wyjątek: source" --> DEC
+    CFG -- "domyślnie: source" --> DEC
+    LOCK -- "forki: zawsze source" --> DEC
 
     DEC -- "source" --> FETCH["pobranie rewizji<br/>z lustra GitHuba"]
-    DEC -- "binary" --> DL["pobranie .pkgar<br/>static.redox-os.org"]
+    DEC -- "binary (REPO_BINARY=1)" --> DL["pobranie .pkgar<br/>static.redox-os.org"]
 
     FETCH --> BUILD["kompilacja<br/>target/&lt;arch&gt;/build"]
     BUILD --> STAGE["stage/"]
@@ -38,7 +39,7 @@ flowchart TD
     IMG --> INSTALL["ci-install-smoke.sh<br/>instalacja na drugi dysk"]
 
     classDef warn fill:#3a2a2a,stroke:#c66,color:#fdd;
-    class DL,CFG warn;
+    class DL warn;
 ```
 
 ## Jak rozpoznać, którą drogą poszedł przepis

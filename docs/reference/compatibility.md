@@ -173,7 +173,7 @@ i `:19-20` nazywają obie zmiany: `cookbook.lock` w `U-168`, `.config` w `U-169`
 
 | Plik | Co ustala | Stan zmierzony |
 |---|---|---|
-| `.config` | `REPO_BINARY?=1` — cookbook **domyślnie pobiera gotowy pakiet** zamiast kompilować | `1` |
+| `.config` | `REPO_BINARY?=0` — cookbook kompiluje; do 2026-12-28 było `1`, czyli domyślne pobieranie (`ADR-0012`) | `0` |
 | `cookbook.lock` | wyjątki per przepis: `fsrule = "source"` | 28 wpisów |
 
 Bramka: `scripts/eos-source-rules.sh`, wołana przez kontrolę 6 w `ci-integrity.sh`.
