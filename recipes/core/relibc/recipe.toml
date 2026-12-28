@@ -4,7 +4,7 @@
 # current redox-os/relibc mainline (July). Upstream: https://gitlab.redox-os.org/redox-os/relibc.git
 git = "https://gitlab.com/e-os/eos-relibc.git"
 branch = "eos-july"
-rev = "c9345130e21ea18ad22052bcfcd97ee2197b370c"
+rev = "1dd4bb59ccee57fb93107a50e1a52a9c9af325e2"
 
 [build]
 template = "custom"
