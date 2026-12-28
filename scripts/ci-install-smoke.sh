@@ -139,7 +139,16 @@ trap cleanup EXIT
 cp "$IMG" "$WORK/src.img" || { echo "install-smoke: FAIL (instrument) -- could not copy the source image into $WORK" >&2; exit 2; }
 # 4 GiB blank target. Sparse, so it costs nothing until written, and non-zero-length or
 # the installer's disk_paths() skips it (`if size > 0`).
-dd if=/dev/zero of="$WORK/target.img" bs=1m count=0 seek=4096 2>/dev/null
+# The block size is spelled in BYTES because the two dd's share no suffix: BSD takes `1m`, GNU
+# coreutils rejects it ("invalid number: '1m'") and wants `1M`. With stderr discarded that was
+# silent: no target.img, and QEMU was the one to complain. Measured on Linux 2026-12-28.
+TARGET_BYTES=4294967296
+dd if=/dev/zero of="$WORK/target.img" bs=1048576 count=0 seek=4096 2>"$WORK/dd.err"
+if [ "$(wc -c 2>/dev/null < "$WORK/target.img" | tr -d ' ')" != "$TARGET_BYTES" ]; then
+  echo "install-smoke: FAIL (instrument) -- could not create the 4 GiB blank target in $WORK" >&2
+  sed 's/^/               /' "$WORK/dd.err" >&2
+  exit 2
+fi
 cp "$FW_VARS" "$WORK/vars.fd" || { echo "install-smoke: FAIL (instrument) -- could not copy firmware vars into $WORK" >&2; exit 2; }
 [ -s "$WORK/vars.fd" ] || { echo "install-smoke: FAIL (instrument) -- firmware vars copy is EMPTY; qemu would report 'pflash1 has invalid size 0'" >&2; exit 2; }
 

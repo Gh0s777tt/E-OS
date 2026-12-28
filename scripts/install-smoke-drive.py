@@ -17,6 +17,7 @@ been masking the UART's interrupt line. sendkey is still used for exactly one th
 dismissing the bootloader's video-mode menu, which reads the emulated keyboard rather
 than the serial line.
 """
+import codecs
 import os
 import re
 import socket
@@ -24,6 +25,32 @@ import sys
 import time
 
 ESC = re.compile(r"\x1b\[[0-9;?]*[a-zA-Z]")
+# The start of an escape sequence whose end has not arrived yet.
+ESC_PARTIAL = re.compile(r"\x1b(?:\[[0-9;?]*)?\Z")
+
+
+class SerialText:
+    """Turn raw serial chunks into text with the escape sequences removed.
+
+    recv() cuts the stream wherever it likes. Stripping each chunk on its own leaves both halves
+    of a sequence that was cut in two. MEASURED 2026-12-28 on x86_64: the installer prints the disk
+    path in bold, the closing `ESC[0m` was split, and the driver read the path as
+    `/scheme/disk.pci-0000-00-06.0-nvme/1[0m`. The installer correctly refused that name and the
+    run failed on a healthy image. So an unfinished tail waits for the next chunk; the decoder is
+    incremental for the same reason, because a multi-byte character can be cut too.
+    """
+
+    def __init__(self):
+        self._decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        self._tail = ""
+
+    def feed(self, data):
+        text = self._tail + self._decoder.decode(data)
+        cut = ESC_PARTIAL.search(text)
+        self._tail = text[cut.start():] if cut else ""
+        return ESC.sub("", text[:cut.start()] if cut else text)
+
+
 # CHOSEN BY THE POLICY, NOT BY ME. `eos` was three characters, and the credential policy wired
 # into `passwd` (R-602a/b) has a twelve-character floor, so the old value turns this harness --
 # and with it R-601c -- red. The replacement was not guessed: it was run through the shipped
@@ -67,6 +94,7 @@ def w(seconds):
 class Console:
     def __init__(self, serial_path, budget, logfile):
         self.buf = ""
+        self.text = SerialText()
         self.dead = False
         self.marker = 0
         self.deadline = time.time() + budget
@@ -106,7 +134,7 @@ class Console:
             if not data:          # EOF: qemu exited
                 self.dead = True
                 return
-            text = ESC.sub("", data.decode("utf-8", "replace"))
+            text = self.text.feed(data)
             self.buf += text
             self.log.write(text)
             self.log.flush()
