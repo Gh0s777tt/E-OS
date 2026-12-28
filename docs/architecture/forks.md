@@ -1,7 +1,7 @@
 ---
 title: E-OS forks & vendored components
 status: current
-last-reviewed: 2026-08-30
+last-reviewed: 2026-12-28
 owner: Gh0s777tt
 ---
 
@@ -15,6 +15,10 @@ independent of `gitlab.redox-os.org` availability. Third-party software *ports*
 pop-os, etc.) are **not** vendored — they are upstream projects, not Redox, and
 each recipe still fetches from its own upstream.
 
+The copies of `eos-base`, `eos-relibc` and `eos-userutils` live under
+[`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28. The old copies under
+`Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
+
 Every recipe below pins an exact `rev`, so a fresh clone builds reproducibly
 from our mirrors.
 
@@ -27,9 +31,9 @@ upstream (see [known-issues.md](../reference/known-issues.md), U-033), not a fas
 | Fork | Upstream | E-OS work |
 |---|---|---|
 | [`eos-kernel`](https://github.com/Gh0s777tt/eos-kernel) | redox-os/kernel | aarch64 FEAT_RNG emul, INTx, sched_yield, virtual-timer, INTx-EOI deadlock fix |
-| [`eos-base`](https://github.com/Gh0s777tt/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx |
-| [`eos-relibc`](https://github.com/Gh0s777tt/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix |
-| [`eos-userutils`](https://github.com/Gh0s777tt/eos-userutils) | redox-os/userutils | `eos login:` prompt + first-boot OOBE (R-602) |
+| [`eos-base`](https://github.com/E-ForgeDev/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx |
+| [`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix |
+| [`eos-userutils`](https://github.com/E-ForgeDev/eos-userutils) | redox-os/userutils | `eos login:` prompt + first-boot OOBE (R-602) |
 | [`eos-bootloader`](https://github.com/Gh0s777tt/eos-bootloader) | redox-os/bootloader | red/black theme + banner |
 | [`eos-orbdata`](https://github.com/Gh0s777tt/eos-orbdata) | redox-os/orbdata | greeter, wallpaper, launcher icon |
 | [`eos-redoxfs`](https://github.com/Gh0s777tt/eos-redoxfs) | redox-os/redoxfs | hardware AES-XTS (ARMv8 crypto) for FDE |

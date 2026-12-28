@@ -23,6 +23,10 @@ decyzji „gdzie właściwie", a rozjazd wykryto by dopiero przy budowaniu.
 odczytu**, zasilanym push-mirrorem GitLaba. Przepisy pobierają przypięte rewizje z lustra
 GitHuba, bo to ono jest publicznie dostępne bez uwierzytelnienia.
 
+> **Uzupełnienie, 2026-12-28.** Kopie `eos-base`, `eos-relibc` i `eos-userutils` są pod
+> `E-ForgeDev/*`, pozostałe pod `Gh0s777tt/*`. O adresie decyduje pole `github` w `repos.toml`.
+> Sama decyzja się nie zmienia: GitLab jest źródłem prawdy, GitHub kopią do odczytu.
+
 ## Odrzucone warianty
 
 - **GitHub jako źródło prawdy** — odpada, bo Actions są wyłączone, a CI jest warunkiem

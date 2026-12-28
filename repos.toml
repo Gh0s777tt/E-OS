@@ -1,6 +1,8 @@
 # E-OS ecosystem manifest — SINGLE SOURCE OF TRUTH for the repo list.
 # Consumed by scripts/eos-repos.sh (clone | update | status | pins | mirrors).
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
+# Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28; the
+# per-repo `github` field decides, `github_owner` is only the default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
 [meta]
@@ -22,7 +24,7 @@ pinned_in_recipe = false
 name   = "eos-base"
 role   = "core-critical"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-base.git"
+github = "https://github.com/E-ForgeDev/eos-base.git"
 gitlab = "https://gitlab.com/e-os/eos-base.git"
 upstream = "https://gitlab.redox-os.org/redox-os/base.git"
 pinned_in_recipe = true
@@ -70,7 +72,7 @@ pinned_rev    = "e529d63d6571e52e19f773654d0b1e73e512f794"
 name   = "eos-relibc"
 role   = "core-critical"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-relibc.git"
+github = "https://github.com/E-ForgeDev/eos-relibc.git"
 gitlab = "https://gitlab.com/e-os/eos-relibc.git"
 upstream = "https://gitlab.redox-os.org/redox-os/relibc.git"
 pinned_in_recipe = true
@@ -179,7 +181,7 @@ pinned_rev    = "9d2b11e76be947a16b0950b56a048f7f0fbb7a9c"
 name   = "eos-userutils"
 role   = "core"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-userutils.git"
+github = "https://github.com/E-ForgeDev/eos-userutils.git"
 gitlab = "https://gitlab.com/e-os/eos-userutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/userutils.git"
 pinned_in_recipe = true
