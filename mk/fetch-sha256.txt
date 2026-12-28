@@ -10,6 +10,10 @@
 #   * pin absent              -> loud warning; hard fail only with EOS_STRICT_FETCH=1
 #     (absent-pin combos stay soft so exotic HOST/TARGET combos don't brick)
 #
+# NOT USED BY DEFAULT since 2026-12-28: .config sets PREFIX_BINARY=0 (ADR-0012). The archives upstream
+# serves today do not match these pins, and must not be re-pinned while eos-relibc lacks
+# dl_iterate_phdr -- the newer gcc needs it.
+#
 # These URLs are UNVERSIONED "latest" artifacts: when upstream Redox refreshes
 # the toolchain, the pinned hash goes stale and the build fails LOUDLY. That is
 # working as intended — verify the refresh is legitimate (upstream announcement,

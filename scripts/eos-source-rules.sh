@@ -5,7 +5,7 @@
 # WHY THIS EXISTS (R-F20, U-163/U-164). Two untracked files decide what actually goes into
 # an image, and neither is visible to anyone reading this repository:
 #
-#   .config         sets REPO_BINARY?=1, which makes cookbook's default rule "binary" --
+#   .config         set REPO_BINARY?=1 until 2026-12-28 (ADR-0012), which makes cookbook's default rule "binary" --
 #                   i.e. fetch <recipe>.pkgar from static.redox-os.org rather than compile.
 #   cookbook.lock   carries per-recipe `fsrule = "source"` overrides that opt individual
 #                   recipes back into being built. It is generated, and gitignored.

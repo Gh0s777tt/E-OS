@@ -17,11 +17,12 @@ E-OS uses the Redox build system: a top-level `Makefile` that drives the
 | `ARCH` | `x86_64` | Target architecture |
 | `CONFIG_NAME` | `desktop` | Filesystem config (`config/desktop.toml` — orbital session + COSMIC apps) |
 | `PODMAN_BUILD` | `1` | Build inside a container |
-| `REPO_BINARY` | `1` | Use prebuilt `pkgar` packages (fast); `0` builds from source |
+| `PREFIX_BINARY` | `0` | `0` builds the compiler from source; `1` downloads upstream's, which currently fails its checksum ([ADR-0012](../adr/0012-build-everything-from-source.md)) |
+| `REPO_BINARY` | `0` | `0` builds packages from source; `1` downloads upstream's latest, which do not all fit this image |
 | `CI` | *(unset)* | **Set to `1` to disable the TUI** (required when headless) |
 
 ```bash
-make CI=1 all      # toolchain (cached) → cook packages → assemble image
+make CI=1 all      # toolchain (first run only, slow) → cook packages → assemble image
 make CI=1 r.RECIPE # rebuild a single recipe
 make image         # reassemble harddrive.img from staged packages
 make clean         # remove build artifacts

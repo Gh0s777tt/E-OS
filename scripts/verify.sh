@@ -112,7 +112,7 @@ there maps to exactly one row here:
   test         cargo test  --locked                (both manifests)
   coverage     cargo llvm-cov floor                (E-OS-owned crate only)   [slow]
   integrity    scripts/ci-integrity.sh
-  tar-pins     scripts/eos-check-tar-pins.py       (every tar source in the image closure has a blake3)
+  tar-pins     scripts/eos-check-tar-pins.py       (every source in the image closure is pinned: blake3 or rev)
   hooks        lefthook's hooks are installed in THIS working copy (RH-006)
   release-pack scripts/eos-test-make-release.sh    (make-release.sh packs the install medium, and can refuse)
   gitleaks     gitleaks detect over the full history

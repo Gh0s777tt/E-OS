@@ -523,7 +523,7 @@ eight false claims into a fresh document. Their evidence is in the *Verified* co
 | S-13 | **Tests for `repo_builder.rs` and `cook/package.rs`** | open — the code that writes and signs the index has zero | **High** | Gh0s777tt | 2 d | `G-9` |
 | S-14 | **`osv-scanner` in CI and in `lefthook`** | **partial** — it is a `verify.sh` stage and a GitHub `security.yml` job; it is **not** in `.gitlab-ci.yml` and **not** in `lefthook.yml` | Medium | Gh0s777tt | 1 h | `C-13` |
 | S-15 | **Pin apt versions in the container files** | open — `podman/redox-base-containerfile:18`, `:95`, `redox-toolchain-containerfile:18`, `redox-gdb-containerfile:16` all install without versions | Medium | Gh0s777tt | 2 h | `C-17`, `G-16` |
-| S-16 | **Build a current `git`** | open — the image ships `git 2.13.1` (2017) as a fetched upstream binary | **High** | Gh0s777tt | 4 h | `C-8`, `G-8` |
+| S-16 | **Build a current `git`** | open — the image ships `git 2.13.1` (2017). Since 2026-12-28 it is compiled from the pinned tarball (`ADR-0012`), but the version is unchanged | **High** | Gh0s777tt | 4 h | `C-8`, `G-8` |
 | S-17 | **Repoint 22 recipes from the GitHub mirror to `gitlab.com/e-os`** | **done** — `grep -rl Gh0s777tt recipes/` → **0 files** | Medium | Gh0s777tt | 2 h | `G-10`, `ADR-0001` |
 | S-18 | **One source of product version** | open, and **worse than recorded**: three disagreeing sources, not two — `mk/config.mk:189` `EOS_VERSION?=0.2.0`, `config/{aarch64,x86_64}/eos.toml` `VERSION_ID="0.1.0"`, root `Cargo.toml:3` `version = "0.1.0"`, against signed tag `v0.2.0` | Medium | Gh0s777tt | 1 h | `G-17` |
 | S-19 | **Second maintainer or a written recovery procedure** | open — single-person project, no break-glass path; see also `R-614c` | **High** | operator 🔑 | 1 d | `C-18`, `G-12` |
@@ -2124,7 +2124,7 @@ Two lists that do not overlap at all, and both must survive: **features** refuse
 | SELinux/AppArmor-style MAC | Architecturally wrong for a microkernel. The scheme allowlist is the native equivalent; the effort belongs in per-process scopes (`M-1`, `R-1010`), not in porting an LSM. Audit `02 §4`, and see §12.3 |
 | `orbterm` in the desktop image | Superseded by `cosmic-term`. Explicitly excluded in `config/desktop.toml:26` (`orbterm = "ignore"`) |
 | `eos-sysmon` as a separately shipped application | Consolidated into `eos-control` (`U-095`); the repository remains as history. **`eos-guard` left this row on 2026-09-03:** it ships as E-OS Guard (`PR-002` ✅ — `[packages.eos-guard]` in both configs, `/usr/bin/eos-guard` and launcher `40_eos-guard` proven in a mounted copy of each image) and stays a separate product by Q16; its engine is the basis of §7.3 and of `eos-control`'s Security tab (`PR-004`) |
-| Global `REPO_BINARY=0` | Would compile third-party ports for hours with no security gain. See `ADR-0002`. **Revisit for `git` specifically** (`S-16`) |
+| Global `REPO_BINARY=0` — **refusal superseded 2026-12-28 by `ADR-0012`**: it is now the default | The earlier reason was hours of compiling with no security gain. Upstream's prebuilt files have unversioned URLs and stopped fitting this image, so a clean build failed |
 | DAST | Not meaningful for an operating system image |
 | A separate rescue medium | A second artefact means a second checksum, a second signature and a second thing that goes stale. Rescue is content of *this* medium — `R-614` (`installer.md` §10 item 7) |
 | A network installer | Refused, not deferred: no Wi-Fi exists, and the installer would need a touchpad (no I2C) and a screen reader (needs working audio). §14 |

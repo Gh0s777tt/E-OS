@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every recipe reachable from an image config must pin the blake3 of its tarball.
+"""Every recipe reachable from an image config must pin its source: blake3 for a tarball, rev for git.
 
 WHY. src/cook/fetch.rs warns and continues when a `tar` source carries no `blake3`, and
 src/config.rs installs a default mirror rewrite sending every ftp.gnu.org URL to a third-party
@@ -7,6 +7,10 @@ mirror. Together that means an unpinned tarball is fetched from a host the proje
 relationship with and built without an integrity check. Measured 2026-08-30: exactly one recipe in
 the image closure was in that state -- `mpc`, a dependency of gcc13, the cross-compiler that
 produces every E-OS binary.
+
+GIT. A git source with a branch and no `rev` builds whatever the branch holds that day. Measured
+2026-12-28: a clean build failed in libgcc because the gcc13 branch had moved on, and five more
+recipes in the closure were in the same state.
 
 SCOPE. Only the closure reachable from config/*/eos.toml. Recipes outside it are reported as
 advisory, because an unpinned recipe nobody builds is untidy, not dangerous.
@@ -96,16 +100,27 @@ def recipe_index():
     was read as "not part of the image" there. Collect the failures instead and let the caller
     refuse; a recipe whose manifest cannot be read is not a recipe whose tarball can be judged.
     """
-    out, unreadable = {}, []
+    out, unreadable, wip = {}, [], []
     for base, dirs, files in os.walk(RECIPES):
-        if "wip" in base.split(os.sep) or "recipe.toml" not in files:
+        if "recipe.toml" not in files:
             continue
         path = os.path.join(base, "recipe.toml")
+        if "wip" in base.split(os.sep):
+            wip.append((os.path.basename(base), path))
+            continue
         try:
             with open(path, "rb") as fh:
                 out[os.path.basename(base)] = (path, tomllib.load(fh))
         except Exception as exc:
             unreadable.append((os.path.relpath(path, ROOT), str(exc).splitlines()[0]))
+    # recipes/wip was skipped entirely, yet the image ships recipes from it (bottom, libonig,
+    # libxkbcommon, uutils-procps). Index them too; main() drops the ones no image reaches.
+    for name, path in wip:
+        try:
+            with open(path, "rb") as fh:
+                out.setdefault(name, (path, tomllib.load(fh)))
+        except Exception:
+            out.setdefault(name, (path, None))
     return out, unreadable
 
 
@@ -122,24 +137,34 @@ def main():
     frontier, closure = list(config_closure()), set()
     while frontier:
         name = frontier.pop()
+        if name not in index:
+            name = name.split(".", 1)[0]  # "llvm21.dev" is an output of the recipe llvm21
         if name in closure or name not in index:
             continue
         closure.add(name)
-        _, recipe = index[name]
+        path, recipe = index[name]
+        if recipe is None:
+            print(f"BAD: {os.path.relpath(path, ROOT)} is in the image closure and could not be parsed")
+            return 1
         # Dependencies live in three places depending on the recipe's shape. gcc13 declares them
         # under [build], which the first version of this walker missed entirely — which is how the
         # gate managed to pass while the very recipe it was written for stayed unpinned.
         for section in (recipe, recipe.get("package") or {}, recipe.get("build") or {}):
             if not isinstance(section, dict):
                 continue
-            for key in ("dependencies", "build_dependencies"):
+            for key in ("dependencies", "build_dependencies", "dev-dependencies"):
                 value = section.get(key)
                 if isinstance(value, list):
                     frontier.extend(v.split(":", 1)[-1] for v in value if isinstance(v, str))
 
+    unpinned_git = []
     unpinned_in, unpinned_out = [], []
     for name, (path, recipe) in sorted(index.items()):
+        if name not in closure and (recipe is None or "wip" in path.split(os.sep)):
+            continue
         src = recipe.get("source") or {}
+        if name in closure and src.get("git") and not src.get("rev"):
+            unpinned_git.append((name, os.path.relpath(path, ROOT)))
         has_tar = bool(src.get("tar") or recipe.get("tar"))
         has_b3 = bool(src.get("blake3") or recipe.get("blake3"))
         if has_tar and not has_b3:
@@ -155,9 +180,15 @@ def main():
             print(f"  {name}  ({rel})")
         print("  Fetch the tarball from its canonical host, verify it against the upstream")
         print("  checksum, compute blake3, and add it to the recipe.")
+    if unpinned_git:
+        print(f"BAD: {len(unpinned_git)} recipe(s) in the image closure follow a git branch with no rev:")
+        for name, rel in unpinned_git:
+            print(f"  {name}  ({rel})")
+        print("  Add the full commit the image was last tested with as `rev`.")
+    if unpinned_in or unpinned_git:
         return 1
 
-    print(f"  ok: every recipe in the image closure pins its tarball ({len(closure)} recipes walked)")
+    print(f"  ok: every recipe in the image closure pins its source ({len(closure)} recipes walked)")
     return 0
 
 

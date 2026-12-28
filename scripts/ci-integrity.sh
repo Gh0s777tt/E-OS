@@ -111,7 +111,7 @@ if [ -n "$hits" ]; then
 else ok "no bash-4-only syntax or GNU-only regex in E-OS scripts"; fi
 
 # 6) Every E-OS-forked recipe is pinned to build from its fork (R-F20).
-# .config sets REPO_BINARY=1, which makes cookbook DOWNLOAD <recipe>.pkgar from
+# REPO_BINARY=1 (the .config default until 2026-12-28, ADR-0012) makes cookbook DOWNLOAD <recipe>.pkgar from
 # static.redox-os.org unless cookbook.lock carries an fsrule = "source" exception. Those
 # exceptions were hand-maintained and rotted: 13 of 26 forked recipes had been missed, so
 # pkg-lib's manifest-signature verification -- R-703's client half -- was absent from the
@@ -359,7 +359,7 @@ fi
 # check inside it is written at column 0, as if it were top level.
 
 # 12) Every recipe reachable from an image config -- INCLUDING the toolchain path, which is not
-# reachable from config/*/eos.toml -- must pin the blake3 of its tarball. fetch.rs warns and
+# reachable from config/*/eos.toml -- must pin its source: blake3 for a tarball, rev for git. fetch.rs warns and
 # continues without one, and config.rs rewrites ftp.gnu.org to a third-party mirror, so an unpinned
 # tarball is fetched from a host we have no relationship with and built unverified.
 if command -v python3 >/dev/null 2>&1; then
@@ -367,7 +367,7 @@ if command -v python3 >/dev/null 2>&1; then
     printf '%s\n' "$out" | grep -E '^\s+(ok|advisory):' || true
   else
     printf '%s\n' "$out"
-    bad "a recipe in the image closure fetches a tarball with no blake3"
+    bad "a recipe in the image closure has an unpinned source (tarball without blake3, or git without rev)"
   fi
 else
   cannot "check 12 could not run: python3 is missing -- tar pins are UNKNOWN, not proven present"
