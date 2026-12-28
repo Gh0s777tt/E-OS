@@ -69,7 +69,10 @@ FW_VARS=/opt/homebrew/share/qemu/edk2-arm-vars.fd
 
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 BLANK="$WORK/blank.img"
-dd if=/dev/zero of="$BLANK" bs=1m count=0 seek=4096 2>/dev/null
+# Bytes, not `1m`: GNU dd rejects the BSD suffix. A missing blank disk would make every
+# two-disk row fail to start, which reads exactly like the hang this script measures.
+dd if=/dev/zero of="$BLANK" bs=1048576 count=0 seek=4096 2>/dev/null
+[ -s "$BLANK" ] || { echo "repro-intx: could not create the 4 GiB blank disk in $WORK" >&2; exit 2; }
 
 # Boot once and report whether a login prompt was reached. $1 = label, rest = -device args.
 boot_once() {

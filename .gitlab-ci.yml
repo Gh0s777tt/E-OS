@@ -566,7 +566,9 @@ build-image:
     # /Volumes/EOS-Podman is the external disk that already carries the podman machine (233 GiB
     # free on the same date). If it is not mounted, say so instead of failing later on space.
     - |
-      SMOKE_ROOT="${EOS_SMOKE_ROOT:-/Volumes/EOS-Podman}"
+      # Linux runners have no /Volumes; /var/tmp is on disk there, while /tmp may be RAM.
+      if [ "$(uname -s)" = Darwin ]; then DEFAULT_ROOT=/Volumes/EOS-Podman; else DEFAULT_ROOT=/var/tmp; fi
+      SMOKE_ROOT="${EOS_SMOKE_ROOT:-$DEFAULT_ROOT}"
       if [ ! -d "$SMOKE_ROOT" ]; then
         echo "install-smoke scratch volume '$SMOKE_ROOT' is not mounted" >&2
         echo "  mount it, or set EOS_SMOKE_ROOT to a path with at least 6 GiB free" >&2
@@ -696,7 +698,9 @@ build-image-x86_64:
     # /Volumes/EOS-Podman is the external disk that already carries the podman machine (233 GiB
     # free on the same date). If it is not mounted, say so instead of failing later on space.
     - |
-      SMOKE_ROOT="${EOS_SMOKE_ROOT:-/Volumes/EOS-Podman}"
+      # Linux runners have no /Volumes; /var/tmp is on disk there, while /tmp may be RAM.
+      if [ "$(uname -s)" = Darwin ]; then DEFAULT_ROOT=/Volumes/EOS-Podman; else DEFAULT_ROOT=/var/tmp; fi
+      SMOKE_ROOT="${EOS_SMOKE_ROOT:-$DEFAULT_ROOT}"
       if [ ! -d "$SMOKE_ROOT" ]; then
         echo "install-smoke scratch volume '$SMOKE_ROOT' is not mounted" >&2
         echo "  mount it, or set EOS_SMOKE_ROOT to a path with at least 6 GiB free" >&2

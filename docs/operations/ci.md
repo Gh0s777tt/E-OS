@@ -120,6 +120,9 @@ aarch64 call site is unchanged) and works on both `harddrive.img` and the `redox
 from `make live` — both are raw GPT images. A native x86_64 runner is still worth having
 for speed and for real-hardware coverage, but it is no longer a prerequisite for gating.
 
+**Scratch space for the install test is `EOS_SMOKE_ROOT`**, about 6 GiB. Without it both
+`build-image` jobs use `/Volumes/EOS-Podman` on macOS and `/var/tmp` on Linux.
+
 **Guest RAM is `EOS_SMOKE_MEM`** (MiB, default `2048`), matching `ci-install-smoke.sh`,
 which already read it. It was hard-coded until 2026-09-01, which made a whole class of
 fault invisible to the harness. What the sweep actually exposed was NOT what it first looked
