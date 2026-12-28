@@ -478,15 +478,16 @@ semantic-release:
     - npx --yes -p semantic-release -p @semantic-release/gitlab semantic-release
 
 # ─────────────────  HEAVY: full image build (self-hosted only)  ─────────────
-# Runs ONLY on a runner tagged `eos-heavy` (your Mac, shell executor). The build
+# Runs ONLY on a runner tagged `eos-heavy` (shell executor). The build
 # happens inside the persistent podman container `eosbuild`, whose /work/redox
 # tree already carries the Rust toolchain + relibc + prefix caches — so builds
 # are incremental (minutes) rather than from-scratch (hours). Steps:
-#   1. bring the podman machine + container up (idempotent),
-#   2. sync THIS commit's tracked sources into the container via `git archive`
-#      (overwrites source, preserves the untracked build/ + prefix/ caches),
-#   3. `make CI=1 all` for aarch64 inside the container,
-#   4. copy the image out and boot-smoke it headlessly (scripts/ci-boot-smoke.sh).
+#   1. bring the podman machine (macOS) + container up (idempotent),
+#   2. scripts/ci-build-image.sh: check the signing keys, sync THIS commit's tracked sources
+#      into the container via `git archive` (preserves the untracked build/ + prefix/ caches),
+#      build, prove the result came from this commit, copy it out,
+#   3. boot-smoke the disk and the medium headlessly, then install from the medium.
+# Images built with throwaway keys (scripts/ci-test-keys.sh) are named *.testkeys.*.
 # Triggers on tags + scheduled pipelines only — never on shared runners.
 build-image:
   stage: build
@@ -539,24 +540,14 @@ build-image:
       done
     - podman start "$EOS_CONTAINER" 2>/dev/null || true
     - podman exec "$EOS_CONTAINER" true            # fail fast if container unreachable
-    - echo "sync $CI_COMMIT_SHORT_SHA -> $EOS_CONTAINER:/work/redox (tracked sources only)"
-    - git archive --format=tar HEAD | podman exec -i "$EOS_CONTAINER" tar -C /work/redox -xf -
-    # R-601a: `all` builds ONLY harddrive.img (Makefile:8), so the installation medium --
-    # the artefact a person actually writes to a USB stick -- was never built here and never
-    # exported. Its name carries EOS_VERSION, so it is asked for rather than typed: one home
-    # for the naming rule (mk/config.mk), as with scripts/make-release.sh.
-    - MEDIUM=$(podman exec "$EOS_CONTAINER" bash -lc "cd /work/redox && make -s print-installer-medium ARCH=$ARCH CONFIG_NAME=$CONFIG_NAME")
-    - echo "medium is $MEDIUM"
-    - podman exec "$EOS_CONTAINER" bash -lc "cd /work/redox && make CI=1 ARCH=$ARCH CONFIG_NAME=$CONFIG_NAME all $MEDIUM"
-    - podman cp "$EOS_CONTAINER:/work/redox/build/$ARCH/$CONFIG_NAME/harddrive.img" "harddrive-$ARCH.img"
-    - podman cp "$EOS_CONTAINER:/work/redox/$MEDIUM" "$(basename "$MEDIUM")"
-    # R-611c: same script eos-build.sh calls -- one implementation, two callers.
-    - bash scripts/eos-esp-add-cert.sh "$(basename "$MEDIUM")"
+    # Keys, sync, build, provenance checks, export, certificate and SBOM: one script, two jobs.
+    - bash scripts/ci-build-image.sh "$ARCH"
+    - . ./image-"$ARCH".env                 # MEDIUM_FILE, KEYS_SUFFIX
     - bash scripts/ci-boot-smoke.sh "harddrive-$ARCH.img" 420
     # R-601b: boot the MEDIUM, drive the installer onto a blank disk, boot the result. This
     # is a different and much stronger claim than booting a pre-installed image, and it is
     # the only job in this file that exercises the installer at all.
-    - bash scripts/ci-boot-smoke.sh "$(basename "$MEDIUM")" 420
+    - bash scripts/ci-boot-smoke.sh "$MEDIUM_FILE" 420
     # ci-install-smoke.sh copies the source image (~1.4 GiB) and creates a 4 GiB target, so it
     # needs ~6 GiB of scratch. The runner's default TMPDIR is on the boot volume, measured
     # 2026-09-01 at 3.7 GiB free, and the harness refused -- correctly, with exit 2 and the
@@ -576,11 +567,9 @@ build-image:
       fi
       mkdir -p "$SMOKE_ROOT/ci-smoke"
       export EOS_SMOKE_WORK="$SMOKE_ROOT/ci-smoke"
-    - bash scripts/ci-install-smoke.sh "$(basename "$MEDIUM")" 2400 --arch "$ARCH"
-    # SBOM (R-302): regenerate from THIS build's cooked package metadata (real
-    # blake3 + source revs), deterministic via the commit timestamp, then export it.
-    - podman exec "$EOS_CONTAINER" bash -lc "cd /work/redox && python3 scripts/gen-sbom.py --repo-dir repo/$ARCH-unknown-redox --target $ARCH-unknown-redox --eos-commit $CI_COMMIT_SHA --timestamp $CI_COMMIT_TIMESTAMP --out sbom/eos-$ARCH.cdx.json"
-    - podman cp "$EOS_CONTAINER:/work/redox/sbom/eos-$ARCH.cdx.json" "sbom-$ARCH.cdx.json"
+    # Budget per stage. Measured 2026-12-28 on the Linux runner under TCG: 1925 s for the whole
+    # test, 1722 s of it the installation itself. 2400 left too little room for a busy machine.
+    - bash scripts/ci-install-smoke.sh "$MEDIUM_FILE" 3600 --arch "$ARCH"
     # Publish what identifies the images, not the images. Measured 2026-09-01: the job
     # verified everything it exists to verify -- build, sign, esp-cert with its negative
     # control, boot-smoke on both the installed disk and the medium, and install-smoke
@@ -612,17 +601,23 @@ build-image:
       command -v zstd >/dev/null || { echo "zstd not installed on this runner" >&2; exit 1; }
       for f in harddrive-aarch64.img eos-*-aarch64-installer.img; do
         [ -f "$f" ] || continue
-        zstd -3 -T0 -q -f "$f" -o "$f.zst"
-        printf '  %s -> %s (%s)\n' "$f" "$f.zst" "$(du -h "$f.zst" | cut -f1)"
+        z="${f%.img}$KEYS_SUFFIX.img.zst"     # *.testkeys.img.zst when built with test keys
+        zstd -3 -T0 -q -f "$f" -o "$z"
+        printf '  %s -> %s (%s)\n' "$f" "$z" "$(du -h "$z" | cut -f1)"
       done
+  after_script:
+    - gzip -f build-aarch64.log 2>/dev/null || true
   artifacts:
-    when: on_success
+    # Always: the build log matters most when the job fails. The images exist only on success.
+    when: always
     expire_in: 1 week
     paths:
+      - build-aarch64.log.gz
+      - keys-aarch64.txt
       - sha256sums-aarch64.txt
       - sbom-aarch64.cdx.json
-      - harddrive-aarch64.img.zst
-      - eos-*-aarch64-installer.img.zst
+      - harddrive-aarch64*.img.zst
+      - eos-*-aarch64-installer*.img.zst
 
 # x86_64 image — cross-compiles in the same container, but a full x86_64 boot on
 # Apple Silicon runs under TCG (slow/flaky), so this is MANUAL and non-blocking.
@@ -670,14 +665,9 @@ build-image-x86_64:
       done
     - podman start "$EOS_CONTAINER" 2>/dev/null || true
     - podman exec "$EOS_CONTAINER" true
-    - git archive --format=tar HEAD | podman exec -i "$EOS_CONTAINER" tar -C /work/redox -xf -
-    - MEDIUM=$(podman exec "$EOS_CONTAINER" bash -lc "cd /work/redox && make -s print-installer-medium ARCH=x86_64 CONFIG_NAME=eos")
-    - echo "medium is $MEDIUM"
-    - podman exec "$EOS_CONTAINER" bash -lc "cd /work/redox && make CI=1 ARCH=x86_64 CONFIG_NAME=eos all $MEDIUM"
-    - podman cp "$EOS_CONTAINER:/work/redox/build/x86_64/eos/harddrive.img" "harddrive-x86_64.img"
-    - podman cp "$EOS_CONTAINER:/work/redox/$MEDIUM" "$(basename "$MEDIUM")"
-    # R-611c: same script eos-build.sh calls -- one implementation, two callers.
-    - bash scripts/eos-esp-add-cert.sh "$(basename "$MEDIUM")"
+    # Keys, sync, build, provenance checks, export, certificate and SBOM: one script, two jobs.
+    - bash scripts/ci-build-image.sh x86_64
+    - . ./image-x86_64.env                 # MEDIUM_FILE, KEYS_SUFFIX
     # Boot-smoke was skipped here on the assumption that an x86_64 boot under TCG on
     # an Apple Silicon runner would time out. Measured 2026-08-21 (U-133): it reaches
     # `eos login:` in ~16 s, i.e. the same order as the aarch64 job. Gating on it is
@@ -688,7 +678,7 @@ build-image-x86_64:
     # reference host: the medium reaches `eos login:` under TCG, and ci-install-smoke.sh
     # scales its step windows (EOS_SMOKE_SLOW) because emulation is slower than the aarch64
     # numbers those windows were taken from -- hence the larger budget here than for aarch64.
-    - bash scripts/ci-boot-smoke.sh "$(basename "$MEDIUM")" 900 --arch x86_64
+    - bash scripts/ci-boot-smoke.sh "$MEDIUM_FILE" 900 --arch x86_64
     # ci-install-smoke.sh copies the source image (~1.4 GiB) and creates a 4 GiB target, so it
     # needs ~6 GiB of scratch. The runner's default TMPDIR is on the boot volume, measured
     # 2026-09-01 at 3.7 GiB free, and the harness refused -- correctly, with exit 2 and the
@@ -708,7 +698,7 @@ build-image-x86_64:
       fi
       mkdir -p "$SMOKE_ROOT/ci-smoke"
       export EOS_SMOKE_WORK="$SMOKE_ROOT/ci-smoke"
-    - bash scripts/ci-install-smoke.sh "$(basename "$MEDIUM")" 5400 --arch x86_64
+    - bash scripts/ci-install-smoke.sh "$MEDIUM_FILE" 5400 --arch x86_64
     # Same reason as the aarch64 job above: two 1.4 GiB images do not fit a 1 GiB cap, and
     # a failed upload turns a green verification red. This job is manual and has never run,
     # so this is corrected here rather than discovered the first time someone triggers it.
@@ -732,16 +722,23 @@ build-image-x86_64:
       command -v zstd >/dev/null || { echo "zstd not installed on this runner" >&2; exit 1; }
       for f in harddrive-x86_64.img eos-*-x86_64-installer.img; do
         [ -f "$f" ] || continue
-        zstd -3 -T0 -q -f "$f" -o "$f.zst"
-        printf '  %s -> %s (%s)\n' "$f" "$f.zst" "$(du -h "$f.zst" | cut -f1)"
+        z="${f%.img}$KEYS_SUFFIX.img.zst"     # *.testkeys.img.zst when built with test keys
+        zstd -3 -T0 -q -f "$f" -o "$z"
+        printf '  %s -> %s (%s)\n' "$f" "$z" "$(du -h "$z" | cut -f1)"
       done
+  after_script:
+    - gzip -f build-x86_64.log 2>/dev/null || true
   artifacts:
-    when: on_success
+    # Always: the build log matters most when the job fails. The images exist only on success.
+    when: always
     expire_in: 1 week
     paths:
+      - build-x86_64.log.gz
+      - keys-x86_64.txt
       - sha256sums-x86_64.txt
-      - harddrive-x86_64.img.zst
-      - eos-*-x86_64-installer.img.zst
+      - sbom-x86_64.cdx.json
+      - harddrive-x86_64*.img.zst
+      - eos-*-x86_64-installer*.img.zst
 
 # ──────────────────  Renovate (scheduled dependency updates)  ───────────────
 # Self-hosted Renovate opens MRs for dependency bumps (replaces Dependabot).

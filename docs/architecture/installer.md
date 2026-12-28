@@ -72,7 +72,7 @@ To jest najważniejsza sekcja dokumentu. Reszta jest projektem; ta część jest
 jako artefakt — `R-601a` domknięte (#4).**
 Aktualizowane dwukrotnie 2026-09-01: rano ten punkt mówił „nie jest" o wszystkich czterech,
 wieczorem — że brakuje jeszcze publikacji. Publikacja doszła tego samego wieczora.
-Zmierzone: `.gitlab-ci.yml:430` i `:534` pytają `make -s print-installer-medium` i budują nośnik
+Zmierzone: `scripts/ci-build-image.sh` (oba zadania) pyta `make -s print-installer-medium` i buduje nośnik
 na obu architekturach; `ci-boot-smoke.sh` przechodzi na nim (`boot-smoke: PASS` w przebiegu
 nocnym 2026-09-01); `make-release.sh:67` pobiera jego nazwę tą samą komendą, `:94-96` kopiuje go
 do `release/` i dokłada `sha256` do **tego samego** `SHA256SUMS`, który `:115` podpisuje
@@ -347,8 +347,8 @@ Do `.gitlab-ci.yml`, zadanie `build-image` (runner `eos-heavy`), po `make CI=1 a
 
 **Zaktualizowane 2026-09-01: pierwsze trzy pozycje są zrobione, została czwarta.**
 
-1. ~~budowa nośnika~~ — **jest**: `.gitlab-ci.yml:430` i `:534` pytają
-   `make -s print-installer-medium` i budują go na obu architekturach. Nośnik nie nazywa się
+1. ~~budowa nośnika~~ — **jest**: `scripts/ci-build-image.sh` (oba zadania) pyta
+   `make -s print-installer-medium` i buduje go na obu architekturach. Nośnik nie nazywa się
    już `live` ani `redox-live`, tylko `eos-<wersja>-<arch>-installer.img` (`R-611a`);
 2. ~~`ci-boot-smoke.sh` na nośniku~~ — **jest**: `:441` i `:551`, obok przebiegu na
    `harddrive.img`. Oba przeszły w nocnym `build-image` 2026-09-01;
@@ -1325,7 +1325,7 @@ Jeden znacznik na wiersz. Bez znacznika dokument byłby niekompletny.
 | wymuszenie zmiany hasła przy pierwszym logowaniu | **JEST** | `R-602`, `U-076`/`U-077`/`U-079` |
 | `raid1d` (RAID-1 w przestrzeni użytkownika) | **JEST** | `ROADMAP.md` §8.1; instalacja na niego — nie |
 | nośnik instalacyjny w wydaniu (suma + podpis) | **JEST** | `make-release.sh:67` bierze nazwę z `print-installer-medium`, `:94-96` kopiuje do `release/` i dopisuje `sha256` do tego samego `SHA256SUMS`, który `:115` podpisuje `minisign` |
-| nośnik instalacyjny budowany i testowany w CI | **JEST** | `.gitlab-ci.yml:430` (aarch64) i `:534` (x86_64) budują go, `:441`/`:551` boot-smoke'ują, `:459`/`:569` puszczają install-smoke; aarch64 przeszedł end-to-end 2026-09-01. Otwarte zostaje `R-601a` (§2.5) |
+| nośnik instalacyjny budowany i testowany w CI | **JEST** | `scripts/ci-build-image.sh` (aarch64 i x86_64) buduje go, a zadania w `.gitlab-ci.yml` puszczają na nim boot-smoke i install-smoke; aarch64 przeszedł end-to-end 2026-09-01. Otwarte zostaje `R-601a` (§2.5) |
 | hybrydowe ISO (MBR + GPT + ISO 9660 + El Torito) | **JEST** | **[zmierzone]** §1.2 pkt 13; **korekta** — pierwsza wersja tabeli mówiła „DO ZBUDOWANIA, `xorriso`" i była błędna |
 | wpis El Torito dla platformy EFI wskazuje realny obraz | **DO ZBUDOWANIA** | dziś Load RBA 2 → same zera (§1.2 pkt 13); rozszerzenie `R-611d` |
 | sterownik napędu optycznego (ATAPI / SCSI MMC) | **DO ZBUDOWANIA** (odczyt danych), `[NIEZWERYFIKOWANE]` | **korekta 2026-09-04:** ścieżka odczytu ATAPI istnieje w `ahcid` (`disk_atapi.rs`, SATA x86_64, nigdy nie uruchomiona); eject, zmiana nośnika, audio, IDE, aarch64 i zapis — brak; `R-815`, dowód w QEMU (ROADMAP §15) |

@@ -103,13 +103,41 @@ volume, not in the container ([see below](#where-the-build-state-actually-lives-
 The job:
 
 1. brings the podman machine (`eos-build`) + container (`eosbuild`) up (idempotent);
-2. syncs the pipeline's commit into `/work/redox` with `git archive HEAD | tar -x`
-   (overwrites tracked sources, keeps the untracked `build/` + `prefix/` caches);
-3. runs `make CI=1 ARCH=aarch64 CONFIG_NAME=eos all` in the container;
-4. copies `harddrive.img` out and **boot-smokes** it headlessly with
+2. runs `scripts/ci-build-image.sh`, which both `build-image` jobs share:
+   - checks the signing keys **first** and stops within seconds if they are missing or wrong;
+   - syncs the pipeline's commit into `/work/redox` with `git archive HEAD | tar -x`
+     (overwrites tracked sources, keeps the untracked `build/` + `prefix/` caches);
+   - rebuilds the host tools, then runs `make … all <medium>`; the output goes to
+     `build-<arch>.log.gz`, an artifact kept even when the job fails;
+   - checks that every source sits on its pinned revision and every package carries the
+     expected key, then exports the disk, the medium with its certificate, and the SBOM;
+3. **boot-smokes** the disk and the medium headlessly with
    [`scripts/ci-boot-smoke.sh`](https://github.com/Gh0s777tt/E-OS/blob/main/scripts/ci-boot-smoke.sh)
    (QEMU `virt`/`cortex-a72`, same invocation as `out/rf08_boot.sh`; asserts the boot
-   reaches the login prompt).
+   reaches the login prompt);
+4. installs from the medium onto a blank disk and boots it (`scripts/ci-install-smoke.sh`).
+
+#### Signing keys on the runner
+
+A CI runner should hold **throwaway keys, never the project's real ones**: any job that reaches
+the runner can read the build volume. Give CI its own volume, apart from the one
+`scripts/eos-build.sh` uses, and mark it as a test tree:
+
+```sh
+EOS_WORK_VOLUME=eos-ci scripts/eos-container-setup.sh --recreate   # the old volume is kept
+EOS_BUILD_VOLUME=eos-ci scripts/ci-test-keys.sh                    # generates what is missing
+```
+
+`ci-test-keys.sh` writes the marker `build/ci-test-keys`. Only in a marked tree does the job
+replace `keys/eos-pkg-signing.pub.toml` with the tree's own key, inside the build tree and never
+in the repository. The images are then named `*.testkeys.img.zst`, and `keys-<arch>.txt` says
+which keys were used. **Do not publish them**: they prove that the commit builds, boots and
+installs, and nothing about the release keys. Without the marker, a package key other than the
+recorded one stops the job.
+
+A new volume builds the compilers from source: about 2 hours for aarch64 on the Linux runner.
+Private repositories fetched through local mirrors in `/work/gitmirror` need the mirrors
+refreshed when their pins move.
 
 `build-image-x86_64` cross-compiles in the same container and is **manual + non-blocking**;
 trigger it from the pipeline UI. It **now boot-smokes too** (`U-133`): the long-standing
@@ -232,7 +260,8 @@ container's writable layer; they are in two persistent podman **named volumes**:
 that "disappears" costs you the container, never the ~37 GB of incremental state — a
 rebuilt container that re-mounts these volumes is warm immediately (`cargo check`
 in seconds). The failure mode to fear is the opposite one: creating a *replacement*
-container **without** `--volume eos-work:/work --volume eos-root:/root`. It looks
+container **without** `--volume eos-work:/work --volume eos-root:/root` (or, for a separate CI
+volume, without the same `EOS_WORK_VOLUME` as before). It looks
 identical, execs fine, and silently orphans every cache, turning the next build into a
 from-scratch multi-hour run for no visible reason.
 
