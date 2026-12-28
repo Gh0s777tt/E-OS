@@ -25,8 +25,11 @@ DEB="docker.io/library/debian:trixie"
 force_recook(){
   podman run --rm -v "$VOL":/work localhost/redox-base:latest bash -lc '
     cd /work/redox && (./target/release/repo clean bootloader 2>/dev/null || true)
-    rm -rf recipes/core/bootloader/target' 2>/dev/null || true
-  echo "bootloader package invalidated -- the next build re-cooks and signs it"
+    rm -rf recipes/core/bootloader/target
+    # make skips cooking while repo.tag exists, so without this the bootloader was not re-cooked
+    # after all (eos-boot-setup-key.sh has the measurement).
+    rm -f build/*/*/repo.tag build/*/*/harddrive.img build/*/*/eos-*-installer.img' 2>/dev/null || true
+  echo "bootloader invalidated; repo.tag and images removed -- the next build re-cooks and signs it"
 }
 
 if [ "${1:-}" = "--clear" ]; then
@@ -45,6 +48,14 @@ if [ -n "${EOS_SB_SELFTEST:-}" ]; then
     chmod 600 /work/redox/build/sb-signing/mok.key
     cp /work/redox/build/sb-signing/mok.crt /work/redox/build/sb-mok.crt
     echo "throwaway key in place; enroll build/sb-mok.crt in firmware to boot the result"'
+  podman run --rm -v "$VOL":/work "$DEB" bash -c '
+    test -s /work/redox/build/sb-signing/mok.key && test -s /work/redox/build/sb-signing/mok.crt' || {
+    echo "FAIL: no usable throwaway key in build/sb-signing/" >&2
+    exit 1
+  }
+  # The real-key path below always did this; the throwaway one did not, so on a warm tree the
+  # bootloader stayed unsigned and eos-esp-add-cert.sh refused the medium.
+  force_recook
   echo "Done (throwaway). Now: make CI=1 ARCH=x86_64 CONFIG_NAME=eos all"
   exit 0
 fi

@@ -307,7 +307,9 @@ container. The same host holds the signing material:
   volume mounted at `/work`, and the `build-image` job runs `make` inside `eosbuild` at
   `/work/redox` (`.gitlab-ci.yml:382`). So the key sits in a filesystem the CI job's own
   container has mounted — read from the tree, not observed on the runner. It is removed only
-  by an explicit `--clear`; a key left behind after a build stays there.
+  by an explicit `--clear`; a key left behind after a build stays there. Since 2026-12-28 a
+  runner can avoid this: a separate volume filled by `scripts/ci-test-keys.sh` holds throwaway
+  keys only (`docs/operations/ci.md`, "Signing keys on the runner").
 - **The package-repo signing key** used for the 78 already-published packages exists in
   `build/id_ed25519.toml` in the build volume, in **one copy, with no backup** (CLAUDE.md
   §21.2/§21.3).
@@ -379,7 +381,7 @@ did not.
   `build-image-x86_64` is `manual` and non-blocking, and no x86_64 boot has happened on
   physical firmware — that is blocked on a rig which is not the development machine.
 - **Image SBOMs.** `build-image` does regenerate one from the cooked package metadata
-  (`scripts/gen-sbom.py`, `.gitlab-ci.yml:387`), so "produced by hand" is not the whole
+  (`scripts/gen-sbom.py`, called by `scripts/ci-build-image.sh`), so "produced by hand" is not the whole
   story — but it is emitted as a **pipeline artefact and never committed**, and it runs only
   on the `eos-heavy` runner, which is tag-manual or scheduled and has no runner attached
   (§7.2). The consequence is what matters: `sbom/` still holds `0.1.0` documents only, while
