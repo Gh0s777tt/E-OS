@@ -3,13 +3,16 @@
 #
 #   scripts/publish-repo-pages.sh [TARGET]      # default: x86_64-unknown-redox
 #
-# Pushes repo/<TARGET> (the signed .pkgar files + repo.toml + the public signing
-# key) to the eos-pkg-<arch> repository as a single orphan commit on `main`
+# Pushes repo/<TARGET> (the signed .pkgar files with their descriptions, repo.toml,
+# catalog.toml and the public signing key) to the eos-pkg-<arch> repository as a single orphan commit on `main`
 # (history is discarded on every publish, so the hosting repo never grows).
 # GitHub Pages then serves it at the stable repo URL:
 #
 #   https://gh0s777tt.github.io/eos-pkg-<arch>/pkg/<TARGET>/<pkg>.pkgar
 #   https://gh0s777tt.github.io/eos-pkg-<arch>/pkg/id_ed25519.pub.toml
+#
+# The index expires EOS_REPO_EXPIRES_DAYS (default 90) after publishing: publish again
+# before that, or clients refuse it.
 #
 # Auth: uses your ambient git credentials (gh auth, credential helper or SSH).
 # Override the push remote with EOS_PKG_REMOTE. See docs/reference/packages.md.
@@ -38,7 +41,10 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/pkg/$TARGET"
-cp "$REPO"/repo.toml "$REPO"/*.pkgar "$stage/pkg/$TARGET/"
+# Refuses an incomplete repository and writes catalog.toml, before anything is signed.
+python3 "$ROOT/scripts/eos-stage-repo.py" "$REPO" "$stage/pkg/$TARGET" --key "$PUB" \
+    --expires-days "${EOS_REPO_EXPIRES_DAYS:-90}"
+cp "$PUB" "$stage/pkg/"
 # A public artefact host whose root is a bare directory index tells a visitor nothing about
 # what they found or how to check it. Ship an explanation alongside the packages (U-200).
 {
@@ -52,29 +58,24 @@ cp "$REPO"/repo.toml "$REPO"/*.pkgar "$stage/pkg/$TARGET/"
   echo
   echo "| artefact | signature | verified by |"
   echo "|---|---|---|"
-  echo "| each .pkgar | ed25519 (pkgar) | pkg, on install |"
+  echo "| each .pkgar | ed25519 (pkgar), and its hash is in repo.toml | pkg, on install |"
   echo "| pkg/$TARGET/repo.toml | hybrid ed25519 + ML-DSA-65 | pkg, against the key pinned in the image |"
+  echo "| pkg/$TARGET/catalog.toml | its SHA-256 is in repo.toml | pkg, before it reads a version or a dependency |"
   echo
   echo "The index signature is repo.toml.sig. Clients hold the public key at"
   echo "/etc/pkg/eos-repo-sign.pub.toml inside the image, so a missing or invalid index"
   echo "signature is a **fatal** error on the paths that check it, not a warning."
   echo
-  echo "Read the limits honestly, because they are real (ROADMAP.md V2-MS13/14/15):"
-  echo "* The index hashes are **not yet enforced against the bytes that get installed**, so a"
-  echo "  host able to serve its own id_ed25519.pub.toml can still substitute package content."
-  echo "* \`pkg install <name>\` does not check the index at all today -- only \`update\` and \`-a\` do."
-  echo "* There is **no freeze or rollback protection**: the index carries no timestamp, counter"
-  echo "  or expiry, so a host may serve an old, correctly signed index indefinitely."
+  echo "The index carries a serial and an expiry date. A client refuses an index older than one it"
+  echo "has already accepted, and any index past its date, so this host cannot replay an old state"
+  echo "or freeze updates for longer than that."
+  echo
+  echo "The single <package>.toml files are for clients older than catalog.toml and are **not**"
+  echo "covered by the signature."
   echo
   echo "This repository is an artefact host. Source, issues and history live in the"
   echo "[E-OS repository](https://gitlab.com/e-os/e-os)."
 } > "$stage/README.md"
-
-if [ -f "$PUB" ]; then
-    cp "$PUB" "$stage/pkg/"
-else
-    echo "warning: $PUB missing (packages unverifiable by clients)"
-fi
 
 # R-703: sign the repo.toml MANIFEST (which lists every package's blake3 hash)
 # with the hybrid ed25519+ML-DSA-65 key, so a host/MITM cannot swap the index

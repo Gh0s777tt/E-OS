@@ -1,7 +1,7 @@
 ---
 title: Known Issues
 status: current
-last-reviewed: 2026-09-01
+last-reviewed: 2026-12-29
 owner: Gh0s777tt
 ---
 
@@ -12,6 +12,25 @@ aarch64 was broken for part of August; the cause and the fix are recorded below.
 Resolved items are kept below for the record.
 
 ---
+
+## 🔴 A power cut can make the disk unbootable, because nothing flushes the drive's cache (OPEN, found 2026-12-29, `R-706`)
+
+RedoxFS writes new blocks first and the header that points to them last. That is safe only if the
+drive keeps this order. Drives with a write cache may not, unless told to with a flush command, and
+E-OS never sends one: `driver-block` has no flush operation, the `Disk` trait of RedoxFS has none
+either, and `fsync` on RedoxFS commits a transaction but does not reach the drive.
+
+**Measured in QEMU x86_64**, killing the VM during or right after `pkg update`:
+
+| Disk | Result |
+|---|---|
+| qcow2 overlay (QEMU keeps its block map in memory until a flush) | 6 of 6 did not boot; the log, kept for two of them, says `READ_BLOCK: INCORRECT HASH … for block 0x20363` and `Failed to open RedoxFS` |
+| raw file (writes keep their order) | all booted, the package list was whole and the next `pkg update` finished |
+
+Not measured on a real drive. Most SSDs empty their cache within seconds, so the risk is a power cut
+shortly after a large write. **Until fixed:** shut down cleanly and do not cut power during an update.
+**Fix:** a flush operation in the NVMe, AHCI and virtio drivers, used by RedoxFS before and after it
+writes a header and on `fsync`.
 
 ## 🟡 Slint 1.17.1 cannot build for Windows without an implicit feature (OPEN upstream, found 2026-09-03, `PR-008`)
 

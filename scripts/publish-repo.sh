@@ -3,10 +3,12 @@
 #
 #   scripts/publish-repo.sh [TARGET]        # default: x86_64-unknown-redox
 #
-# Produces release/eos-repo-<TARGET>.tar.gz containing the .pkgar packages,
-# the repo.toml index and the ed25519 signing public key. Upload it as a release
+# Produces release/eos-repo-<TARGET>.tar.gz containing the .pkgar packages with their
+# descriptions, the repo.toml index with its catalog.toml and the ed25519 signing public key. Upload it as a release
 # asset, or unpack it on a static host so clients can fetch from
 #   <host>/pkg/<TARGET>/<pkg>.pkgar   and   <host>/pkg/id_ed25519.pub.toml
+# The index expires EOS_REPO_EXPIRES_DAYS (default 90) after publishing: publish again before that,
+# or clients refuse it.
 # See docs/reference/packages.md.
 set -euo pipefail
 
@@ -22,9 +24,10 @@ mkdir -p release
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
-cp "$REPO"/repo.toml "$stage"/
-cp "$REPO"/*.pkgar "$stage"/
-[ -f "$PUB" ] && cp "$PUB" "$stage"/ || echo "warning: $PUB missing (packages unverifiable)"
+# Refuses an incomplete repository and writes catalog.toml, before anything is signed.
+python3 "$ROOT/scripts/eos-stage-repo.py" "$REPO" "$stage" --key "$PUB" \
+    --expires-days "${EOS_REPO_EXPIRES_DAYS:-90}"
+cp "$PUB" "$stage"/
 
 # R-703: sign the repo.toml manifest (hybrid ed25519+ML-DSA-65). Secret key is
 # user-held via $EOS_REPO_SIGN_KEY (never in the repo). pkg-lib verifies this

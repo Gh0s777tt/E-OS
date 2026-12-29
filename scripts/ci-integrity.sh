@@ -616,5 +616,24 @@ else
   cannot "check 25 could not run: python3 is missing -- the translations are UNCHECKED"
 fi
 
+# 26) A package channel is published whole or not at all. Both publish scripts used to copy
+# repo.toml and the archives but not the descriptions, so on the one live channel every
+# `pkg install` ended in a 404 while the publish itself reported success. The rules live in
+# scripts/eos-stage-repo.py; this check runs their cases and makes sure neither script goes
+# around them with a copy of its own.
+if command -v python3 >/dev/null 2>&1; then
+  out="$(python3 scripts/eos-stage-repo.py --selftest 2>&1)"; rc=$?
+  around="$(grep -nE 'cp [^&|]*(REPO|pkgar|repo\.toml)' scripts/publish-repo.sh scripts/publish-repo-pages.sh || true)"
+  missing="$(grep -LE '^python3 .*eos-stage-repo\.py' scripts/publish-repo.sh scripts/publish-repo-pages.sh || true)"
+  if [ "$rc" -eq 0 ] && [ -z "$around$missing" ]; then
+    ok "${out##*stage-repo selftest: }"
+  else
+    printf '%s\n' "$out" "$around" "$missing"
+    bad "a publish script can push an incomplete package channel"
+  fi
+else
+  cannot "check 26 could not run: python3 is missing -- channel completeness is UNCHECKED"
+fi
+
 [ "$fail" -eq 0 ] && echo "integrity: PASS" || echo "integrity: FAIL"
 exit $fail
