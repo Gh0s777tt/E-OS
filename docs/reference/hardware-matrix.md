@@ -28,7 +28,7 @@ owner: Gh0s777tt
 | virtio-blk | `1af4:1001` | `virtio-blkd` | ✅ **Verified** — bound, read disk geometry (2 097 152 sectors × 512 B) |
 | AHCI / SATA | class `01:06` | `ahcid` | ✅ **Verified** — spawned on the q35 AHCI controller |
 | IDE | class `01:01` | `ided` | ▫ Present |
-| USB mass-storage | — | `usbscsid` | ▫ Present |
+| USB mass-storage | — | `usbscsid` | ✅ **Verified** 2026-12-29 in QEMU: RedoxFS on a stick survives a power cut; real sticks not tried |
 
 ## Graphics
 
@@ -65,7 +65,7 @@ owner: Gh0s777tt
 |---|---|---|---|
 | xHCI (USB 3) | class `0C:03:30` | `xhcid` | ✅ **Verified** — bound |
 | USB keyboard, also behind a hub | — | `usbhidd`, `usbhubd` | ✅ **Verified** 2026-12-29 in QEMU; real hubs not tried |
-| USB mass storage | — | `usbscsid` | ▫ Present |
+| USB mass storage | — | `usbscsid` | ✅ **Verified** 2026-12-29 in QEMU; slow writes; real sticks not tried |
 | PS/2 keyboard & mouse | — | `ps2d` (initfs) | ▫ Present |
 
 ## VM guest

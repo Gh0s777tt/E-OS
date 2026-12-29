@@ -13,24 +13,35 @@ Resolved items are kept below for the record.
 
 ---
 
-## 🔴 A power cut can make the disk unbootable, because nothing flushes the drive's cache (OPEN, found 2026-12-29, `R-706`)
+## 🟢 A power cut could make the disk unbootable, because nothing flushed the drive's cache (FIXED in QEMU 2026-12-29, `R-706`)
 
 RedoxFS writes new blocks first and the header that points to them last. That is safe only if the
 drive keeps this order. Drives with a write cache may not, unless told to with a flush command, and
-E-OS never sends one: `driver-block` has no flush operation, the `Disk` trait of RedoxFS has none
-either, and `fsync` on RedoxFS commits a transaction but does not reach the drive.
+E-OS never sent one. In QEMU x86_64, 6 of 6 VMs killed during or right after `pkg update` did not
+boot again; the log said `READ_BLOCK: INCORRECT HASH` and `Failed to open RedoxFS`.
 
-**Measured in QEMU x86_64**, killing the VM during or right after `pkg update`:
+**Fix:** the NVMe, AHCI, virtio-blk and USB drivers have a flush operation (`eos-base!34`, `!35`).
+RedoxFS uses it before and after it writes a header, and on `fsync` (`eos-redoxfs!5`). While
+mounted, several transactions share one header (`eos-redoxfs!6`), and `shutdown` syncs `/` first
+(`eos-coreutils!2`). The last two must ship together, or files written right before a shutdown are
+lost.
 
-| Disk | Result |
+**Measured on an unmodified x86_64 image, QEMU/KVM, qcow2:**
+
+| Test | Result |
 |---|---|
-| qcow2 overlay (QEMU keeps its block map in memory until a flush) | 6 of 6 did not boot; the log, kept for two of them, says `READ_BLOCK: INCORRECT HASH … for block 0x20363` and `Failed to open RedoxFS` |
-| raw file (writes keep their order) | all booted, the package list was whole and the next `pkg update` finished |
+| power cut on NVMe, AHCI and virtio-blk while copying, writing with `fsync`, or adding and removing a package | 18 of 18 booted, no damage, every confirmed write kept |
+| power cut while writing to a USB disk | 3 of 3 without damage, every confirmed write kept |
+| 50 files written right before `shutdown` or `shutdown -r` | all 50 kept, 9 of 9 |
 
-Not measured on a real drive. Most SSDs empty their cache within seconds, so the risk is a power cut
-shortly after a large write. **Until fixed:** shut down cleanly and do not cut power during an update.
-**Fix:** a flush operation in the NVMe, AHCI and virtio drivers, used by RedoxFS before and after it
-writes a header and on `fsync`.
+**What remains:**
+
+- A power cut may undo up to about 0.2 s of the newest changes that no program confirmed with
+  `fsync`. It never leaves a mix of old and new.
+- Not measured on real drives, or on aarch64.
+- `usbscsid` does not notice when a USB disk rejects a write, and USB writes are slow: 0.5 MB takes
+  about 6 s in QEMU.
+- A program that writes to `/scheme/sys/kstop` itself skips the sync that `shutdown` does.
 
 ## 🟡 Slint 1.17.1 cannot build for Windows without an implicit feature (OPEN upstream, found 2026-09-03, `PR-008`)
 
