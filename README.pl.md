@@ -1,4 +1,4 @@
-<!-- I18N-SOURCE: README.md@7065367493508d033e7ad668b58651cb1ffb80c6
+<!-- I18N-SOURCE: README.md@0fcc267ba59ffa8719b47d78d6e844e9e67942f3
      Tłumaczenie README.md z tej rewizji. Gdy README.md dostanie nowy commit, a ten znacznik zostanie
      w tyle, bramka i18n (ci-integrity.sh) ma paść i wypisać, o ile commitów. To ma być sprawdzenie
      WARTOŚCI, nie obecności — znacznik `SYNC:` sprawdzany przez `grep -q` zdążył się zestarzeć
