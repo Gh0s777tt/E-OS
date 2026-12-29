@@ -2,7 +2,7 @@
 # E-OS vendored mirror of redox-os/coreutils (edit freely; sync via scripts/sync-forks.sh).
 git = "https://gitlab.com/e-os/eos-coreutils.git"
 branch = "master"
-rev = "049a259565ea9830cee34b594660f16547a073b3"
+rev = "097d9768fae2f149a6c0a53cd2fd67a66eac1cc8"
 
 [build]
 template = "cargo"

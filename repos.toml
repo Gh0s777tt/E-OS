@@ -2,8 +2,9 @@
 # Consumed by scripts/eos-repos.sh (clone | update | status | pins | mirrors).
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
 # Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28, and
-# those of eos-orbital, eos-orbutils, eos-orbdata, eos-kernel and eos-pkgutils since 2026-12-29; the
-# per-repo `github` field decides, `github_owner` is only the default for the rest.
+# those of eos-orbital, eos-orbutils, eos-orbdata, eos-kernel, eos-pkgutils, eos-redoxfs and
+# eos-coreutils since 2026-12-29; the per-repo `github` field decides, `github_owner` is only the
+# default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
 [meta]
@@ -31,7 +32,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/base.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/base"
 pinned_branch = "eos-july"
-pinned_rev    = "1ea0bab9aabdb81fc000118a65787c9d71dc339b"
+pinned_rev    = "25df1cf7202b7b58548ea6c6342fcf9d2d84dca5"
 
 [[repo]]
 name   = "eos-bootloader"
@@ -61,13 +62,13 @@ pinned_rev    = "8f037f29f0cd87d9bca2772fcd5187aa49fc99b1"
 name   = "eos-redoxfs"
 role   = "core-critical"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-redoxfs.git"
+github = "https://github.com/E-ForgeDev/eos-redoxfs.git"
 gitlab = "https://gitlab.com/e-os/eos-redoxfs.git"
 upstream = "https://gitlab.redox-os.org/redox-os/redoxfs.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/redoxfs"
 pinned_branch = "master"
-pinned_rev    = "e529d63d6571e52e19f773654d0b1e73e512f794"
+pinned_rev    = "92ee4be302db27bb4bc5c41e6beb8217de32d860"
 
 [[repo]]
 name   = "eos-relibc"
@@ -86,13 +87,13 @@ pinned_rev    = "e8beeacb0f0ac7d0ebc22087dc323f7faec07a12"
 name   = "eos-coreutils"
 role   = "core"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-coreutils.git"
+github = "https://github.com/E-ForgeDev/eos-coreutils.git"
 gitlab = "https://gitlab.com/e-os/eos-coreutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/coreutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/coreutils"
 pinned_branch = "master"
-pinned_rev    = "049a259565ea9830cee34b594660f16547a073b3"
+pinned_rev    = "097d9768fae2f149a6c0a53cd2fd67a66eac1cc8"
 
 [[repo]]
 name   = "eos-extrautils"

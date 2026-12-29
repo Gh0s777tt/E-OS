@@ -7,7 +7,7 @@ owner: Gh0s777tt
 
 # Ecosystem components
 
-E-OS is a Redox OS downstream: a **meta repo** (the cookbook + E-OS config, tools and docs) that **pins component forks** by exact commit. Every fork lives under [`gitlab.com/e-os`](https://gitlab.com/e-os) (source of truth) and is mirrored to [`github.com/Gh0s777tt`](https://github.com/Gh0s777tt) (read-only); `eos-base`, `eos-relibc`, `eos-userutils`, `eos-orbital`, `eos-orbutils`, `eos-orbdata`, `eos-kernel` and `eos-pkgutils` are mirrored to [`github.com/E-ForgeDev`](https://github.com/E-ForgeDev) instead.
+E-OS is a Redox OS downstream: a **meta repo** (the cookbook + E-OS config, tools and docs) that **pins component forks** by exact commit. Every fork lives under [`gitlab.com/e-os`](https://gitlab.com/e-os) (source of truth) and is mirrored to [`github.com/Gh0s777tt`](https://github.com/Gh0s777tt) (read-only); `eos-base`, `eos-relibc`, `eos-userutils`, `eos-orbital`, `eos-orbutils`, `eos-orbdata`, `eos-kernel`, `eos-pkgutils`, `eos-redoxfs` and `eos-coreutils` are mirrored to [`github.com/E-ForgeDev`](https://github.com/E-ForgeDev) instead.
 
 > **Where the exact pins live:** [`repos.toml`](https://gitlab.com/e-os/e-os/-/blob/main/repos.toml)
 > is the single source of truth for the repo list *and* the pinned revisions —

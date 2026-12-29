@@ -17,8 +17,8 @@ each recipe still fetches from its own upstream.
 
 The copies of `eos-base`, `eos-relibc` and `eos-userutils` live under
 [`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28, those of `eos-orbital`,
-`eos-orbutils`, `eos-orbdata`, `eos-kernel` and `eos-pkgutils` since 2026-12-29. The old copies under
-`Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
+`eos-orbutils`, `eos-orbdata`, `eos-kernel`, `eos-pkgutils`, `eos-redoxfs` and `eos-coreutils` since
+2026-12-29. The old copies under `Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
 
 Every recipe below pins an exact `rev`, so a fresh clone builds reproducibly
 from our mirrors.
@@ -32,12 +32,13 @@ upstream (see [known-issues.md](../reference/known-issues.md), U-033), not a fas
 | Fork | Upstream | E-OS work |
 |---|---|---|
 | [`eos-kernel`](https://github.com/E-ForgeDev/eos-kernel) | redox-os/kernel | aarch64 FEAT_RNG emul, INTx, sched_yield, virtual-timer, INTx-EOI deadlock fix; futex, timed waits and stale events |
-| [`eos-base`](https://github.com/E-ForgeDev/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx; USB hubs, `igcd` |
+| [`eos-base`](https://github.com/E-ForgeDev/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx; USB hubs, `igcd`; disk cache flush |
 | [`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix; fork and exec with threads |
 | [`eos-userutils`](https://github.com/E-ForgeDev/eos-userutils) | redox-os/userutils | `eos login:` prompt + first-boot OOBE (R-602) |
 | [`eos-bootloader`](https://github.com/Gh0s777tt/eos-bootloader) | redox-os/bootloader | red/black theme + banner |
 | [`eos-orbdata`](https://github.com/E-ForgeDev/eos-orbdata) | redox-os/orbdata | greeter, wallpaper, launcher icon |
-| [`eos-redoxfs`](https://github.com/Gh0s777tt/eos-redoxfs) | redox-os/redoxfs | hardware AES-XTS (ARMv8 crypto) for FDE |
+| [`eos-redoxfs`](https://github.com/E-ForgeDev/eos-redoxfs) | redox-os/redoxfs | hardware AES-XTS (ARMv8 crypto) for FDE; disk flush and group commit |
+| [`eos-coreutils`](https://github.com/E-ForgeDev/eos-coreutils) | redox-os/coreutils | `shutdown` syncs the filesystem first |
 | [`eos-orbutils`](https://github.com/E-ForgeDev/eos-orbutils) | redox-os/orbutils | Grafit desktop (dock, top bar, wallpaper), `eos-settings`, `orblogin` greeter |
 | [`eos-pkgar`](https://github.com/Gh0s777tt/eos-pkgar) | redox-os/pkgar | `read_at` hostile-input panic fix (R-F03) |
 | [`eos-pkgutils`](https://github.com/E-ForgeDev/eos-pkgutils) | redox-os/pkgutils | manifest-signature verification (R-703), signed catalog, safe updates — on branch `eos` |
@@ -55,7 +56,6 @@ pinned rev; edit any of them the moment you need to, then bump its `rev` pin.
 | [`eos-orbclient`](https://github.com/Gh0s777tt/eos-orbclient) | redox-os/orbclient | orbital client lib |
 | [`eos-liborbital`](https://github.com/Gh0s777tt/eos-liborbital) | redox-os/liborbital | orbital C lib |
 | [`eos-ion`](https://github.com/Gh0s777tt/eos-ion) | redox-os/ion | default shell |
-| [`eos-coreutils`](https://github.com/Gh0s777tt/eos-coreutils) | redox-os/coreutils | core commands |
 | [`eos-extrautils`](https://github.com/Gh0s777tt/eos-extrautils) | redox-os/extrautils | extra commands |
 | [`eos-netutils`](https://github.com/Gh0s777tt/eos-netutils) | redox-os/netutils | network commands |
 | [`eos-netdb`](https://github.com/Gh0s777tt/eos-netdb) | redox-os/netdb | name resolution data |
