@@ -1,6 +1,6 @@
 # ╔══════════════════════════════════════════════════════════════════════╗
 # ║  E-OS — desktop build configuration                                    ║
-# ║  Crimson desktop (orbital + COSMIC apps) — a Redox OS downstream.      ║
+# ║  Grafit desktop (orbital + COSMIC apps)  — a Redox OS downstream.      ║
 # ║  Build:  make CI=1 CONFIG_NAME=eos all   then   make CONFIG_NAME=eos qemu ║
 # ╚══════════════════════════════════════════════════════════════════════╝
 
@@ -253,8 +253,10 @@ This icon lives in ~/Desktop - anything you put there shows up on the desktop.
 Double-click to open; see ~/Welcome.txt for the quick start.
 """
 
-# ──────────────────  E-OS: ciemny motyw COSMIC z akcentem crimson #E50914  ──────────────────
-# Wygenerowane przez eos-theme-gen (cosmic-theme @ libcosmic 8cb10bf) — nie edytować ręcznie.
+# ──────────────────  E-OS: ciemny motyw COSMIC, wygląd Grafit, akcent #EAB15C  ──────────────────
+# Układ pól pochodzi z eos-theme-gen (cosmic-theme @ libcosmic 8cb10bf); generatora nie ma w tym
+# repozytorium, więc kolory Grafit podstawiono w miejsce poprzednich. Paleta: launcher/src/theme.rs
+# w eos-orbutils. Oba pliki eos.toml muszą mieć tę samą treść tej sekcji.
 
 [[files]]
 path = "/home/user/.config/cosmic/com.system76.CosmicTheme.Mode/v1/is_dark"
@@ -277,18 +279,18 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#E50914FF",
-    hover: "#CB1B24FF",
-    pressed: "#7D0F15FF",
-    selected: "#CB1B24FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    base: "#EAB15CFF",
+    hover: "#D3A056FF",
+    pressed: "#8A6A3AFF",
+    selected: "#D3A056FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#000000FF",
     on: "#000000FF",
-    disabled: "#E50914FF",
-    on_disabled: "#72040AFF",
-    border: "#E50914FF",
-    disabled_border: "#E5091480",
+    disabled: "#EAB15CFF",
+    on_disabled: "#755A30FF",
+    border: "#EAB15CFF",
+    disabled_border: "#EAB15C80",
 )
 """
 
@@ -299,18 +301,18 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#E50914FF",
-    hover: "#CB1B24FF",
-    pressed: "#7D0F15FF",
-    selected: "#CB1B24FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    base: "#EAB15CFF",
+    hover: "#D3A056FF",
+    pressed: "#8A6A3AFF",
+    selected: "#D3A056FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#030303FF",
-    on: "#FFFFFFFF",
-    disabled: "#E50914FF",
-    on_disabled: "#FFFFFF80",
-    border: "#E50914FF",
-    disabled_border: "#E5091480",
+    on: "#12181DFF",
+    disabled: "#EAB15CFF",
+    on_disabled: "#12181D80",
+    border: "#EAB15CFF",
+    disabled_border: "#EAB15C80",
 )
 """
 
@@ -320,7 +322,7 @@ postinstall = true
 uid = 1000
 gid = 1000
 data = """
-Some("#FF9587FF")
+Some("#EAB15CFF")
 """
 
 [[files]]
@@ -330,24 +332,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#1B1B1BFF",
+    base: "#1B1F27FF",
     component: (
-        base: "#2E2E2EFF",
-        hover: "#434343FF",
-        pressed: "#585858FF",
-        selected: "#434343FF",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#2E323AFF",
+        hover: "#43474FFF",
+        pressed: "#585C64FF",
+        selected: "#43474FFF",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#C0C0C033",
         on: "#C0C0C0FF",
-        disabled: "#2E2E2E80",
+        disabled: "#2E323A80",
         on_disabled: "#C0C0C0A6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#444444FF",
+    divider: "#444850FF",
     on: "#E7E7E7FF",
-    small_widget: "#27272740",
+    small_widget: "#272B3340",
 )
 """
 
@@ -358,15 +360,15 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#9E9E9E40",
-    hover: "#63636366",
-    pressed: "#2B2B2B9F",
-    selected: "#63636366",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    base: "#9EA2AA40",
+    hover: "#63676F66",
+    pressed: "#2B2F379F",
+    selected: "#63676F66",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#C0C0C033",
     on: "#C0C0C0FF",
-    disabled: "#9E9E9E20",
+    disabled: "#9EA2AA20",
     on_disabled: "#C0C0C0A6",
     border: "#BEBEBEFF",
     disabled_border: "#BEBEBE80",
@@ -384,8 +386,8 @@ data = """
     hover: "#E0948FFF",
     pressed: "#8A5B58FF",
     selected: "#E0948FFF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#000000FF",
     on: "#000000FF",
     disabled: "#FFA09AFF",
@@ -406,8 +408,8 @@ data = """
     hover: "#E0948FFF",
     pressed: "#8A5B58FF",
     selected: "#E0948FFF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#030303FF",
     on: "#000000FF",
     disabled: "#FFA09AFF",
@@ -425,11 +427,11 @@ gid = 1000
 data = """
 (
     base: "#00000000",
-    hover: "#63636333",
+    hover: "#63676F33",
     pressed: "#16161680",
-    selected: "#63636333",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected: "#63676F33",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#BEBEBE33",
     on: "#BEBEBEFF",
     disabled: "#00000000",
@@ -450,12 +452,12 @@ data = """
     hover: "#00000000",
     pressed: "#00000000",
     selected: "#00000000",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
-    divider: "#FF958733",
-    on: "#FF9587FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
+    divider: "#EAB15C33",
+    on: "#EAB15CFF",
     disabled: "#00000000",
-    on_disabled: "#804A4480",
+    on_disabled: "#75592E80",
     border: "#BEBEBEFF",
     disabled_border: "#BEBEBE80",
 )
@@ -472,8 +474,8 @@ data = """
     hover: "#00000000",
     pressed: "#16161680",
     selected: "#00000000",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#C0C0C033",
     on: "#C0C0C0FF",
     disabled: "#00000000",
@@ -490,24 +492,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#272727FF",
+    base: "#272B33FF",
     component: (
-        base: "#363636FF",
-        hover: "#4A4A4AFF",
-        pressed: "#5E5E5EFF",
-        selected: "#4A4A4AFF",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#363A42FF",
+        hover: "#4A4E56FF",
+        pressed: "#5E626AFF",
+        selected: "#4A4E56FF",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#FFFFFF33",
         on: "#FFFFFFFF",
-        disabled: "#36363680",
+        disabled: "#363A4280",
         on_disabled: "#FFFFFFA6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#525252FF",
+    divider: "#52565EFF",
     on: "#FFFFFFFF",
-    small_widget: "#34343440",
+    small_widget: "#34384040",
 )
 """
 
@@ -518,24 +520,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#343434FF",
+    base: "#343840FF",
     component: (
-        base: "#3B3B3BFF",
-        hover: "#4F4F4FFF",
-        pressed: "#626262FF",
-        selected: "#4F4F4FFF",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#3B3F47FF",
+        hover: "#4F535BFF",
+        pressed: "#62666EFF",
+        selected: "#4F535BFF",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#D0D0D033",
         on: "#D0D0D0FF",
-        disabled: "#3B3B3B80",
+        disabled: "#3B3F4780",
         on_disabled: "#D0D0D0A6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#515151FF",
+    divider: "#51555DFF",
     on: "#C7C7C7FF",
-    small_widget: "#41414140",
+    small_widget: "#41454D40",
 )
 """
 
@@ -550,8 +552,8 @@ data = """
     hover: "#5FC384FF",
     pressed: "#3A7851FF",
     selected: "#5FC384FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#000000FF",
     on: "#000000FF",
     disabled: "#5EDB8CFF",
@@ -572,8 +574,8 @@ data = """
     hover: "#5FC384FF",
     pressed: "#3A7851FF",
     selected: "#5FC384FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#030303FF",
     on: "#000000FF",
     disabled: "#5EDB8CFF",
@@ -591,15 +593,15 @@ gid = 1000
 data = """
 (
     base: "#00000000",
-    hover: "#63636333",
+    hover: "#63676F33",
     pressed: "#16161680",
-    selected: "#63636333",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
-    divider: "#FF958733",
-    on: "#FF9587FF",
+    selected: "#63676F33",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
+    divider: "#EAB15C33",
+    on: "#EAB15CFF",
     disabled: "#00000000",
-    on_disabled: "#FF9587A6",
+    on_disabled: "#EAB15CA6",
     border: "#BEBEBEFF",
     disabled_border: "#BEBEBE80",
 )
@@ -612,24 +614,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#1B1B1BC2",
+    base: "#1B1F27C2",
     component: (
-        base: "#2E2E2EC2",
-        hover: "#424242C8",
-        pressed: "#565656CE",
-        selected: "#424242C8",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#2E323AC2",
+        hover: "#42464EC8",
+        pressed: "#565A62CE",
+        selected: "#42464EC8",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#C0C0C033",
         on: "#C0C0C0FF",
-        disabled: "#2E2E2E61",
+        disabled: "#2E323A61",
         on_disabled: "#C0C0C0A6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#434343CE",
+    divider: "#43474FCE",
     on: "#E7E7E7FF",
-    small_widget: "#27272740",
+    small_widget: "#272B3340",
 )
 """
 
@@ -640,24 +642,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#272727FF",
+    base: "#272B33FF",
     component: (
-        base: "#363636FF",
-        hover: "#363636FF",
-        pressed: "#363636FF",
-        selected: "#363636FF",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#363A42FF",
+        hover: "#363A42FF",
+        pressed: "#363A42FF",
+        selected: "#363A42FF",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#CACACA33",
         on: "#CACACAFF",
-        disabled: "#36363680",
+        disabled: "#363A4280",
         on_disabled: "#CACACAA6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#515151FF",
+    divider: "#51555DFF",
     on: "#F8F8F8FF",
-    small_widget: "#34343440",
+    small_widget: "#34384040",
 )
 """
 
@@ -668,24 +670,24 @@ uid = 1000
 gid = 1000
 data = """
 (
-    base: "#343434FF",
+    base: "#343840FF",
     component: (
-        base: "#3B3B3BFF",
-        hover: "#4F4F4FFF",
-        pressed: "#626262FF",
-        selected: "#4F4F4FFF",
-        selected_text: "#E50914FF",
-        focus: "#E50914FF",
+        base: "#3B3F47FF",
+        hover: "#4F535BFF",
+        pressed: "#62666EFF",
+        selected: "#4F535BFF",
+        selected_text: "#EAB15CFF",
+        focus: "#EAB15CFF",
         divider: "#D0D0D033",
         on: "#D0D0D0FF",
-        disabled: "#3B3B3B80",
+        disabled: "#3B3F4780",
         on_disabled: "#D0D0D0A6",
         border: "#BEBEBEFF",
         disabled_border: "#BEBEBE80",
     ),
-    divider: "#515151FF",
+    divider: "#51555DFF",
     on: "#C7C7C7FF",
-    small_widget: "#41414140",
+    small_widget: "#41454D40",
 )
 """
 
@@ -700,8 +702,8 @@ data = """
     hover: "#E09678FF",
     pressed: "#8A5C49FF",
     selected: "#E09678FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#000000FF",
     on: "#000000FF",
     disabled: "#FFA37DFF",
@@ -722,8 +724,8 @@ data = """
     hover: "#E09678FF",
     pressed: "#8A5C49FF",
     selected: "#E09678FF",
-    selected_text: "#E50914FF",
-    focus: "#E50914FF",
+    selected_text: "#EAB15CFF",
+    focus: "#EAB15CFF",
     divider: "#FFFFFFFF",
     on: "#000000FF",
     disabled: "#FFA37DFF",
@@ -739,7 +741,7 @@ postinstall = true
 uid = 1000
 gid = 1000
 data = """
-Some("#E50914FF")
+Some("#EAB15CFF")
 """
 
 # Właściciel całego drzewa .config (installer tworzy katalogi nadrzędne jako root):

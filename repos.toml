@@ -1,7 +1,8 @@
 # E-OS ecosystem manifest — SINGLE SOURCE OF TRUTH for the repo list.
 # Consumed by scripts/eos-repos.sh (clone | update | status | pins | mirrors).
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
-# Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28; the
+# Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28, and
+# those of eos-orbital, eos-orbutils and eos-orbdata since 2026-12-29; the
 # per-repo `github` field decides, `github_owner` is only the default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
@@ -206,25 +207,25 @@ pinned_rev    = "be1d51efce7efdce171e82d1f5fcaf7709cea6d3"
 name   = "eos-orbdata"
 role   = "gui"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-orbdata.git"
+github = "https://github.com/E-ForgeDev/eos-orbdata.git"
 gitlab = "https://gitlab.com/e-os/eos-orbdata.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbdata.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbdata"
 pinned_branch = "master"
-pinned_rev    = "bda3e430941b07cc278927aa553bf54e67ca669a"
+pinned_rev    = "ab736396cb8597af99d33c9a0d5eacff4a62eee6"
 
 [[repo]]
 name   = "eos-orbital"
 role   = "gui"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-orbital.git"
+github = "https://github.com/E-ForgeDev/eos-orbital.git"
 gitlab = "https://gitlab.com/e-os/eos-orbital.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbital.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbital"
 pinned_branch = "master"
-pinned_rev    = "38226c74b0b1e88c5ce487208474fc55b43a25a1"
+pinned_rev    = "63969d327b73c483bb4dd49328a1b3486f238b4d"
 
 [[repo]]
 name   = "eos-orbterm"
@@ -242,13 +243,13 @@ pinned_rev    = "c2a1026a0ffb24b85ab37543b9f8d228163e8353"
 name   = "eos-orbutils"
 role   = "gui"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-orbutils.git"
+github = "https://github.com/E-ForgeDev/eos-orbutils.git"
 gitlab = "https://gitlab.com/e-os/eos-orbutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbutils"
 pinned_branch = "master"
-pinned_rev    = "5931fc160b6203f8b9779eef181773b5e6283363"
+pinned_rev    = "40a664d70e644acb597d654221863f5046594441"
 
 [[repo]]
 name   = "eos-guard"

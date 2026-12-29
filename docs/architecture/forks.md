@@ -1,7 +1,7 @@
 ---
 title: E-OS forks & vendored components
 status: current
-last-reviewed: 2026-12-28
+last-reviewed: 2026-12-29
 owner: Gh0s777tt
 ---
 
@@ -16,7 +16,8 @@ pop-os, etc.) are **not** vendored — they are upstream projects, not Redox, an
 each recipe still fetches from its own upstream.
 
 The copies of `eos-base`, `eos-relibc` and `eos-userutils` live under
-[`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28. The old copies under
+[`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28, those of `eos-orbital`,
+`eos-orbutils` and `eos-orbdata` since 2026-12-29. The old copies under
 `Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
 
 Every recipe below pins an exact `rev`, so a fresh clone builds reproducibly
@@ -35,9 +36,9 @@ upstream (see [known-issues.md](../reference/known-issues.md), U-033), not a fas
 | [`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix |
 | [`eos-userutils`](https://github.com/E-ForgeDev/eos-userutils) | redox-os/userutils | `eos login:` prompt + first-boot OOBE (R-602) |
 | [`eos-bootloader`](https://github.com/Gh0s777tt/eos-bootloader) | redox-os/bootloader | red/black theme + banner |
-| [`eos-orbdata`](https://github.com/Gh0s777tt/eos-orbdata) | redox-os/orbdata | greeter, wallpaper, launcher icon |
+| [`eos-orbdata`](https://github.com/E-ForgeDev/eos-orbdata) | redox-os/orbdata | greeter, wallpaper, launcher icon |
 | [`eos-redoxfs`](https://github.com/Gh0s777tt/eos-redoxfs) | redox-os/redoxfs | hardware AES-XTS (ARMv8 crypto) for FDE |
-| [`eos-orbutils`](https://github.com/Gh0s777tt/eos-orbutils) | redox-os/orbutils | Crimson desktop (launcher/bg), `eos-settings`, `orblogin` greeter |
+| [`eos-orbutils`](https://github.com/E-ForgeDev/eos-orbutils) | redox-os/orbutils | Grafit desktop (dock, top bar, wallpaper), `eos-settings`, `orblogin` greeter |
 | [`eos-pkgar`](https://github.com/Gh0s777tt/eos-pkgar) | redox-os/pkgar | `read_at` hostile-input panic fix (R-F03) |
 | [`eos-pkgutils`](https://github.com/Gh0s777tt/eos-pkgutils) | redox-os/pkgutils | manifest-signature verification (R-703) — on branch `eos` |
 | [`eos-installer`](https://github.com/Gh0s777tt/eos-installer) | redox-os/installer | GUI 0-byte-EFI fix (U-082), `get_target()` (U-085), network pane |
@@ -49,7 +50,7 @@ pinned rev; edit any of them the moment you need to, then bump its `rev` pin.
 
 | Mirror | Upstream | Role |
 |---|---|---|
-| [`eos-orbital`](https://github.com/Gh0s777tt/eos-orbital) | redox-os/orbital | display server |
+| [`eos-orbital`](https://github.com/E-ForgeDev/eos-orbital) | redox-os/orbital | display server |
 | [`eos-orbterm`](https://github.com/Gh0s777tt/eos-orbterm) | redox-os/orbterm | terminal |
 | [`eos-orbclient`](https://github.com/Gh0s777tt/eos-orbclient) | redox-os/orbclient | orbital client lib |
 | [`eos-liborbital`](https://github.com/Gh0s777tt/eos-liborbital) | redox-os/liborbital | orbital C lib |

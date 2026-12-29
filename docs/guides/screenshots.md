@@ -1,7 +1,7 @@
 ---
 title: A visual tour of E-OS
 status: current
-last-reviewed: 2026-08-30
+last-reviewed: 2026-12-29
 owner: Gh0s777tt
 ---
 
@@ -11,6 +11,10 @@ Every capture below is the real system running under QEMU (x86_64 or aarch64) â€
 the same images the `[U-NNN]` CHANGELOG entries cite as proof. Full-resolution
 originals live in `assets/screenshots/` in the repo; these copies are
 web-optimized for the docs site (see `docs/img/README.md`).
+
+> The captures below show the earlier red "Crimson" look. Since 2026-12-29 the desktop uses the
+> Grafit look (see [Desktop environment](../architecture/desktop-environment.md)); new captures
+> have not been taken from a full image yet.
 
 ## Boot â†’ first login
 
