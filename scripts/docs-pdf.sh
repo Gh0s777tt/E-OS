@@ -33,10 +33,22 @@ mdbook build -d public
 
 echo "docs-pdf: printing print.html → $OUT (Chromium headless)"
 mkdir -p "$(dirname "$OUT")"
-# virtual-time-budget lets the mermaid JS finish before the print snapshot.
+# No --virtual-time-budget: with it, Chromium 156 exits 0 and writes no file, for any budget.
+# Without it the print waits for the page to load, and the mermaid diagrams are drawn by then:
+# 5 of 5 runs, two of them on a single CPU (2026-12-29).
+rm -f "$OUT"
+LOG="$(mktemp "${TMPDIR:-/tmp}/docs-pdf.XXXXXX")"
+trap 'rm -f "$LOG"' EXIT
+rc=0
 "$CHROME" --headless --no-sandbox --disable-gpu \
-  --run-all-compositor-stages-before-draw --virtual-time-budget=15000 \
-  --print-to-pdf="$OUT" "file://$(pwd)/public/print.html" 2>/dev/null
+  --print-to-pdf="$OUT" "file://$(pwd)/public/print.html" >"$LOG" 2>&1 || rc=$?
 
-[ -s "$OUT" ] || { echo "docs-pdf: PDF was not produced" >&2; exit 1; }
+# The exit code alone proves nothing (see above), so look at the file too. And show what the
+# browser said: its output used to be discarded, which left a red job without a reason.
+if [ "$rc" != 0 ] || [ "$(head -c 5 "$OUT" 2>/dev/null)" != "%PDF-" ]; then
+  echo "docs-pdf: PDF was not produced (browser exit code $rc). It said:" >&2
+  tail -n 20 "$LOG" >&2
+  "$CHROME" --version >&2 || true
+  exit 1
+fi
 echo "docs-pdf: OK — $OUT ($(du -h "$OUT" | cut -f1))"
