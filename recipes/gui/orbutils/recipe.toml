@@ -2,7 +2,7 @@
 # E-OS vendored mirror of redox-os/orbutils (edit freely; sync via scripts/sync-forks.sh).
 git = "https://gitlab.com/e-os/eos-orbutils.git"
 branch = "master"
-rev = "5931fc160b6203f8b9779eef181773b5e6283363"
+rev = "40a664d70e644acb597d654221863f5046594441"
 
 [build]
 template = "custom"

@@ -2,7 +2,7 @@
 # E-OS vendored mirror of redox-os/orbital (edit freely; sync via scripts/sync-forks.sh).
 git = "https://gitlab.com/e-os/eos-orbital.git"
 branch = "master"
-rev = "38226c74b0b1e88c5ce487208474fc55b43a25a1"
+rev = "63969d327b73c483bb4dd49328a1b3486f238b4d"
 
 [build]
 template = "cargo"

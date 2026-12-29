@@ -147,10 +147,10 @@ w `repos.toml` zgadzają się z polami `rev`/`branch` w recepturze dla wszystkic
 | Repo | Typ | Receptura | Gałąź | Rewizja | vs tip |
 |---|---|---|---|---|---|
 | `eos-orbclient` | B | `recipes/demos/orbclient` | `master` | `be1d51efce` | OK |
-| `eos-orbdata` | C | `recipes/gui/orbdata` | `master` | `bda3e43094` | OK |
-| `eos-orbital` | C | `recipes/gui/orbital` | `master` | `38226c74b0` | OK |
+| `eos-orbdata` | C | `recipes/gui/orbdata` | `master` | `ab736396cb` | OK |
+| `eos-orbital` | C | `recipes/gui/orbital` | `master` | `63969d327b` | OK |
 | `eos-orbterm` | B | `recipes/gui/orbterm` | `master` | `c2a1026a0f` | OK |
-| `eos-orbutils` | C | `recipes/gui/orbutils` | `master` | `8ad7cd8fa8` | OK |
+| `eos-orbutils` | C | `recipes/gui/orbutils` | `master` | `40a664d70e` | OK |
 | `eos-liborbital` | B | `recipes/libs/liborbital` | `master` | `76ba2e79ac` | OK |
 | `eos-guard` | A | `recipes/gui/eos-guard` | `main` | `0626360752` | OK |
 | `eos-notes` | A | `recipes/gui/eos-notes` | `main` | `9f9eae6e7a` | OK |

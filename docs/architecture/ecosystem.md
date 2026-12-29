@@ -7,7 +7,7 @@ owner: Gh0s777tt
 
 # Ecosystem components
 
-E-OS is a Redox OS downstream: a **meta repo** (the cookbook + E-OS config, tools and docs) that **pins component forks** by exact commit. Every fork lives under [`gitlab.com/e-os`](https://gitlab.com/e-os) (source of truth) and is mirrored to [`github.com/Gh0s777tt`](https://github.com/Gh0s777tt) (read-only); `eos-base`, `eos-relibc` and `eos-userutils` are mirrored to [`github.com/E-ForgeDev`](https://github.com/E-ForgeDev) instead.
+E-OS is a Redox OS downstream: a **meta repo** (the cookbook + E-OS config, tools and docs) that **pins component forks** by exact commit. Every fork lives under [`gitlab.com/e-os`](https://gitlab.com/e-os) (source of truth) and is mirrored to [`github.com/Gh0s777tt`](https://github.com/Gh0s777tt) (read-only); `eos-base`, `eos-relibc`, `eos-userutils`, `eos-orbital`, `eos-orbutils` and `eos-orbdata` are mirrored to [`github.com/E-ForgeDev`](https://github.com/E-ForgeDev) instead.
 
 > **Where the exact pins live:** [`repos.toml`](https://gitlab.com/e-os/e-os/-/blob/main/repos.toml)
 > is the single source of truth for the repo list *and* the pinned revisions —
@@ -65,10 +65,10 @@ shared [eos-ui](https://gitlab.com/e-os/eos-ui) Slint-on-Orbital backend.
 | Repo | Branch | E-OS changes vs upstream |
 |------|--------|--------------------------|
 | [eos-orbclient](https://gitlab.com/e-os/eos-orbclient) | `master` | — |
-| [eos-orbdata](https://gitlab.com/e-os/eos-orbdata) | `master` | E-OS branding assets (Crimson login, wallpaper, launcher icon) |
+| [eos-orbdata](https://gitlab.com/e-os/eos-orbdata) | `master` | E-OS branding assets (Grafit greeter backdrop, wallpaper, launcher icon) |
 | [eos-orbital](https://gitlab.com/e-os/eos-orbital) | `master` | — |
 | [eos-orbterm](https://gitlab.com/e-os/eos-orbterm) | `master` | — |
-| [eos-orbutils](https://gitlab.com/e-os/eos-orbutils) | `master` | Crimson desktop (launcher/bg), `eos-settings`, `orblogin` greeter |
+| [eos-orbutils](https://gitlab.com/e-os/eos-orbutils) | `master` | Grafit desktop (dock, top bar, wallpaper), `eos-settings`, `orblogin` greeter |
 
 ## Libraries
 

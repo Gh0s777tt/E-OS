@@ -1,10 +1,10 @@
-# E-OS fork of redox-os/orbdata — NOT a pure mirror: carries the Crimson
-# branding assets (red/black login theme, wallpaper, launcher icon). Bump `rev`
+# E-OS fork of redox-os/orbdata — NOT a pure mirror: carries the Grafit
+# branding assets (greeter backdrop, wallpaper, launcher icon). Bump `rev`
 # to the eos-orbdata tip after any asset change (see repos.toml + docs/architecture/forks.md).
 [source]
 git = "https://gitlab.com/e-os/eos-orbdata.git"
 branch = "master"
-rev = "bda3e430941b07cc278927aa553bf54e67ca669a"
+rev = "ab736396cb8597af99d33c9a0d5eacff4a62eee6"
 
 [build]
 template = "custom"
