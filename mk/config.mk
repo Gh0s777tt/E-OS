@@ -191,17 +191,14 @@ MOUNT_DIR=$(BUILD)/filesystem
 ## clone that `make` runs in carries its own tags — and an artefact whose NAME depends on
 ## clone state is the opposite of a reproducible build.
 ##
-## This disagrees with the image, which is finding G-17 and is NOT fixed here:
-##   config/x86_64/eos.toml:99     VERSION_ID="0.1.0"   <- what a booted E-OS reports
-##   config/aarch64/eos.toml:97    VERSION_ID="0.1.0"
-##   git tag (source of truth)     v0.2.0               <- what a user downloads
+## The image states the version too, as literals: config/{x86_64,aarch64}/eos.toml
+## (os-release, /etc/issue, Welcome.txt) and recipes/other/eos/recipe.toml. They said 0.1.0
+## while this said 0.2.0 (finding G-17). Change them together, with the codename from
+## ROADMAP.md section 2; scripts/eos-check-version.py (integrity check 28) refuses a mismatch.
+## Setting EOS_VERSION from outside renames the medium and does NOT change those files.
 ##
-## NOT on that list, though an earlier version of this comment wrongly put it there:
-## config/base.toml:104 says VERSION_ID="0.9.0" under NAME="Redox OS". That is UPSTREAM
-## Redox's version, correctly stated, in the base config the E-OS config overrides. It is
-## not a fourth opinion about what version E-OS is.
-## Reconciling them means deciding which one /etc/os-release should carry; that is its own
-## change. Until then this variable governs the FILENAME only, and says so.
+## config/base.toml says VERSION_ID="0.9.0" under NAME="Redox OS". That is UPSTREAM Redox's
+## version, correctly stated, in the base config the E-OS config overrides.
 EOS_VERSION?=0.2.0
 
 ## The installation medium. Named, not `redox-live.iso`.

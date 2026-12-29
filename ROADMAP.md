@@ -525,7 +525,7 @@ eight false claims into a fresh document. Their evidence is in the *Verified* co
 | S-15 | **Pin apt versions in the container files** | open — `podman/redox-base-containerfile:18`, `:95`, `redox-toolchain-containerfile:18`, `redox-gdb-containerfile:16` all install without versions | Medium | Gh0s777tt | 2 h | `C-17`, `G-16` |
 | S-16 | **Build a current `git`** | open — the image ships `git 2.13.1` (2017). Since 2026-12-28 it is compiled from the pinned tarball (`ADR-0012`), but the version is unchanged | **High** | Gh0s777tt | 4 h | `C-8`, `G-8` |
 | S-17 | **Repoint 22 recipes from the GitHub mirror to `gitlab.com/e-os`** | **done** — `grep -rl Gh0s777tt recipes/` → **0 files** | Medium | Gh0s777tt | 2 h | `G-10`, `ADR-0001` |
-| S-18 | **One source of product version** | open, and **worse than recorded**: three disagreeing sources, not two — `mk/config.mk:189` `EOS_VERSION?=0.2.0`, `config/{aarch64,x86_64}/eos.toml` `VERSION_ID="0.1.0"`, root `Cargo.toml:3` `version = "0.1.0"`, against signed tag `v0.2.0` | Medium | Gh0s777tt | 1 h | `G-17` |
+| S-18 | **One source of product version** | **done** 2026-12-29 — the image states `0.2.0 (Identity)`, the same as `EOS_VERSION`; integrity check 28 compares them. The Grafit wallpaper and greeter backdrop carry no version. Root `Cargo.toml` is the build tool's version, not the product's | Medium | Gh0s777tt | 1 h | `G-17` |
 | S-19 | **Second maintainer or a written recovery procedure** | open — single-person project, no break-glass path; see also `R-614c` | **High** | operator 🔑 | 1 d | `C-18`, `G-12` |
 | S-20 | **SBOM generated and committed per tag** | open — `sbom/` holds only `eos-0.1.0-aarch64.cdx.json` and `eos-0.1.0-x86_64.cdx.json` | Medium | Gh0s777tt | 2 h | `C-14` |
 

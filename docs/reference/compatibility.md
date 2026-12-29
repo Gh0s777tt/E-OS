@@ -262,30 +262,24 @@ i w bieżącym drzewie (8 plików, przywrócone w `7c4380585`). Wcześniej te wo
 wyłącznie na `chore/security-hardening`, i to opisywało zdanie poniżej. Zdanie powyżej opisuje więc plik z niescalonej gałęzi, nie
 bramkę, która dziś gdziekolwiek działa.
 
-### 5.2 Wersja produktu — `G-17`, **NIE naprawione**
-
-Cztery miejsca, trzy różne odpowiedzi:
+### 5.2 Wersja produktu — `G-17`, naprawione 2026-12-29
 
 | Gdzie | Wartość | Co to znaczy |
 |---|---|---|
-| tag gita | **`v0.2.0`** (2026-08-22, podpisany) | to, co użytkownik pobiera |
-| `mk/config.mk:185` | `EOS_VERSION?=0.2.0` | **tylko nazwa pliku** nośnika, i mówi to wprost |
-| `config/x86_64/eos.toml:99`, `config/aarch64/eos.toml:97` | `VERSION_ID="0.1.0"` | co system **raportuje o sobie** w `/etc/os-release` |
-| `config/base.toml:104` | `VERSION_ID="0.9.0"` | odziedziczone po Redoksie, nie po E-OS |
+| tag gita | **`v0.2.0`** (2026-08-22, podpisany) | punkt w historii; obrazów dla niego nie opublikowano |
+| `mk/config.mk` | `EOS_VERSION?=0.2.0` | nazwa pliku nośnika i wartość, z którą porównuje bramka |
+| `config/{x86_64,aarch64}/eos.toml` | `0.2.0 (Identity)` | `/etc/os-release`, baner logowania, `Welcome.txt` |
+| `recipes/other/eos/recipe.toml` | `0.2.0 Identity` | `eos-welcome` i `/usr/share/eos/eos-release` |
+| `config/base.toml` | `VERSION_ID="0.9.0"` | wersja Redoksa, nadpisywana przez konfigurację E-OS |
 
-Piąte miejsce, którego lista `G-17` nie wymienia, a które znalazłem czytając drzewo:
-`recipes/other/eos/recipe.toml:17` i `:113` **wpisują `E-OS 0.1.0 Genesis` na sztywno**
-w `/usr/bin/eos-welcome` i `/usr/share/eos/eos-release`. Zmiana `VERSION_ID` nie ruszy tych
-dwóch — trzeba edytować skrypt receptury.
+Zgodności pilnuje `scripts/eos-check-version.py` (kontrola 28 w `ci-integrity.sh`). Nazwę kodową
+bierze z tabeli wydań w `ROADMAP.md` §2. `EOS_VERSION` podane z zewnątrz zmienia tylko nazwę
+nośnika, nie treść systemu.
 
-`mk/config.mk:172-184` jest jedynym z tych miejsc, które **przyznaje się do rozjazdu**
-w komentarzu i zawęża swój zakres do nazwy pliku. Wersja **nie jest** wywodzona z gita
-świadomie: `git describe` w drzewie budowania zwraca `roadmap-u066`, bo klon, w którym
-działa `make`, niesie własne tagi.
+Tapeta i tło logowania Grafit nie mają wrysowanej wersji. Bramka nie czyta obrazów.
 
-**Żadna bramka nie porównuje tych czterech (pięciu) wartości.** `EOS_VERSION` istnieje
-**wyłącznie** na `feat/m1-bootable-medium` — na `main` i pięciu innych gałęziach
-`grep -c EOS_VERSION mk/config.mk` daje `0`.
+Wersja **nie jest** wywodzona z gita świadomie: `git describe` w drzewie budowania zwraca
+`roadmap-u066`, bo klon, w którym działa `make`, niesie własne tagi.
 
 ---
 
