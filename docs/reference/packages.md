@@ -1,7 +1,7 @@
 ---
 title: E-OS Package Repository
 status: current
-last-reviewed: 2026-08-30
+last-reviewed: 2026-12-29
 owner: Gh0s777tt
 ---
 
@@ -20,7 +20,8 @@ After `make CI=1 CONFIG_NAME=eos all`, the repo lives in `repo/<target>/`:
 ```
 repo/x86_64-unknown-redox/
 ├── repo.toml          # index: build_id + [packages] name -> blake3 hash
-├── base.pkgar         # one signed package per recipe (~58 packages)
+├── base.pkgar         # one signed package per recipe (76 on x86_64, 2026-12-29)
+├── base.toml          # its description: version, size, hash, dependencies
 ├── cosmic-term.pkgar
 ├── userutils.pkgar    # (the E-OS-forked, branded build)
 └── …                  # ~463 MB total per architecture
@@ -29,12 +30,30 @@ repo/x86_64-unknown-redox/
 - **`repo.toml`** is the index clients read to resolve and verify packages.
 - Each **`.pkgar`** is content-addressed (blake3) and **ed25519-signed**; the
   matching public key is `id_ed25519.pub.toml` (`pkey = …`). Clients verify the
-  signature before installing — this per-package check is genuine and works today.
-  ⚠️ Two limits it does **not** cover: the *index* (`repo.toml`) is signed at
-  publish time but verified by no client (`R-703`), and on the **post-install
-  remote path** the pubkey itself is fetched TOFU from the same host that serves
-  the packages, so a hostile host can supply its own key with self-consistent
-  signatures (`R-702`; the installer path does pin a key).
+  signature before installing.
+
+### What a published channel contains
+
+The build output is not published as it is. [`scripts/eos-stage-repo.py`](../../scripts/eos-stage-repo.py)
+checks it and prepares the signed files; both publish scripts call it and stop if it fails.
+
+| File | Contents | Protected by |
+|---|---|---|
+| `repo.toml` | package name → blake3, plus `serial`, `expires` and `catalog_sha256` | `repo.toml.sig` |
+| `repo.toml.sig` | ed25519 + ML-DSA-65 signature | the key pinned in the image, `/etc/pkg/eos-repo-sign.pub.toml` |
+| `catalog.toml` | the descriptions of all packages in one file | `catalog_sha256` in the signed index |
+| `<pkg>.pkgar` | the package | its own signature and the blake3 in the signed index |
+| `<pkg>.toml` | the description of one package, for older clients | nothing |
+
+- **Complete or nothing.** Every package in the index needs its `.pkgar` and `.toml`, every file
+  needs an index entry, and hashes, sizes, signing key and dependencies have to agree.
+- **The index expires after 90 days** (`EOS_REPO_EXPIRES_DAYS`). Clients refuse an expired index, so
+  a channel has to be published again before then, even when no package changed.
+- **`serial` only grows.** Clients remember the highest one they accepted and refuse a lower one.
+
+The client in the current images checks the index signature, `serial`, `expires` and package hashes.
+Checking `catalog.toml`, refusing an older version of a package and refusing to work without a
+pinned key need the next `eos-pkgutils` pin.
 
 > Provenance flows through: the E-OS source forks (`userutils`, `orbdata`,
 > `bootloader`) are cooked locally and packaged here, so the repo carries the
@@ -69,7 +88,7 @@ flat release assets cannot serve):
 Publish after a build with
 [`scripts/publish-repo-pages.sh`](../../scripts/publish-repo-pages.sh)`
 [TARGET]` — it stages `pkg/<target>/` + the public key, verifies no package
-exceeds GitHub's 100 MB blob limit, and **force-pushes a single orphan commit**
+exceeds GitHub's 100 MB blob limit, signs the index, and **force-pushes a single orphan commit**
 to the hosting repo's `main` (history is discarded each publish, so the hosting
 repo never grows). Once the repo is populated and stable, add a
 `/etc/pkg.d/50_eos` entry to `config/*/eos.toml` pointing clients at the URL
@@ -86,9 +105,10 @@ shipped images).
 
 ## Status
 
-The repo is **produced and signed** for x86_64 + aarch64 every build. **Public
-hosting infrastructure is live**: the `eos-pkg-<arch>` Pages repos exist with
-Pages enabled, and `scripts/publish-repo-pages.sh` publishes to them. Remaining
-for `R-1003`: run the first publish from a build rig, then wire
-`/etc/pkg.d/50_eos` into the image configs and generate an E-OS-owned package
-signing key (kept off-repo).
+- **aarch64** is published, but by the old script: its index has no `serial` or `expires` and the
+  `<pkg>.toml` files are missing, so `pkg install` cannot work from it (`S-11`).
+- **x86_64** is not published (`S-10`); its `50_eos` entry is commented out.
+- Tested on 2026-12-29 with a local x86_64 channel of 76 packages, signed with a throwaway key, in
+  QEMU: install and update work; a replaced package, a bad signature, an older index, an expired
+  index and a changed catalog are refused. This used the new `eos-pkgutils` and kernel, which are not
+  pinned yet. Nothing was published.
