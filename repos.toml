@@ -2,7 +2,7 @@
 # Consumed by scripts/eos-repos.sh (clone | update | status | pins | mirrors).
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
 # Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28, and
-# those of eos-orbital, eos-orbutils and eos-orbdata since 2026-12-29; the
+# those of eos-orbital, eos-orbutils, eos-orbdata, eos-kernel and eos-pkgutils since 2026-12-29; the
 # per-repo `github` field decides, `github_owner` is only the default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
@@ -31,7 +31,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/base.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/base"
 pinned_branch = "eos-july"
-pinned_rev    = "0f46a93ceae6a0e5268e679396bcf06ac3796c7c"
+pinned_rev    = "1ea0bab9aabdb81fc000118a65787c9d71dc339b"
 
 [[repo]]
 name   = "eos-bootloader"
@@ -49,13 +49,13 @@ pinned_rev    = "d421744251bfa3a406c8e9e85f783c76ab1cd79e"
 name   = "eos-kernel"
 role   = "core-critical"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-kernel.git"
+github = "https://github.com/E-ForgeDev/eos-kernel.git"
 gitlab = "https://gitlab.com/e-os/eos-kernel.git"
 upstream = "https://gitlab.redox-os.org/redox-os/kernel.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/kernel"
 pinned_branch = "eos-july"
-pinned_rev    = "83fd25342d8dfdba8a40fac9e14de9eb2593cb8e"
+pinned_rev    = "8f037f29f0cd87d9bca2772fcd5187aa49fc99b1"
 
 [[repo]]
 name   = "eos-redoxfs"
@@ -79,7 +79,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/relibc.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/relibc"
 pinned_branch = "eos-july"
-pinned_rev    = "1dd4bb59ccee57fb93107a50e1a52a9c9af325e2"
+pinned_rev    = "e8beeacb0f0ac7d0ebc22087dc323f7faec07a12"
 
 # ── core ────────────────────────────────────────────────────────
 [[repo]]
@@ -170,13 +170,13 @@ pinned_rev    = "78e644ad5fa8d5eddfc15fed71ea3e93fea71b5e"
 name   = "eos-pkgutils"
 role   = "core"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-pkgutils.git"
+github = "https://github.com/E-ForgeDev/eos-pkgutils.git"
 gitlab = "https://gitlab.com/e-os/eos-pkgutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/pkgutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/pkgutils"
 pinned_branch = "eos"
-pinned_rev    = "9d2b11e76be947a16b0950b56a048f7f0fbb7a9c"
+pinned_rev    = "526ef9dd18ceb05b06caaff7d9fd1a245f03dce1"
 
 [[repo]]
 name   = "eos-userutils"

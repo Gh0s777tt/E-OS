@@ -1483,7 +1483,7 @@ DirectStorage, NPU and local AI).
 | `R-905` | **netstack multi-adapter / multi-homing.** It detects every `network.*` adapter but binds only the first (explicit FIXME); a prerequisite for any future Wi-Fi coexisting with Ethernet `[P2·L·🖥️]` | T2 | 🔴 |
 | `R-906` | **dhcpd lease renewal (T1/T2 timers).** `dhcpd` is one-shot with no renewal loop, so a long-running machine silently loses its lease `[P2·S·🖥️]` | T2 | 🔴 |
 | `R-907` | **e1000e (8086:10d3) in the base `e1000d` catalogue.** The default q35 NIC is only in the x86_64 overlay, so a real Intel box outside that overlay binds no driver `[P2·S·🖥️]` | T2 | 🔴 |
-| `R-910` | **Multi-gig wired NIC drivers** — RTL8125 (2.5GbE), Intel I225/I226, then Aquantia. Writable in-tree, but no QEMU model exists, so verification needs real silicon `[P2·M·⚙️]` | T2 | 🔴 |
+| `R-910` | **Multi-gig wired NIC drivers** — RTL8125 (2.5GbE), Intel I225/I226, then Aquantia. Writable in-tree, but no QEMU model exists, so verification needs real silicon `[P2·M·⚙️]`. **2026-12-29:** `igcd` covers I225/I226 and the igb cards; checked only on QEMU's 82576. RTL8125 and Aquantia are not started | T2 | 🟡 |
 | `R-911` | **USB Audio Class driver (`usbaudiod`)** — UAC1 output → input → UAC2; QEMU-verifiable via `-device usb-audio`. Hi-Res is a later T3 stretch; DSD/MQA/object audio are T4 `[P2·M·🖥️]` | T2 | 🔴 |
 | `R-912` | **Software RAID 0/5/10** extending the `raid1d` family — RAID-0 trivial, RAID-5/6 parity moderate, **plus the already-scoped `R-501b` (resync/rebuild) and `R-501c` (root-on-RAID)**, which are folded in here rather than re-minted. Two QEMU disks suffice. Same work as `V2-D04` `[P2·M·🖥️]` · **blocked by `R-F04`** | T2 | 🔴 |
 | `R-913` | **TPM 2.0 driver plus measured boot** — a TIS/CRB MMIO driver (QEMU-testable via `swtpm`) plus measured-boot PCR extension feeding the Secure Boot chain. Same work as `V2-N02`; **the fifth trust layer is still empty**. VBS/HVCI-class guarantees are T4 — a microkernel lacks that substrate. Also the boundary on binding FDE to hardware: until it exists, "the disk is encrypted" does not mean "this disk in this machine" `[P2·L·🖥️→⚙️]` | T2/T3 | 🔴 |
@@ -2817,13 +2817,13 @@ USB in E-OS is **xHCI-based** (`drivers/usb/xhcid`), so **all USB versions are c
 controller level** — xHCI is backward-compatible and `xhcid` handles Low/Full/High speed
 (USB 1.1/2.0) and SuperSpeed / SuperSpeed+ (USB 3.0–3.2). Support is added **per device class** by
 writing a class driver and registering it in `drivers/usb/xhcid/drivers.toml` (class/subclass/
-protocol → driver command). `usbhubd` handles hubs, so hub topology works.
+protocol → driver command). `usbhubd` handles hubs. Until 2026-12-29 this was wrong: devices behind a hub usually did not start (`eos-base!33`, `eos-relibc!4`, `eos-kernel!4`). Now checked in QEMU, real hubs are not.
 
 | Device class | Code | Driver | Status | Testable in QEMU |
 |---|---|---|---|---|
 | **HID** — keyboards, mice, gamepads | 3 | `usbhidd` | ✅ done | ✅ (`usb-kbd`, `usb-mouse`, `usb-tablet`) |
 | Xbox 360 controller (vendor HID) | 0xFF/93 | `usbhidd` | ✅ done | ⚠️ (needs a passthrough pad) |
-| **Hubs** — multi-device topology | 9 | `usbhubd` | ✅ done | ✅ (`usb-hub`) |
+| **Hubs** — multi-device topology | 9 | `usbhubd` | ✅ done 2026-12-29, up to 15 ports; not tried on real hubs | ✅ (`usb-hub`) |
 | **Mass storage** — flash drives, USB HDD | 8/6 | `usbscsid` | ✅ done — re-enabled and fixed; the "XHCI errors" were a `daemon`-crate `INIT_NOTIFY` bug, not SCSI/xHCI (`U-054`) | ✅ (`usb-storage`) |
 | **Audio** — headsets, speakers, mics | 1 | *(none — `usbaudiod` to write)* | ⏳ planned | ✅ (`usb-audio`) |
 | **Printer** | 7 | *(none — `usbprinterd` to write)* | ⏳ planned | 🟡 (no native model; raw test) |

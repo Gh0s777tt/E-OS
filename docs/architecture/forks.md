@@ -17,7 +17,7 @@ each recipe still fetches from its own upstream.
 
 The copies of `eos-base`, `eos-relibc` and `eos-userutils` live under
 [`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28, those of `eos-orbital`,
-`eos-orbutils` and `eos-orbdata` since 2026-12-29. The old copies under
+`eos-orbutils`, `eos-orbdata`, `eos-kernel` and `eos-pkgutils` since 2026-12-29. The old copies under
 `Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
 
 Every recipe below pins an exact `rev`, so a fresh clone builds reproducibly
@@ -31,16 +31,16 @@ upstream (see [known-issues.md](../reference/known-issues.md), U-033), not a fas
 
 | Fork | Upstream | E-OS work |
 |---|---|---|
-| [`eos-kernel`](https://github.com/Gh0s777tt/eos-kernel) | redox-os/kernel | aarch64 FEAT_RNG emul, INTx, sched_yield, virtual-timer, INTx-EOI deadlock fix |
-| [`eos-base`](https://github.com/E-ForgeDev/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx |
-| [`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix |
+| [`eos-kernel`](https://github.com/E-ForgeDev/eos-kernel) | redox-os/kernel | aarch64 FEAT_RNG emul, INTx, sched_yield, virtual-timer, INTx-EOI deadlock fix; futex, timed waits and stale events |
+| [`eos-base`](https://github.com/E-ForgeDev/eos-base) | redox-os/base | nvmed INTx, pcid `_PRT`, virtio-core INTx; USB hubs, `igcd` |
+| [`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) | redox-os/relibc | static-TLS layout / TLSDESC / TPOFF fix; fork and exec with threads |
 | [`eos-userutils`](https://github.com/E-ForgeDev/eos-userutils) | redox-os/userutils | `eos login:` prompt + first-boot OOBE (R-602) |
 | [`eos-bootloader`](https://github.com/Gh0s777tt/eos-bootloader) | redox-os/bootloader | red/black theme + banner |
 | [`eos-orbdata`](https://github.com/E-ForgeDev/eos-orbdata) | redox-os/orbdata | greeter, wallpaper, launcher icon |
 | [`eos-redoxfs`](https://github.com/Gh0s777tt/eos-redoxfs) | redox-os/redoxfs | hardware AES-XTS (ARMv8 crypto) for FDE |
 | [`eos-orbutils`](https://github.com/E-ForgeDev/eos-orbutils) | redox-os/orbutils | Grafit desktop (dock, top bar, wallpaper), `eos-settings`, `orblogin` greeter |
 | [`eos-pkgar`](https://github.com/Gh0s777tt/eos-pkgar) | redox-os/pkgar | `read_at` hostile-input panic fix (R-F03) |
-| [`eos-pkgutils`](https://github.com/Gh0s777tt/eos-pkgutils) | redox-os/pkgutils | manifest-signature verification (R-703) — on branch `eos` |
+| [`eos-pkgutils`](https://github.com/E-ForgeDev/eos-pkgutils) | redox-os/pkgutils | manifest-signature verification (R-703), signed catalog, safe updates — on branch `eos` |
 | [`eos-installer`](https://github.com/Gh0s777tt/eos-installer) | redox-os/installer | GUI 0-byte-EFI fix (U-082), `get_target()` (U-085), network pane |
 
 ## Vendored mirrors (pure mirrors, unmodified — yet)
@@ -67,6 +67,9 @@ pinned rev; edit any of them the moment you need to, then bump its `rev` pin.
 `scripts/sync-forks.sh` reports, for each **pure mirror**, whether ours is
 up-to-date / behind / diverged versus upstream; `--push` fast-forwards the
 behind ones. After syncing, bump the `rev` pins in the recipes and rebuild.
+
+Programs link `eos-relibc` statically, so a new relibc needs all of them rebuilt. Both build scripts
+do this through `scripts/eos-relibc-fresh.sh`; plain `make` does not.
 **Every repo in the "Modified forks" table above is excluded from
 fast-forwarding** — they carry E-OS commits, so updating them means rebasing our
 commits onto new upstream (see [known-issues.md](../reference/known-issues.md), U-033), never

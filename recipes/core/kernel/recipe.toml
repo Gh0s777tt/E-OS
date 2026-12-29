@@ -5,7 +5,7 @@
 # redox-os/kernel mainline (July). Upstream: https://gitlab.redox-os.org/redox-os/kernel.git
 git = "https://gitlab.com/e-os/eos-kernel.git"
 branch = "eos-july"
-rev = "83fd25342d8dfdba8a40fac9e14de9eb2593cb8e"
+rev = "8f037f29f0cd87d9bca2772fcd5187aa49fc99b1"
 
 [build]
 template = "custom"
