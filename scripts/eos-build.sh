@@ -89,7 +89,7 @@ serial="$(git rev-list --count HEAD 2>/dev/null || true)"
 if ! podman run --rm --cap-add SYS_ADMIN --device /dev/fuse --network=host --pids-limit=-1 \
   -v "$VOL":/work -v eos-root:/root --env PODMAN_BUILD=0 \
   --env EOS_REPO_SERIAL="$serial" localhost/redox-base:latest \
-  bash -lc "set -o pipefail; cd /work/redox && make CI=1 ARCH=$ARCH CONFIG_NAME=eos all build/$ARCH/eos/$MEDIUM_NAME 2>&1 | tail -3"; then
+  bash -lc "set -o pipefail; cd /work/redox && bash scripts/eos-relibc-fresh.sh $ARCH && make CI=1 ARCH=$ARCH CONFIG_NAME=eos all build/$ARCH/eos/$MEDIUM_NAME 2>&1 | tail -3"; then
   echo "!! make FAILED. Only its last 3 lines are above -- a compile error is usually further up."
   echo "!! Re-run WITHOUT the tail to see all of it:"
   echo "!!   podman run --rm --cap-add SYS_ADMIN --device /dev/fuse --network=host --pids-limit=-1 \\"

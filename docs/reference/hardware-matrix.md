@@ -1,7 +1,7 @@
 ---
 title: E-OS hardware & driver support matrix (x86_64 + aarch64)
 status: current
-last-reviewed: 2026-08-30
+last-reviewed: 2026-12-29
 owner: Gh0s777tt
 ---
 
@@ -46,6 +46,8 @@ owner: Gh0s777tt
 | Intel e1000 | `8086:1004/100e/100f/109a/1503` | `e1000d` | ✅ **Verified** — bound + initialised (`8086:100e`) |
 | Intel e1000e (82574L) — **default q35 NIC** | `8086:10d3` | `e1000d` (via E-OS overlay) | ✅ **Verified** — bound + initialised from the built eos image |
 | Intel 10GbE (ixgbe) | `8086:` 82598/82599/X5xx | `ixgbed` | ▫ Present |
+| Intel 82576 (igb) | `8086:10c9` | `igcd` | ✅ **Verified** 2026-12-29 — packages downloaded over it |
+| Intel I210/I211/I350, I225/I226 (2.5GbE) | `8086:` see `igcd/config.toml` in eos-base | `igcd` | ▫ Present (no QEMU model, not tried on hardware) |
 | Realtek RTL8139 | `10ec:8139` | `rtl8139d` | ✅ **Verified** — bound + initialised |
 | Realtek RTL8168/8169 | `10ec:8168/8169` | `rtl8168d` | ▫ Present (no QEMU model to test) |
 
@@ -62,7 +64,8 @@ owner: Gh0s777tt
 | Device | PCI match | Driver | Status |
 |---|---|---|---|
 | xHCI (USB 3) | class `0C:03:30` | `xhcid` | ✅ **Verified** — bound |
-| USB HID / hub / mass-storage | — | `usbhidd`, `usbhubd`, `usbscsid` | ▫ Present |
+| USB keyboard, also behind a hub | — | `usbhidd`, `usbhubd` | ✅ **Verified** 2026-12-29 in QEMU; real hubs not tried |
+| USB mass storage | — | `usbscsid` | ▫ Present |
 | PS/2 keyboard & mouse | — | `ps2d` (initfs) | ▫ Present |
 
 ## VM guest

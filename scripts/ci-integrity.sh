@@ -635,5 +635,16 @@ else
   cannot "check 26 could not run: python3 is missing -- channel completeness is UNCHECKED"
 fi
 
+# 27) A moved relibc pin reaches the programs. They link relibc statically and neither make nor
+# cookbook notices the change, so both build scripts call eos-relibc-fresh.sh before make.
+out="$(bash scripts/eos-relibc-fresh.sh --selftest 2>&1)"; rc=$?
+missing="$(grep -LE '^[^#]*bash scripts/eos-relibc-fresh\.sh' scripts/ci-build-image.sh scripts/eos-build.sh || true)"
+if [ "$rc" -eq 0 ] && [ -z "$missing" ]; then
+  ok "${out##*relibc-fresh selftest: }"
+else
+  printf '%s\n' "$out" "$missing"
+  bad "a build can ship programs with an old relibc"
+fi
+
 [ "$fail" -eq 0 ] && echo "integrity: PASS" || echo "integrity: FAIL"
 exit $fail

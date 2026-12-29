@@ -24,7 +24,7 @@ odczytu**, zasilanym push-mirrorem GitLaba. Przepisy pobierają przypięte rewiz
 GitHuba, bo to ono jest publicznie dostępne bez uwierzytelnienia.
 
 > **Uzupełnienie, 2026-12-28.** Kopie `eos-base`, `eos-relibc` i `eos-userutils` są pod
-> `E-ForgeDev/*` (od 2026-12-29 także `eos-orbital`, `eos-orbutils` i `eos-orbdata`), pozostałe pod `Gh0s777tt/*`. O adresie decyduje pole `github` w `repos.toml`.
+> `E-ForgeDev/*` (od 2026-12-29 także `eos-orbital`, `eos-orbutils`, `eos-orbdata`, `eos-kernel` i `eos-pkgutils`), pozostałe pod `Gh0s777tt/*`. O adresie decyduje pole `github` w `repos.toml`.
 > Sama decyzja się nie zmienia: GitLab jest źródłem prawdy, GitHub kopią do odczytu.
 
 ## Odrzucone warianty

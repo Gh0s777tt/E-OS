@@ -111,6 +111,7 @@ podman exec --env EOS_REPO_SERIAL="$SERIAL" --env GIT_TERMINAL_PROMPT=0 --env JO
   fi
   export COOKBOOK_MAKE_JOBS=\$JOBS; echo \"jobs: \$JOBS\"
   cargo build --release --bin repo --bin repo_builder --bin cookbook_redoxer
+  bash scripts/eos-relibc-fresh.sh $ARCH
   rm -f $B/repo.tag $B/harddrive.img $MEDIUM
   make CI=1 ARCH=$ARCH CONFIG_NAME=$CONFIG_NAME all $MEDIUM
 " > "$LOG" 2>&1 || rc=$?

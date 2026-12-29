@@ -4,7 +4,7 @@ git = "https://gitlab.com/e-os/eos-pkgutils.git"
 # U-081 (R-703): the eos branch carries client-side repo.toml manifest signature
 # verification (a6c705b) + its regression test (5643d21).
 branch = "eos"
-rev = "9d2b11e76be947a16b0950b56a048f7f0fbb7a9c"
+rev = "526ef9dd18ceb05b06caaff7d9fd1a245f03dce1"
 
 [build]
 template = "cargo"

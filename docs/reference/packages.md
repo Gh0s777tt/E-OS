@@ -51,9 +51,9 @@ checks it and prepares the signed files; both publish scripts call it and stop i
   a channel has to be published again before then, even when no package changed.
 - **`serial` only grows.** Clients remember the highest one they accepted and refuse a lower one.
 
-The client in the current images checks the index signature, `serial`, `expires` and package hashes.
-Checking `catalog.toml`, refusing an older version of a package and refusing to work without a
-pinned key need the next `eos-pkgutils` pin.
+The client checks the index signature, `serial`, `expires`, `catalog.toml` and package hashes. It
+refuses an older version of an installed package, and refuses to work without a pinned key. Images
+built before 2026-12-30 check only the signature, `serial`, `expires` and package hashes.
 
 > Provenance flows through: the E-OS source forks (`userutils`, `orbdata`,
 > `bootloader`) are cooked locally and packaged here, so the repo carries the
@@ -110,5 +110,4 @@ shipped images).
 - **x86_64** is not published (`S-10`); its `50_eos` entry is commented out.
 - Tested on 2026-12-29 with a local x86_64 channel of 76 packages, signed with a throwaway key, in
   QEMU: install and update work; a replaced package, a bad signature, an older index, an expired
-  index and a changed catalog are refused. This used the new `eos-pkgutils` and kernel, which are not
-  pinned yet. Nothing was published.
+  index and a changed catalog are refused. Nothing was published.
