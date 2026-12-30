@@ -189,7 +189,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/userutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/userutils"
 pinned_branch = "eos-july"
-pinned_rev    = "d0cdfa929874bd165c162ccaf3a4ce8488896b21"
+pinned_rev    = "fb41704e91994e772c399d422473c24dcde1b26e"
 
 # ── gui ─────────────────────────────────────────────────────────
 [[repo]]
@@ -250,7 +250,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/orbutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbutils"
 pinned_branch = "master"
-pinned_rev    = "40a664d70e644acb597d654221863f5046594441"
+pinned_rev    = "90fb632e9450316fd6e5a6361ea7240d7bfe2ff3"
 
 [[repo]]
 name   = "eos-guard"

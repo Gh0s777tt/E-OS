@@ -26,6 +26,11 @@ weryfikacji adwersaryjnej (67 obalonych). Każda poprawka poniżej ma pomiar w o
 stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z właściwego powodu.
 
 ### Added
+- **Ekran logowania mówi, co jest nie tak, i pozwala się cofnąć; hasło wymaga znaku specjalnego; zegar zna czas zimowy — piny `eos-userutils` `fb41704e` i `eos-orbutils` `90fb632e`.**
+  - Pod okienkiem widać powód odmowy: zły login lub hasło, za krótkie hasło, brak znaku specjalnego, niezgodne hasła. Odrzucone hasło znika z pola; wcześniej drugie wpisanie doklejało się do pierwszego, więc dwa takie same hasła nie działały (`eos-orbutils!3`).
+  - Przycisk „Back" i klawisz Esc cofają o jeden krok przy zakładaniu hasła.
+  - Nowe hasło, także w `passwd`, musi mieć znak inny niż litera i cyfra; spacja się liczy. Dotychczasowe hasła działają dalej (`eos-userutils!5`).
+  - `/etc/localtime` zastępuje `/etc/tz-offset`. Stałe +2 h spieszyło zegar o godzinę przez całą zimę.
 - **Piny `eos-base` `25df1cf7`, `eos-redoxfs` `92ee4be3` i `eos-coreutils` `097d9768`: nagły brak prądu nie psuje już dysku (`R-706`).** Zmieniać tylko razem.
   - Sterowniki NVMe, AHCI, virtio-blk i USB opróżniają pamięć podręczną dysku, gdy RedoxFS zapisuje nagłówek albo program woła `fsync` (`eos-base!34`, `!35`, `eos-redoxfs!5`).
   - Kilka transakcji dzieli jeden nagłówek, co odrabia koszt opróżniania (`eos-redoxfs!6`). Zanik prądu może cofnąć ostatnie około 0,2 s zmian bez `fsync`. `shutdown` najpierw zapisuje dane (`eos-coreutils!2`).

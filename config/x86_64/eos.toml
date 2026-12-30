@@ -106,14 +106,15 @@ path = "/etc/hostname"
 postinstall = true
 data = "eos"
 
-# Launcher clock timezone: seconds east of UTC. 7200 = UTC+2 (Poland CEST,
-# correct for the current season). A fixed offset — no DST/named-zone until a tz
-# database + per-machine timezone at OOBE (R-606). Edit this value (or set a
-# numeric TZ env) to relocalise the bar clock.
+# Time zone. relibc reads the zone NAME from this link and has the rules built in, summer
+# time included, so the target does not have to exist in the image. The top bar and every
+# program that calls localtime() follow it. Change the end of the path for another zone;
+# choosing it at first run is R-606.
 [[files]]
-path = "/etc/tz-offset"
+path = "/etc/localtime"
+data = "/usr/share/zoneinfo/Europe/Warsaw"
+symlink = true
 postinstall = true
-data = "7200"
 
 # R-F08: keep the graphical greeter (VT3) in the foreground at boot.
 # minimal.toml's 30_console runs `inputd -A 2`; because desktop.toml includes
