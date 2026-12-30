@@ -11,8 +11,8 @@
 # Auth for --push: ambient git credentials (gh auth / credential helper / SSH),
 # or set EOS_GH_TOKEN.
 #
-# NOTE: repos.toml declares TWELVE type-C forks (base, bootloader, kernel, redoxfs, relibc,
-# installer, pkgar, pkgutils, userutils, orbdata, orbital, orbutils) — they are NOT pure
+# NOTE: repos.toml declares FOURTEEN type-C forks (base, bootloader, coreutils, kernel, redoxfs,
+# relibc, installer, pkgar, pkgutils, userutils, users, orbdata, orbital, orbutils) — they are NOT pure
 # mirrors, they carry E-OS commits. The old count of six was measured before the later
 # forks were taken. Updating those means
 # rebasing our commits onto new upstream (see docs/reference/known-issues.md, U-033), not a
@@ -20,8 +20,8 @@
 set -u
 
 # pure mirrors: eos-<name>  <->  gitlab.redox-os.org/redox-os/<name>
-MIRRORS="redoxfs orbital orbutils orbterm orbclient liborbital ion coreutils \
-extrautils netutils netdb pkgutils pkgar installer redoxer redox-fatfs"
+MIRRORS="redoxfs orbital orbutils orbterm orbclient liborbital ion extrautils \
+netutils netdb pkgutils pkgar installer redoxer redox-fatfs"
 
 PUSH=0; [ "${1:-}" = "--push" ] && PUSH=1
 TOK="${EOS_GH_TOKEN:-}"

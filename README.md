@@ -85,6 +85,7 @@ graph TD
     FS[eos-redoxfs]:::c
     UU[eos-userutils]:::c
     IN[eos-installer]:::c
+    CU[eos-coreutils]:::c
   end
 
   subgraph PKG["Package chain"]
@@ -112,7 +113,7 @@ graph TD
   end
 
   subgraph MIRR["Read-only vendored mirrors"]
-    M["eos-coreutils · eos-extrautils · eos-ion<br/>eos-netdb · eos-netutils · eos-redox-fatfs<br/>eos-redoxer"]:::b
+    M["eos-extrautils · eos-ion · eos-netdb<br/>eos-netutils · eos-redox-fatfs · eos-redoxer"]:::b
   end
 
   EOS -->|pins + builds from source| CORE
@@ -137,8 +138,8 @@ graph TD
 
 ```
   A  E-OS-authored components ............................. 12
-  B  read-only vendored mirrors — never hand-edited ....... 10
-  C  forks carrying E-OS patches, kept rebasable .......... 13
+  B  read-only vendored mirrors — never hand-edited ........ 9
+  C  forks carrying E-OS patches, kept rebasable .......... 14
   D  published package artefacts ...........................2
                                                           ----
      blocks in repos.toml .................................37   (36 siblings + this repository)

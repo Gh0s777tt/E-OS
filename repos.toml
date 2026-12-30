@@ -86,7 +86,7 @@ pinned_rev    = "e8beeacb0f0ac7d0ebc22087dc323f7faec07a12"
 [[repo]]
 name   = "eos-coreutils"
 role   = "core"
-type   = "B"
+type   = "C"
 github = "https://github.com/E-ForgeDev/eos-coreutils.git"
 gitlab = "https://gitlab.com/e-os/eos-coreutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/coreutils.git"

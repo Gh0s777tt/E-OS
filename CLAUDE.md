@@ -497,11 +497,11 @@ Listy poniżej są **sprawdzane maszynowo** wobec `repos.toml` przez `scripts/eo
 
 ### Typ B — vendorowane lustra upstreamu *(READ-ONLY)*
 
-`eos-coreutils` · `eos-extrautils` · `eos-ion` · `eos-liborbital` · `eos-netdb` · `eos-netutils` · `eos-orbclient` · `eos-orbterm` · `eos-redox-fatfs` · `eos-redoxer`
+`eos-extrautils` · `eos-ion` · `eos-liborbital` · `eos-netdb` · `eos-netutils` · `eos-orbclient` · `eos-orbterm` · `eos-redox-fatfs` · `eos-redoxer`
 
 ### Typ C — forki z łatkami E-OS
 
-`eos-base` · `eos-bootloader` · `eos-installer` · `eos-kernel` · `eos-orbdata` · `eos-orbital` · `eos-orbutils` · `eos-pkgar` · `eos-pkgutils` · `eos-redoxfs` · `eos-relibc` · `eos-userutils` · `eos-users`
+`eos-base` · `eos-bootloader` · `eos-coreutils` · `eos-installer` · `eos-kernel` · `eos-orbdata` · `eos-orbital` · `eos-orbutils` · `eos-pkgar` · `eos-pkgutils` · `eos-redoxfs` · `eos-relibc` · `eos-userutils` · `eos-users`
 
 ### Typ D — repozytoria artefaktowe
 

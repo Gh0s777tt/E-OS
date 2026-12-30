@@ -87,6 +87,7 @@ graph TD
     FS[eos-redoxfs]:::c
     UU[eos-userutils]:::c
     IN[eos-installer]:::c
+    CU[eos-coreutils]:::c
   end
 
   subgraph PKG["Łańcuch pakietów"]
@@ -114,7 +115,7 @@ graph TD
   end
 
   subgraph MIRR["Lustra wendorowane tylko do odczytu"]
-    M["eos-coreutils · eos-extrautils · eos-ion<br/>eos-netdb · eos-netutils · eos-redox-fatfs<br/>eos-redoxer"]:::b
+    M["eos-extrautils · eos-ion · eos-netdb<br/>eos-netutils · eos-redox-fatfs · eos-redoxer"]:::b
   end
 
   EOS -->|przypina i buduje ze źródeł| CORE
@@ -139,8 +140,8 @@ graph TD
 
 ```
   A  komponenty autorstwa E-OS ............................. 12
-  B  lustra upstreamu tylko do odczytu — nigdy ręcznie ..... 10
-  C  forki z łatkami E-OS, utrzymywane rebasowalnie ........ 13
+  B  lustra upstreamu tylko do odczytu — nigdy ręcznie ...... 9
+  C  forki z łatkami E-OS, utrzymywane rebasowalnie ........ 14
   D  opublikowane artefakty pakietowe ....................... 2
                                                            ----
      bloków w repos.toml ................................... 37   (36 siostrzanych + to repozytorium)
