@@ -2,7 +2,7 @@
 # E-OS: `eos login:` console prompt. Rebased onto current redox-os/userutils mainline (July).
 git = "https://gitlab.com/e-os/eos-userutils.git"
 branch = "eos-july"
-rev = "d0cdfa929874bd165c162ccaf3a4ce8488896b21"
+rev = "fb41704e91994e772c399d422473c24dcde1b26e"
 
 [build]
 template = "custom"

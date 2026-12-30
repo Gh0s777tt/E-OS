@@ -652,8 +652,8 @@ końca do końca** (`R-D08`). Dopóki to się nie zmieni, dokumentacja nie ma pr
 
 | element | stan |
 |---|---|
-| strefa czasowa | **DO ZBUDOWANIA** — dziś `/etc/tz-offset` to **stała liczba sekund** (`7200`), bez bazy stref i bez DST (`config/aarch64/eos.toml:66-71`, komentarz wskazuje `R-606`) |
-| baza stref (tzdata) | **NOWY PODSYSTEM** — brak w drzewie |
+| strefa czasowa | **działa, jedna dla wszystkich** — `/etc/localtime` wskazuje `Europe/Warsaw` (`config/*/eos.toml`), a zmianę czasu zna `relibc`; wybór strefy przy instalacji **DO ZBUDOWANIA** (`R-603d`) |
+| baza stref (tzdata) | **jest w `relibc`** (`chrono-tz`), osobnych plików w obrazie nie ma |
 | układ klawiatury | **`[NIEZWERYFIKOWANE]`** — brak trafień na `keymap`/`keyboard` w konfiguracjach; sprawdzić `eos-orbital` i `eos-orbdata` pod kątem tablic układów |
 | język interfejsu | **DO ZBUDOWANIA** — brak warstwy tłumaczeń; interfejs jest anglojęzyczny poza panelami `eos-control` |
 | zbieranie tego przy instalacji | **DO ZBUDOWANIA** — `R-603` (front-endy) + `R-606` (zapis per-maszyna) |
@@ -1354,7 +1354,7 @@ Jeden znacznik na wiersz. Bez znacznika dokument byłby niekompletny.
 | suma kontrolna ładunku na ścieżce blokowej | **DO ZBUDOWANIA** | §6.5; `[NIEZWERYFIKOWANE]` co robi dziś |
 | konto / hostname / locale przy instalacji | **DO ZBUDOWANIA** | `R-603` |
 | tożsamość per-maszyna (`machine-id`, klucze SSH) | **DO ZBUDOWANIA** | `R-606` |
-| baza stref czasowych | **NOWY PODSYSTEM** | dziś `/etc/tz-offset` = stała liczba |
+| wybór strefy czasowej | **DO ZBUDOWANIA** | baza jest w `relibc`, strefa jest wpisana w obraz jako dowiązanie `/etc/localtime` |
 | układy klawiatury | **`[NIEZWERYFIKOWANE]`** | sprawdzić `eos-orbital`/`eos-orbdata` |
 | wpis rozruchowy w NVRAM (UEFI) | **DO ZBUDOWANIA** lub **NOWY PODSYSTEM** | zależnie od dostępu do zmiennych UEFI |
 | regeneracja initfs pod sprzęt | **odrzucone** | §7.4 — zerwałaby `V2-MS02` |
