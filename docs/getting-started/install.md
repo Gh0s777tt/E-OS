@@ -63,12 +63,9 @@ make print-installer-medium ARCH=x86_64 CONFIG_NAME=eos
 > boot. Write it with `dd` (§4).
 
 Both arches boot this medium to `eos login:` under QEMU/UEFI ("Switching to live disk"
--> E-OS 0.1.0 "Genesis" -> login, 0 exceptions on aarch64 **and** x86_64). Two caveats,
-because neither is cosmetic:
+-> E-OS 0.2.0 "Identity" -> login, 0 exceptions on aarch64 **and** x86_64). One caveat,
+and it is not cosmetic:
 
-- The greeting says **0.1.0 "Genesis"** while the medium is named **0.2.0**. That is not
-  a typo here: `config/*/eos.toml` still stamps `0.1.0 (Genesis)` into `/etc/os-release`
-  while `EOS_VERSION` names the artefacts. Reconciling the two is its own change.
 - **Every boot claim in this repository is QEMU.** Firmware on a real machine is not
   QEMU's firmware; that first bare-metal run is `R-607b`, and it is open.
 

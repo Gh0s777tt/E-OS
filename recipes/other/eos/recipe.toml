@@ -14,7 +14,7 @@ cat > "${COOKBOOK_STAGE}/usr/bin/eos-welcome" <<'WELCOME'
 #!/usr/bin/env ion
 # Plain `echo` only — keeps this ion- and sh-compatible.
 echo ""
-echo "  E-OS 0.1.0 Genesis — a Rust microkernel OS, built on Redox"
+echo "  E-OS 0.2.0 Identity — a Rust microkernel OS, built on Redox"
 echo ""
 echo "  Getting around"
 echo "    - Desktop:    the E-OS Crimson desktop on orbital. Launcher on the taskbar (E-OS hex icon)."
@@ -110,7 +110,7 @@ chmod 0755 "${COOKBOOK_STAGE}/usr/bin/eos"
 
 # ---- identity file ---------------------------------------------------------
 cat > "${COOKBOOK_STAGE}/usr/share/eos/eos-release" <<'RELEASE'
-E-OS 0.1.0 (Genesis)
+E-OS 0.2.0 (Identity)
 A hardened AGPL-3.0 downstream of Redox OS.
 https://gitlab.com/e-os/e-os
 RELEASE

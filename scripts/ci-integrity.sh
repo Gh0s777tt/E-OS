@@ -646,5 +646,22 @@ else
   bad "a build can ship programs with an old relibc"
 fi
 
+# 28) The image states the same version as EOS_VERSION. The medium was named 0.2.0 while the system
+# on it called itself 0.1.0 (finding G-17), and nothing compared them. Negative test:
+# `python3 scripts/eos-check-version.py --selftest`.
+if command -v python3 >/dev/null 2>&1; then
+  out="$(python3 scripts/eos-check-version.py 2>&1)"; rc=$?
+  if [ "$rc" -eq 0 ]; then
+    ok "${out##*version: }"
+  elif [ "$rc" -eq 2 ]; then
+    cannot "check 28 could not run: ${out##*cannot: }"
+  else
+    printf '%s\n' "$out"
+    bad "the image states a different version than EOS_VERSION in mk/config.mk"
+  fi
+else
+  cannot "check 28 could not run: python3 is missing -- the version strings are UNCHECKED"
+fi
+
 [ "$fail" -eq 0 ] && echo "integrity: PASS" || echo "integrity: FAIL"
 exit $fail
