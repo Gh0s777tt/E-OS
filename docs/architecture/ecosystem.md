@@ -38,7 +38,7 @@ E-OS is a Redox OS downstream: a **meta repo** (the cookbook + E-OS config, tool
 
 | Repo | Branch | E-OS changes vs upstream |
 |------|--------|--------------------------|
-| [eos-coreutils](https://gitlab.com/e-os/eos-coreutils) | `master` | — |
+| [eos-coreutils](https://gitlab.com/e-os/eos-coreutils) | `master` | `shutdown` syncs the filesystem first |
 | [eos-extrautils](https://gitlab.com/e-os/eos-extrautils) | `master` | — |
 | [eos-installer](https://gitlab.com/e-os/eos-installer) | `master` | GUI 0-byte-EFI fix (U-082), `get_target()` (U-085), pre-install network pane |
 | [eos-ion](https://gitlab.com/e-os/eos-ion) | `master` | — |

@@ -1,4 +1,4 @@
-<!-- I18N-SOURCE: README.md@0fcc267ba59ffa8719b47d78d6e844e9e67942f3
+<!-- I18N-SOURCE: README.md@178041ebcfb3917e683675958e4f76ce14bb94dc
      Tłumaczenie README.md z tej rewizji. Gdy README.md dostanie nowy commit, a ten znacznik zostanie
      w tyle, bramka i18n (ci-integrity.sh) ma paść i wypisać, o ile commitów. To ma być sprawdzenie
      WARTOŚCI, nie obecności — znacznik `SYNC:` sprawdzany przez `grep -q` zdążył się zestarzeć
@@ -87,6 +87,7 @@ graph TD
     FS[eos-redoxfs]:::c
     UU[eos-userutils]:::c
     IN[eos-installer]:::c
+    CU[eos-coreutils]:::c
   end
 
   subgraph PKG["Łańcuch pakietów"]
@@ -114,7 +115,7 @@ graph TD
   end
 
   subgraph MIRR["Lustra wendorowane tylko do odczytu"]
-    M["eos-coreutils · eos-extrautils · eos-ion<br/>eos-netdb · eos-netutils · eos-redox-fatfs<br/>eos-redoxer"]:::b
+    M["eos-extrautils · eos-ion · eos-netdb<br/>eos-netutils · eos-redox-fatfs · eos-redoxer"]:::b
   end
 
   EOS -->|przypina i buduje ze źródeł| CORE
@@ -139,8 +140,8 @@ graph TD
 
 ```
   A  komponenty autorstwa E-OS ............................. 12
-  B  lustra upstreamu tylko do odczytu — nigdy ręcznie ..... 10
-  C  forki z łatkami E-OS, utrzymywane rebasowalnie ........ 13
+  B  lustra upstreamu tylko do odczytu — nigdy ręcznie ...... 9
+  C  forki z łatkami E-OS, utrzymywane rebasowalnie ........ 14
   D  opublikowane artefakty pakietowe ....................... 2
                                                            ----
      bloków w repos.toml ................................... 37   (36 siostrzanych + to repozytorium)
