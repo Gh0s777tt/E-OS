@@ -1,7 +1,7 @@
 ---
 title: E-OS forks & vendored components
 status: current
-last-reviewed: 2026-12-29
+last-reviewed: 2027-01-01
 owner: Gh0s777tt
 ---
 
@@ -18,7 +18,7 @@ each recipe still fetches from its own upstream.
 The copies of `eos-base`, `eos-relibc` and `eos-userutils` live under
 [`E-ForgeDev`](https://github.com/E-ForgeDev) since 2026-12-28, those of `eos-orbital`,
 `eos-orbutils`, `eos-orbdata`, `eos-kernel`, `eos-pkgutils`, `eos-redoxfs` and `eos-coreutils` since
-2026-12-29. The old copies under `Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
+2026-12-29, and that of `eos-installer` since 2027-01-01. The old copies under `Gh0s777tt` are no longer updated. The `github` field in `repos.toml` is the authority.
 
 Every recipe below pins an exact `rev`, so a fresh clone builds reproducibly
 from our mirrors.
@@ -42,7 +42,7 @@ upstream (see [known-issues.md](../reference/known-issues.md), U-033), not a fas
 | [`eos-orbutils`](https://github.com/E-ForgeDev/eos-orbutils) | redox-os/orbutils | Grafit desktop (dock, top bar, wallpaper), `eos-settings`, `orblogin` greeter |
 | [`eos-pkgar`](https://github.com/Gh0s777tt/eos-pkgar) | redox-os/pkgar | `read_at` hostile-input panic fix (R-F03) |
 | [`eos-pkgutils`](https://github.com/E-ForgeDev/eos-pkgutils) | redox-os/pkgutils | manifest-signature verification (R-703), signed catalog, safe updates — on branch `eos` |
-| [`eos-installer`](https://github.com/Gh0s777tt/eos-installer) | redox-os/installer | GUI 0-byte-EFI fix (U-082), `get_target()` (U-085), network pane |
+| [`eos-installer`](https://github.com/E-ForgeDev/eos-installer) | redox-os/installer | GUI 0-byte-EFI fix (U-082), `get_target()` (U-085), network pane; shared disk list, `--setup` |
 
 ## Vendored mirrors (pure mirrors, unmodified — yet)
 

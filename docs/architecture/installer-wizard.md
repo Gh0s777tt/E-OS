@@ -173,6 +173,9 @@ z których każda ukrywała następną (`R-F19` → `R-F21` → `R-F22` → `R-F
 Kreator siada **nad** nim i jego wyjściem jest ten sam `config.toml`, który silnik już przyjmuje.
 Rozstrzygnięcie „nowy silnik czy rozszerzenie" należy do `ADR-0011`, nie do tego dokumentu.
 
+> **Stan 2027-01-01:** ta część jest zrobiona (`eos-installer!8`). Lista dysków i odmowy są
+> w `src/disks.rs`; potwierdzenie nadal ma każdy front-end osobno. Akapit niżej opisuje stan sprzed tej zmiany.
+
 **Dług, który to rozwiązuje — nazwany, bo jest konkretny.** Granica silnik/frontend **dziś
 przecieka**: `installer_tui.rs` ma **własne** `disk_paths()` i `choose_disk()` **[z briefu]**, więc
 logika wyboru celu — czyli operacji nieodwracalnej — żyje we frontendzie. Dlatego GUI i TUI mogą
@@ -286,10 +289,10 @@ pokaż, co zniknie, potem poproś o potwierdzenie, nigdy odwrotnie.** Szczegół
 | Pole na ekranie | Znacznik | Skąd wziąć / czego brakuje |
 |---|---|---|
 | **Ścieżka urządzenia** (`/scheme/disk/...`) | **JEST** | już wypisywane przez TUI (`install-smoke-drive.py:209`; `disk_paths()` **[z briefu]**) |
-| **Rozmiar** | **JEST w silniku, DO ZBUDOWANIA na ekranie** (`S`) | `disk_paths()` zwraca **ścieżkę i rozmiar** **[z briefu]** — czyli dane są, brakuje wypisania ich **przed** wyborem, nie po. Pozycja: `R-603a` |
+| **Rozmiar** | **JEST** | oba front-endy pokazują rozmiar przed wyborem (`src/disks.rs`, `R-603a`) |
 | **Rzeczywisty rozmiar bloku (512 / 4Kn)** | **DO ZBUDOWANIA** (`M`) — **`R-607a`** | dziś `DiskWrapper::open` **zawsze** zwraca 512 (`src/disk_wrapper.rs:28` **[z briefu]**). Wymaga odczytu z `nvmed`/`ahcid`, czyli **`R-815`** |
 | **Model i numer seryjny** | **NOWY PODSYSTEM** (`M`) — **`R-815`** | wymaga NVMe *Identify Controller* / ATA *IDENTIFY DEVICE* wystawionego przez sterownik. **[NIEZWERYFIKOWANE]** — sterowniki są w forku `eos-base`, poza tym drzewem. **Co sprawdzić:** czy `drivers/storage/nvmed` implementuje `Identify` (opcode `0x06`) i czy `/scheme/disk` ma jakikolwiek kanał metadanych poza `read`/`write`. |
-| **Typ interfejsu** (NVMe / AHCI / USB / virtio) | **DO ZBUDOWANIA** (`S`) | wynika z nazwy schematu i ze sterownika, który go zarejestrował; docelowo z `eos-devd` (`R-801`) |
+| **Typ interfejsu** (NVMe / AHCI / USB / virtio) | **JEST** (`src/disks.rs`) | wynika z nazwy schematu i ze sterownika, który go zarejestrował; docelowo z `eos-devd` (`R-801`) |
 | **Nośnik wymienny tak/nie** | **DO ZBUDOWANIA** (`S`) | dla USB wynika z tego, że urządzenie przyszło przez `usbscsid`; dla reszty **[NIEZWERYFIKOWANE]** (N12) |
 | **Zdrowie SMART** | **NOWY PODSYSTEM** (`L`) — **`R-815`** | patrz §4.2 |
 | **Istniejące partycje** | **DO ZBUDOWANIA** (`M`) — `R-604a` | GPT/MBR trzeba przeczytać, a nie tylko zapisać; silnik już umie pisać GPT, a `disk_paths()` **pomija partycje** **[z briefu]**, więc czytania nie ma w ogóle |
@@ -395,9 +398,9 @@ Kreator **odmawia** (twardo, bez opcji „i tak zrób") w tych przypadkach. Cał
 
 | Warunek | Uzasadnienie | Znacznik |
 |---|---|---|
-| Cel jest urządzeniem, z którego uruchomiono system | instalacja nadpisałaby własne źródło w trakcie czytania | **DO ZBUDOWANIA** — dziś **nie ma takiej reguły**; zajęty dysk po prostu nie trafia na listę, co odnotowuje komentarz harnessu (`install-smoke-drive.py:205-206`). Skutek uboczny to nie kontrola. |
+| Cel jest urządzeniem, z którego uruchomiono system | instalacja nadpisałaby własne źródło w trakcie czytania | **JEST** — dysk używany przez działający system jest na liście z powodem odmowy (`eos-installer!8`) |
 | Cel zawiera plik odpowiedzi używany w tym przebiegu | j.w. | **DO ZBUDOWANIA** (`S`) |
-| Rozmiar celu < `filesystem_size` + ESP + margines | instalacja padnie w połowie, zostawiając nierozruchowy dysk | **DO ZBUDOWANIA** (`S`); `filesystem_size = 1400` (MiB) w `config/aarch64/eos.toml:8` i `config/x86_64/eos.toml:11` |
+| Rozmiar celu < `filesystem_size` + ESP + margines | instalacja padnie w połowie, zostawiając nierozruchowy dysk | **JEST** — odmowa przed zapisem (`eos-installer!8`); `filesystem_size = 1400` (MiB) w `config/aarch64/eos.toml:8` i `config/x86_64/eos.toml:11` |
 | **Nie udało się odczytać rzeczywistego rozmiaru bloku** | dysk 4Kn zapisany z założeniem 512 daje uszkodzoną tablicę partycji; dziś strażnik 512 jest martwym kodem (`R-607`/`R-607a`) | **DO ZBUDOWANIA** (`M`) — **odmowa, nie założenie**. To jest odwrócenie dzisiejszego zachowania. Bez `R-815` „odczytać" znaczy „dostać prawdziwą liczbę ze sterownika", a takiego kanału dziś nie ma — więc reguła zaczyna działać dopiero z nim, i do tego czasu **jest deklaracją, nie kontrolą**. |
 
 Kreator **ostrzega, ale pozwala** przy:
@@ -1365,13 +1368,13 @@ Wszystkie zamówione zdolności w jednym miejscu.
 | Zdolność | Znacznik | Pozycja |
 |---|---|---|
 | Wyliczenie dysków ze ścieżką urządzenia | **JEST** | — |
-| Rozmiar (silnik go zna, ekran go nie pokazuje), typ interfejsu, wymienność | **DO ZBUDOWANIA** (`S`) | `R-603a` |
+| Rozmiar, typ interfejsu, wymienność | **JEST** | `R-603a` |
 | Rzeczywisty rozmiar bloku (4Kn) | **DO ZBUDOWANIA** (`M`) | `R-607a`, wymaga `R-815` |
 | Model i numer seryjny | **NOWY PODSYSTEM** (`M`) | **`R-815`** |
 | Zdrowie SMART | **NOWY PODSYSTEM** (`L`) | **`R-815`** |
 | Istniejące partycje i rozpoznanie systemów | **DO ZBUDOWANIA** (`M`) | `R-604a` |
 | Ostrzeżenie o destrukcji + przepisanie identyfikatora | **DO ZBUDOWANIA** (`M`) | `R-604a`, `R-604b` |
-| Odmowa niebezpiecznych celów | **DO ZBUDOWANIA** (`M`) | `R-604c` |
+| Odmowa niebezpiecznych celów | **CZĘŚCIOWO** — dysk w użyciu i za mały; słowo `ERASE` przy innym systemie tylko w TUI | `R-604c` |
 | Wypalenie nośnika instalacyjnego na USB przez `dd` | **JEST** | — |
 | To samo przez `popsicle` / Ventoy | **[NIEZWERYFIKOWANE]** / **nie działa** (`R-F28`) | `R-611` (`installer.md`) |
 | Instalacja na USB jako cel | **DO ZBUDOWANIA** (`S`) | `R-604c` (rozróżnienie źródła i celu) |
@@ -1432,7 +1435,7 @@ Wszystkie zamówione zdolności w jednym miejscu.
 | Zdolność | Znacznik | Pozycja |
 |---|---|---|
 | Silnik + trzy front-endy (CLI budowania, TUI, GUI) | **JEST** (istnieją) | — |
-| Przeniesienie logiki wyboru dysku z frontendu do biblioteki | **DO ZBUDOWANIA** (`L`) | `R-603a` |
+| Przeniesienie logiki wyboru dysku z frontendu do biblioteki | **JEST** (2027-01-01) | `R-603a` |
 | Bramka parytetu GUI/TUI | **DO ZBUDOWANIA** (`S`) | `R-601d` |
 | Przepływ live → greeter → GUI → instalacja, przetestowany | **DO ZBUDOWANIA** (`L`) | `R-D08` |
 | Maszyna stanów, walidacja, obsługa błędów, S8 z diffem | **DO ZBUDOWANIA** (`L`) | `R-603b`, `R-604b`, `R-604d` |

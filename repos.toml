@@ -3,8 +3,8 @@
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
 # Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28, and
 # those of eos-orbital, eos-orbutils, eos-orbdata, eos-kernel, eos-pkgutils, eos-redoxfs and
-# eos-coreutils since 2026-12-29; the per-repo `github` field decides, `github_owner` is only the
-# default for the rest.
+# eos-coreutils since 2026-12-29, and eos-installer since 2027-01-01; the per-repo `github` field
+# decides, `github_owner` is only the default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
 [meta]
@@ -111,13 +111,13 @@ pinned_rev    = "afbac08e38e87102e06e0f0b90668e29cf72bf6f"
 name   = "eos-installer"
 role   = "core"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-installer.git"
+github = "https://github.com/E-ForgeDev/eos-installer.git"
 gitlab = "https://gitlab.com/e-os/eos-installer.git"
 upstream = "https://gitlab.redox-os.org/redox-os/installer.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/installer"
 pinned_branch = "master"
-pinned_rev    = "26dc944a38de14358e37a881f632b06b05593abf"
+pinned_rev    = "b0af0e480a2cf2ee877dc9e586b1478e5c3b80af"
 
 [[repo]]
 name   = "eos-ion"
