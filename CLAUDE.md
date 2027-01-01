@@ -557,7 +557,7 @@ uzasadnienia jest długiem, którego nikt nie umie spłacić. Sprawdza to `scrip
 git fetch origin main && git push https://github.com/Gh0s777tt/<repo>.git refs/remotes/origin/main:refs/heads/main
 ```
 
-Kopie `eos-base`, `eos-relibc` i `eos-userutils` są od 2026-12-28 pod `E-ForgeDev`, z gałęzią `eos-july`, a kopie `eos-orbital`, `eos-orbutils`, `eos-orbdata`, `eos-redoxfs` i `eos-coreutils` od 2026-12-29, z gałęzią `master`, tak jak `eos-kernel` (gałąź `eos-july`) i `eos-pkgutils` (gałąź `eos`); adres każdej kopii podaje pole `github` w `repos.toml`.
+Kopie `eos-base`, `eos-relibc` i `eos-userutils` są od 2026-12-28 pod `E-ForgeDev`, z gałęzią `eos-july`, a kopie `eos-orbital`, `eos-orbutils`, `eos-orbdata`, `eos-redoxfs` i `eos-coreutils` od 2026-12-29 i `eos-installer` od 2027-01-01, z gałęzią `master`, tak jak `eos-kernel` (gałąź `eos-july`) i `eos-pkgutils` (gałąź `eos`); adres każdej kopii podaje pole `github` w `repos.toml`.
 
 Wyłącznie fast-forward, nigdy `-f`; potwierdzenie to `git ls-remote` obu hostów z tym samym `main`.
 

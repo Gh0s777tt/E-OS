@@ -26,6 +26,12 @@ weryfikacji adwersaryjnej (67 obalonych). Każda poprawka poniżej ma pomiar w o
 stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z właściwego powodu.
 
 ### Added
+- **Instalator pokazuje, co jest na dysku, i zostawia system, który startuje — pin `eos-installer` `b0af0e48` (`eos-installer!8`).**
+  - Instalacja z okna kończyła się błędem przy 100 % i zostawiała dysk bez programu rozruchowego. Okno używało innego `redoxfs` niż instalator tekstowy.
+  - Okno otwarte z ikony nie widziało dysków. Teraz pyta o hasło, a błędne odrzuca z komunikatem.
+  - Oba instalatory mają jedną listę dysków: kod, rozmiar, typ i zawartość. Nośnika i za małego dysku nie da się wybrać (`R-603a`, `R-604c`).
+  - `redox_installer_tui --setup` pyta o konto, nazwę komputera, strefę i klawiaturę (`R-603d`). Dysk z innym systemem wymaga wpisania `ERASE`.
+  - Sprawdzone w QEMU na x86_64 i dyskach NVMe. Nie sprawdzono na sprzęcie ani na aarch64.
 - **Ekran logowania mówi, co jest nie tak, i pozwala się cofnąć; hasło wymaga znaku specjalnego; zegar zna czas zimowy — piny `eos-userutils` `fb41704e` i `eos-orbutils` `90fb632e`.**
   - Pod okienkiem widać powód odmowy: zły login lub hasło, za krótkie hasło, brak znaku specjalnego, niezgodne hasła. Odrzucone hasło znika z pola; wcześniej drugie wpisanie doklejało się do pierwszego, więc dwa takie same hasła nie działały (`eos-orbutils!3`).
   - Przycisk „Back" i klawisz Esc cofają o jeden krok przy zakładaniu hasła.
@@ -237,6 +243,7 @@ stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z 
 - **U-230** — `R-611c`: nośnik instalacyjny wiezie `EFI/EOS/eos-secureboot.der` i `EFI/EOS/README.txt`. E-OS podpisuje własny bootloader **własnym** kluczem, więc na obcym pececie z Secure Bootem potrzebny jest jeden krok właściciela — wgranie certyfikatu do firmware. Trzymanie go gdzie indziej zawodzi dokładnie wtedy, gdy jest potrzebny: człowiek stoi przed menu firmware z pendrivem i maszyną, która nie startuje. Format **DER**, bo taki przyjmują menu UEFI. Offset ESP **odczytywany z GPT**, nie zakładany na 1 MiB (`R-609` planuje przepartycjonowanie). Jeden skrypt `scripts/eos-esp-add-cert.sh`, wołany przez `eos-build.sh` **i** oba zadania `build-image` — nie dwie kopie. Kontrola wymagana przez zadanie działa **wewnątrz** skryptu, na plikach wyjętych z ESP: certyfikat weryfikuje `BOOTX64.EFI` (x86_64) i `BOOTAA64.EFI` (aarch64), a świeżo wygenerowany obcy certyfikat jest **odmawiany**. Mutacja: podanie obcego certyfikatu jako wysyłanego → `FAIL -- the shipped certificate does NOT verify the shipped bootloader`, kod 1. Zmierzone: 813 B + 1535 B, 788 480 B wolne na 1 MiB ESP ([`148474bed`](https://gitlab.com/e-os/e-os/-/commit/148474bed), `feat(R-611c): nośnik wiezie certyfikat Secure Boot i instrukcję jego wgrania`)
 
 ### Changed
+- **Publiczna kopia `eos-installer` przeniesiona na `github.com/E-ForgeDev`**, z tego samego powodu co poprzednie: konto, które wypycha kopie, nie ma zapisu do `Gh0s777tt`.
 - **Publiczne kopie `eos-base`, `eos-relibc` i `eos-userutils` przeniesione na `github.com/E-ForgeDev`.** Konto, które wypycha kopie, nie ma zapisu do `Gh0s777tt`, więc stały w miejscu i `pins --strict` czerwieniał na poprawnych pinach. Zmienia się tylko pole `github` w `repos.toml`; przepisy nadal pobierają z GitLaba. Stare kopie pod `Gh0s777tt` nie są już aktualizowane.
 - **`PR-019` naprawione tego samego dnia, w którym je znaleziono — nazwa złożona z samych kropek nie nazywa pakietu.** `PackageName::new` przyjmował `.`: walidator **liczy** kropki i dopuszcza jedną, bo potrzebuje jej forma `nazwa.cel` — więc samotna `.` spełniała regułę, znacząc „ten katalog".
   - **Dlaczego to nie jest dziura, tylko skaza:** `..` było już odrzucane przez ten sam licznik, więc trawersji nie było. Ale `repo_manager.rs` wkleja nazwę pakietu w `format!("{}/{}", remote.path, file)`, więc indeks z lustra mógł wstawić `<repo>/.` do pobierania.

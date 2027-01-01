@@ -55,7 +55,7 @@ To jest najważniejsza sekcja dokumentu. Reszta jest projektem; ta część jest
 | ścieżka szybka (kopia blokowa z RAM) | `try_fast_install()`, `installer.rs:765`; naprawiona w `U-176` (`eos-installer c8d32ad`) |
 | front-end tekstowy | **binarka** `redox_installer_tui` — **ta nazwa**, nie `installer_tui` (`scripts/ci-install-smoke.sh:23`); **plik źródłowy** to `src/bin/installer_tui.rs` [ze źródła]. Mylenie binarki z plikiem źródłowym kosztowało już jeden przebieg harnessu — dlatego oba są wypisane |
 | front-end graficzny | `recipes/gui/installer-gui`, manifest `redox-installer-gui`, `binary=/usr/bin/redox_installer_gui`, `author=Jeremy Soller` (upstream) |
-| silnik jest biblioteką, frontendy są trzy | `src/lib.rs` + `src/bin/installer.rs` (CLI budowania) + `src/bin/installer_tui.rs` (TUI); GUI to osobny crate w `gui/` z `redox_installer = { path = ".." }`, rysujący na natywnych prymitywach Redoksa — **bez Slinta/iced/egui** [ze źródła]. Granica silnik/frontend dziś **przecieka**: `installer_tui` ma własne `disk_paths()` i `choose_disk()` → `ROADMAP.md` §6.4 `R-603a` |
+| silnik jest biblioteką, frontendy są trzy | `src/lib.rs` + `src/bin/installer.rs` (CLI budowania) + `src/bin/installer_tui.rs` (TUI); GUI to osobny crate w `gui/` z `redox_installer = { path = ".." }`, rysujący na natywnych prymitywach Redoksa — **bez Slinta/iced/egui** [ze źródła]. Lista dysków i powody odmowy są w bibliotece (`src/disks.rs`), wspólne dla TUI i GUI (`R-603a`, 2027-01-01) |
 | artefakty budowania | `mk/disk.mk`: `harddrive.img` (cel w `:3`), `redox-live.iso` (`:20`), `filesystem.img` (`:37`) |
 | **oba obrazy są hybrydami MBR + GPT + ISO 9660** | **[zmierzone]** na `~/eos-artifacts/eos-x86_64-live.iso` i `…-harddrive.img`: kod x86 pod offsetem 0, `EFI PART` pod 512, `CD001` pod 0x8001, deskryptor El Torito pod 0x8800; `file` → `ISO 9660 CD-ROM filesystem data (DOS/MBR boot sector) 'Redox OS' (bootable)`. Szczegóły i to, czego z tego **nie** wynika — §1.2 pkt 13 |
 | układ partycji, jaki instalator tworzy dziś | **[zmierzone]** (`python3`, odczyt nagłówka GPT z LBA 1 i tablicy z LBA 2): **dokładnie trzy** partycje — `BIOS` 1 MiB (LBA 34–2047, typ `21686148-6449-6E6F-744E-656564454649`), `EFI` **1 MiB** (LBA 2048–4095), `REDOX` 1397 MiB (typ `0fc63daf-8483-4772-8e79-3d69d8477de4`, czyli *Linux filesystem data*). Zgadza się z odczytem `installer.rs:565-660` cytowanym w `system-updates.md` §1.4 |
@@ -652,7 +652,7 @@ końca do końca** (`R-D08`). Dopóki to się nie zmieni, dokumentacja nie ma pr
 
 | element | stan |
 |---|---|
-| strefa czasowa | **działa, jedna dla wszystkich** — `/etc/localtime` wskazuje `Europe/Warsaw` (`config/*/eos.toml`), a zmianę czasu zna `relibc`; wybór strefy przy instalacji **DO ZBUDOWANIA** (`R-603d`) |
+| strefa czasowa | **działa, jedna dla wszystkich** — `/etc/localtime` wskazuje `Europe/Warsaw` (`config/*/eos.toml`), a zmianę czasu zna `relibc`; strefę przy instalacji wybiera `redox_installer_tui --setup`; w GUI **DO ZBUDOWANIA** (`R-603d`) |
 | baza stref (tzdata) | **jest w `relibc`** (`chrono-tz`), osobnych plików w obrazie nie ma |
 | układ klawiatury | **`[NIEZWERYFIKOWANE]`** — brak trafień na `keymap`/`keyboard` w konfiguracjach; sprawdzić `eos-orbital` i `eos-orbdata` pod kątem tablic układów |
 | język interfejsu | **DO ZBUDOWANIA** — brak warstwy tłumaczeń; interfejs jest anglojęzyczny poza panelami `eos-control` |
@@ -849,9 +849,8 @@ i potwierdzenie przez przepisanie ścieżki), `R-604b` (ekran różnicowy) i `R-
 niebezpiecznych celów), `ROADMAP.md` §6.3, §6.4:
 
 **Zastrzeżenie do „modelu i numeru seryjnego", którego `R-604` nie stawia, a które trzeba
-postawić:** dziś nie ma czym ich odczytać. `disk_paths()` zwraca **wyłącznie ścieżkę
-i rozmiar** [ze źródła] — bez modelu, numeru seryjnego, SMART-u i bez wykrycia istniejących
-partycji. Kanał komend administracyjnych do dysków jest osobną pracą w rodzinie `R-8xx`
+postawić:** dziś nie ma czym ich odczytać. Lista dysków (`src/disks.rs`) zna ścieżkę,
+rozmiar, typ interfejsu i to, co jest na dysku — bez modelu, numeru seryjnego i SMART-u. Kanał komend administracyjnych do dysków jest osobną pracą w rodzinie `R-8xx`
 (**`R-815`**, **NOWY PODSYSTEM**, dotyka `nvmed`/`ahcid`, nie instalatora). Dopóki go nie ma,
 identyfikacja degraduje się do ścieżki, rozmiaru i typu interfejsu — **i to ma być napisane
 na ekranie**, a nie odkryte przy zgłoszeniu.
