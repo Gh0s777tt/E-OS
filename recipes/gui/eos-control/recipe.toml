@@ -1,10 +1,10 @@
 [source]
 # E-OS original app — unified control center (system + processes + capabilities
 # + security). Supersedes eos-sysmon and eos-guard in the image (their standalone
-# repos remain, archived). Dev + CI: https://gitlab.com/e-os/eos-control.
-git = "https://gitlab.com/e-os/eos-control.git"
+# repos remain, archived). Dev + CI: https://gitlab.com/E-ForgeDev/eos-control.
+git = "https://gitlab.com/E-ForgeDev/eos-control.git"
 branch = "main"
-rev = "fc64086035488d056a230d4e2ee74fa47ff447cc"
+rev = "40c95d4ef645d8395e48d741914235536c21fd41"
 
 [build]
 template = "custom"

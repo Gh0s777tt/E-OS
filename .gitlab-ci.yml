@@ -760,6 +760,6 @@ renovate:
     RENOVATE_ENDPOINT: "https://gitlab.com/api/v4/"
     RENOVATE_TOKEN: "$RENOVATE_TOKEN"
     RENOVATE_AUTODISCOVER: "false"
-    RENOVATE_REPOSITORIES: "e-os/e-os"
+    RENOVATE_REPOSITORIES: "E-ForgeDev/e-os"
   script:
     - renovate

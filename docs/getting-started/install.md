@@ -2,7 +2,7 @@
 title: Installing E-OS
 status: current
 last-reviewed: 2027-01-02
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 💿 Installing E-OS

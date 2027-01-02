@@ -43,11 +43,11 @@ There is one responder. Listing "roles" separately would be theatre, so the tabl
 
 | Channel | Address | Used for |
 |---|---|---|
-| Maintainer / sole responder | `@Gh0s777tt` — `dzierzawskii98.dam@gmail.com` | everything below |
+| Maintainer / sole responder | `@E-ForgeDev` — `dzierzawskii98.dam@gmail.com` | everything below |
 | Private vulnerability intake (preferred) | GitHub Security Advisories on the mirror: *Security → Report a vulnerability* | reports from outside |
 | Private vulnerability intake (email) | same address, subject prefix `[E-OS SECURITY]` | reports from outside |
-| Source of truth | `gitlab.com/e-os/e-os` (project id `82957024`) | containment, force-push, protections |
-| Push-mirror | `github.com/Gh0s777tt/E-OS`; 29 sibling repos also exist on GitHub (`repos.toml`) but only this one is push-mirrored today (`U-158`) | advisories, Pages docs, package hosting |
+| Source of truth | `gitlab.com/E-ForgeDev/e-os` (project id `82957024`) | containment, force-push, protections |
+| Push-mirror | `github.com/E-ForgeDev/E-OS`; 29 sibling repos also exist on GitHub (`repos.toml`) but only this one is push-mirrored today (`U-158`) | advisories, Pages docs, package hosting |
 | Upstream | Redox OS, via the Redox project's own reporting channel | inherited vulnerabilities |
 | Account recovery | GitHub Support, GitLab Support | account takeover only |
 

@@ -20,14 +20,14 @@
 # 1.7.12, exit 0. Nothing here has been seen green on a runner; do not write that it has.
 #
 # Badge — paste into README.md once the first run on `main` has published results:
-#   [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Gh0s777tt/E-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/Gh0s777tt/E-OS)
+#   [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/E-ForgeDev/E-OS/badge)](https://scorecard.dev/viewer/?uri=github.com/E-ForgeDev/E-OS)
 # The badge is served from the published dataset, not from this workflow's status, so it
 # stays blank until a run on the DEFAULT branch has completed with `publish_results: true`.
 #
 # ─────────────────────────────────────────────────────────────────────────────────────
 # READ THIS BEFORE TREATING A LOW SCORE AS A REGRESSION.
 #
-# github.com/Gh0s777tt/E-OS is a push-mirror; gitlab.com/e-os/e-os is the source of truth
+# github.com/E-ForgeDev/E-OS is a push-mirror; gitlab.com/E-ForgeDev/e-os is the source of truth
 # and carries every gate. Scorecard can only see the mirror, so a group of its checks are
 # measuring the mirroring arrangement rather than this project's controls. These score low
 # BY CONSTRUCTION, and no change to this repository will lift them:
@@ -97,7 +97,7 @@ jobs:
     # A fork inherits this file. `publish_results` would then fail (the OIDC identity does
     # not match the repository the dataset is keyed on), and a fork's score is not this
     # project's badge either way. Scoped to the canonical mirror.
-    if: github.repository == 'Gh0s777tt/E-OS'
+    if: github.repository == 'E-ForgeDev/E-OS'
     timeout-minutes: 20
     permissions:
       # Scoped to this job, never at the top level: `id-token: write` mints an OIDC token

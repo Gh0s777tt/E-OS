@@ -38,7 +38,7 @@ LOCK="cookbook.lock"
 [ -d recipes ] || { echo "source-rules: no recipes/ here — run this in the build tree"; exit 1; }
 
 # Every recipe whose source is an E-OS fork.
-owned=$(grep -rlE "gitlab\.com/e-os/eos-|Gh0s777tt/eos-" recipes/*/*/recipe.toml 2>/dev/null \
+owned=$(grep -rlE "gitlab\.com/E-ForgeDev/eos-|E-ForgeDev/eos-" recipes/*/*/recipe.toml 2>/dev/null \
         | while IFS= read -r f; do basename "$(dirname "$f")"; done | sort -u)
 [ -n "$owned" ] || { echo "source-rules: found no E-OS-forked recipes — that is itself wrong"; exit 1; }
 

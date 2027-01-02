@@ -2,7 +2,7 @@
 title: E-OS Package Repository
 status: current
 last-reviewed: 2026-12-29
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 📦 E-OS Package Repository
@@ -82,8 +82,8 @@ flat release assets cannot serve):
 
 | Arch | Hosting repo | Stable repo URL |
 |---|---|---|
-| x86_64 | [`eos-pkg-x86_64`](https://github.com/Gh0s777tt/eos-pkg-x86_64) | `https://gh0s777tt.github.io/eos-pkg-x86_64/pkg` |
-| aarch64 | [`eos-pkg-aarch64`](https://github.com/Gh0s777tt/eos-pkg-aarch64) | `https://gh0s777tt.github.io/eos-pkg-aarch64/pkg` |
+| x86_64 | [`eos-pkg-x86_64`](https://github.com/E-ForgeDev/eos-pkg-x86_64) | `https://gh0s777tt.github.io/eos-pkg-x86_64/pkg` |
+| aarch64 | [`eos-pkg-aarch64`](https://github.com/E-ForgeDev/eos-pkg-aarch64) | `https://gh0s777tt.github.io/eos-pkg-aarch64/pkg` |
 
 Publish after a build with
 [`scripts/publish-repo-pages.sh`](../../scripts/publish-repo-pages.sh)`

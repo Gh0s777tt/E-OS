@@ -10,15 +10,15 @@ scripted half is implemented in
 `scripts/setup-github-security.sh --dry-run`, which changes nothing and prints the
 current value of every setting it would touch.
 
-- **Repository:** `Gh0s777tt/E-OS` (public, personal account — not an organisation)
-- **Source of truth:** `gitlab.com/e-os/e-os` (project id `82957024`)
+- **Repository:** `E-ForgeDev/E-OS` (public, personal account — not an organisation)
+- **Source of truth:** `gitlab.com/E-ForgeDev/e-os` (project id `82957024`)
 - **Default branch:** `main`
 
 ---
 
 ## 0. Read this first — GitHub is a push-mirror, so most of this protects nothing here
 
-`gitlab.com/e-os/e-os` is the source of truth and `github.com/Gh0s777tt/E-OS` is a
+`gitlab.com/E-ForgeDev/e-os` is the source of truth and `github.com/E-ForgeDev/E-OS` is a
 push-mirror of every branch (ADR-0001; `README.md` says so at the top of the page). Code
 does not arrive at GitHub through a pull request. It arrives because GitLab pushed it,
 after it was already merged, already published, already mirrored to thirty other
@@ -32,7 +32,7 @@ There is no pull request to block. By the time a commit reaches `main` on GitHub
 decision has been made somewhere else. A GitHub ruleset requiring review here is a rule
 that is evaluated after the event it claims to control, on a copy of it.
 
-`.github/CODEOWNERS` is in this repository and lists `@Gh0s777tt` for every path. It has
+`.github/CODEOWNERS` is in this repository and lists `@E-ForgeDev` for every path. It has
 never caused a review, because a CODEOWNERS file only does anything on a pull request and
 there have been none. `README.md` already states this plainly: *"`CODEOWNERS` exists but
 is advisory"*.
@@ -137,7 +137,7 @@ issued into the dark — and so the next reader can tell what has moved.
 | Environments | one — `github-pages`; **`prod` returns 404** although `release.yml` declares it | §7.2 |
 | Rulesets | none | §3 |
 | Deploy keys | none | §12.2 |
-| Collaborators | one — `Gh0s777tt` (`admin`) | §13 |
+| Collaborators | one — `E-ForgeDev` (`admin`) | §13 |
 | Webhooks | one, active, to `webhook.zenhub.com` | §12.2 |
 | Actions secrets | one — `MINISIGN_SECRET_KEY` | §11 |
 | `sha_pinning_required` | `false` (field present in the `actions/permissions` response) | not addressed below — see note |
@@ -154,7 +154,7 @@ personal account, and what it does to a `uses:` that carries a sub-path, are bot
 here. Do not turn it on from a document that has not measured it.
 
 The last row of the "measured" column is also the answer to a question this document
-opened with: `Gh0s777tt` is the only account with access to the repository. That is not a
+opened with: `E-ForgeDev` is the only account with access to the repository. That is not a
 finding this page can close — it is §13.
 
 ---
@@ -218,13 +218,13 @@ this page first if Actions is ever refused at the repository level.
 
 **Repository level** — this is what narrows `all` to `selected`:
 
-Settings → Actions → General → *Actions permissions* → **Allow `Gh0s777tt/E-OS`, and
-select non-`Gh0s777tt` actions and reusable workflows** (the allowlist in §7).
+Settings → Actions → General → *Actions permissions* → **Allow `E-ForgeDev/E-OS`, and
+select non-`E-ForgeDev` actions and reusable workflows** (the allowlist in §7).
 
 ```sh
-gh api --method PUT repos/Gh0s777tt/E-OS/actions/permissions \
+gh api --method PUT repos/E-ForgeDev/E-OS/actions/permissions \
   -f enabled=true -f allowed_actions=selected
-gh api repos/Gh0s777tt/E-OS/actions/permissions          # verify
+gh api repos/E-ForgeDev/E-OS/actions/permissions          # verify
 ```
 
 ---
@@ -258,7 +258,7 @@ Settings → Rules → Rulesets → **New ruleset → New branch ruleset**
 ### 3.2 Scripted
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api --method POST "repos/$REPO/rulesets" --input - <<'JSON'
 {
   "name": "eos-main",
@@ -303,7 +303,7 @@ on this project, and the reason is not laziness:
 - Therefore any `required_approving_review_count` ≥ 1 makes every pull request unmergeable
   except by an administrator bypassing the rule — which is 0.4 again, with extra steps.
 - `require_code_owner_review: true` has the same shape: `.github/CODEOWNERS` names
-  `@Gh0s777tt` for `*`, so it demands an approval from the person who wrote the change.
+  `@E-ForgeDev` for `*`, so it demands an approval from the person who wrote the change.
 
 GitLab is not a way out: it has the same author-cannot-approve behaviour (*Prevent
 approval by author*), and Code Owner **approval** is Premium-only there.
@@ -342,8 +342,8 @@ Do **not** enable this rule yet. Sequence:
    **Signing Key**. Key generation is a human action and is deliberately not automated
    (`CLAUDE.md` §5, §10.1) — the script does not touch keys.
    Via CLI this needs an extra scope: `gh auth refresh -s admin:ssh_signing_key`.
-2. Confirm: open a recent commit on `github.com/Gh0s777tt/E-OS` and check it reads
-   *Verified*, or `gh api repos/Gh0s777tt/E-OS/commits/main --jq .commit.verification`.
+2. Confirm: open a recent commit on `github.com/E-ForgeDev/E-OS` and check it reads
+   *Verified*, or `gh api repos/E-ForgeDev/E-OS/commits/main --jq .commit.verification`.
 3. Only then add `{ "type": "required_signatures" }` to the ruleset.
 4. Update `README.md`, which currently carries the honest caveat *"Not yet confirmed on
    the GitHub mirror"*. That caveat becomes wrong the moment step 2 passes.
@@ -358,7 +358,7 @@ A required check whose name does not match any real check run is worse than no r
 blocks forever and teaches people to use the bypass. Get the names from the API:
 
 ```sh
-gh api repos/Gh0s777tt/E-OS/commits/main/check-runs --jq '.check_runs[].name' | sort -u
+gh api repos/E-ForgeDev/E-OS/commits/main/check-runs --jq '.check_runs[].name' | sort -u
 ```
 
 The check-run name is the job's `name:` if it has one, otherwise the job id. There are
@@ -417,7 +417,7 @@ Settings → **Code security** → *Secret scanning* → Enable; then *Push prot
 Enable.
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api --method PATCH "repos/$REPO" --input - <<'JSON'
 { "security_and_analysis": {
     "secret_scanning": { "status": "enabled" },
@@ -453,7 +453,7 @@ Settings → **Code security** → *Dependabot alerts* → Enable; then *Dependa
 updates* → Enable.
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api --method PUT "repos/$REPO/vulnerability-alerts"      # 204 on success
 gh api "repos/$REPO/vulnerability-alerts"                   # 204 = on, 404 = off
 gh api --method PUT "repos/$REPO/automated-security-fixes"
@@ -480,7 +480,7 @@ in `rust-checks` (advisories + licences + bans + sources) and the scanner workfl
 
 **Measured off, 2026-08-30 — and this one is not cosmetic.** `SECURITY.md` tells reporters
 to use *Security → Report a vulnerability* and links
-<https://github.com/Gh0s777tt/E-OS/security/advisories/new>. With the setting off, that
+<https://github.com/E-ForgeDev/E-OS/security/advisories/new>. With the setting off, that
 form is not available to them. The project's published, preferred intake channel for
 vulnerability reports is currently a link to a page a reporter cannot use; the fallback in
 `SECURITY.md` is the maintainer's email address, which works, but nobody reads the second
@@ -491,7 +491,7 @@ Enable it, and the documented channel and the switch agree again.
 Settings → **Code security** → *Private vulnerability reporting* → Enable.
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api --method PUT "repos/$REPO/private-vulnerability-reporting"
 gh api "repos/$REPO/private-vulnerability-reporting"        # {"enabled": true}
 ```
@@ -518,7 +518,7 @@ grep -hoE 'uses:[[:space:]]*[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+@[0-9a-f]{40}' \
 ```
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api --method PUT "repos/$REPO/actions/permissions/selected-actions" --input - <<'JSON'
 {
   "github_owned_allowed": true,
@@ -560,9 +560,9 @@ Settings → Actions → General → *Workflow permissions* → **Read repositor
 permission** and untick *Allow GitHub Actions to create and approve pull requests*.
 
 ```sh
-gh api --method PUT repos/Gh0s777tt/E-OS/actions/permissions/workflow \
+gh api --method PUT repos/E-ForgeDev/E-OS/actions/permissions/workflow \
   -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
-gh api repos/Gh0s777tt/E-OS/actions/permissions/workflow      # verify
+gh api repos/E-ForgeDev/E-OS/actions/permissions/workflow      # verify
 ```
 
 This is the repository-wide floor under the `permissions: contents: read` that every
@@ -577,7 +577,7 @@ approver §3.3 says does not exist.
 > nothing in this suite deploys"*. That was false when it was written, and it was hiding a
 > live decorative gate. Two jobs in `.github/workflows/` declare an environment.
 
-Measured with `gh api repos/Gh0s777tt/E-OS/environments`: **one** environment exists,
+Measured with `gh api repos/E-ForgeDev/E-OS/environments`: **one** environment exists,
 `github-pages`, auto-created by the Pages service on 2026-06-07, whose only protection rule
 is a branch policy. `prod` returns **404**.
 
@@ -597,11 +597,11 @@ check that can only pass is not a check** — the same rule, one layer below the
 Create it, with a reviewer:
 
 Settings → **Environments** → *New environment* → `prod` → *Required reviewers* → add
-`Gh0s777tt` → Save. Or:
+`E-ForgeDev` → Save. Or:
 
 ```sh
-REPO=Gh0s777tt/E-OS
-UID_=$(gh api users/Gh0s777tt --jq .id)
+REPO=E-ForgeDev/E-OS
+UID_=$(gh api users/E-ForgeDev --jq .id)
 gh api --method PUT "repos/$REPO/environments/prod" --input - <<JSON
 { "wait_timer": 0,
   "prevent_self_review": false,
@@ -681,7 +681,7 @@ Enforcing 2FA for *other* members is an organisation setting. There is no organi
 ## 10. SSO
 
 **Not applicable, and this is not a gap to file.** SAML/OIDC single sign-on for repository
-access is a GitHub Enterprise Cloud feature applied to an organisation. `Gh0s777tt/E-OS`
+access is a GitHub Enterprise Cloud feature applied to an organisation. `E-ForgeDev/E-OS`
 is owned by a personal account. There is no directory to federate with and no second
 identity to federate.
 
@@ -704,7 +704,7 @@ available on a personal account is discipline, applied to three specific credent
 | Anything in **Actions secrets** | Settings → Secrets and variables → Actions | Should be empty of long-lived cloud or admin credentials. Cloud auth in this suite is OIDC; `scorecard.yml` documents its own refusal of an admin PAT. |
 
 ```sh
-gh api repos/Gh0s777tt/E-OS/actions/secrets --jq '.secrets[].name'   # names only, never values
+gh api repos/E-ForgeDev/E-OS/actions/secrets --jq '.secrets[].name'   # names only, never values
 ```
 
 ### 11.1 `MINISIGN_SECRET_KEY` is on the mirror — decide about it
@@ -769,7 +769,7 @@ key, a new collaborator, a new webhook. The script lists all three on every run 
 diff is visible without a UI trip:
 
 ```sh
-REPO=Gh0s777tt/E-OS
+REPO=E-ForgeDev/E-OS
 gh api "repos/$REPO/keys"          --jq '.[] | "\(.id) \(.title) read_only=\(.read_only)"'
 gh api "repos/$REPO/collaborators" --jq '.[] | "\(.login) \(.role_name)"'
 gh api "repos/$REPO/hooks"         --jq '.[] | "\(.id) active=\(.active) host=\((.config.url // "") | sub("^[a-z]+://"; "") | split("/")[0])"'
@@ -779,7 +779,7 @@ The script prints only the **host** of each webhook URL, never the full URL: a w
 routinely carries a token in its path or query string, and this output is meant to be
 pasteable into an issue.
 
-Measured 2026-08-30: no deploy keys, one collaborator (`Gh0s777tt`, `admin`), and **one
+Measured 2026-08-30: no deploy keys, one collaborator (`E-ForgeDev`, `admin`), and **one
 active webhook to `webhook.zenhub.com`**. A webhook is a standing grant to a third party
 to receive every event on this repository, and it outlives whatever prompted it. If ZenHub
 is still in use, that is the answer; if it is not, delete the webhook. If a token ever

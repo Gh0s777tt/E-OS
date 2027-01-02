@@ -34,7 +34,7 @@ if not recipes.is_dir():
 # 1. Ktore crate'y dostarczaja forki E-OS. Wprost z drzewa, bez zgadywania z nazwy repo.
 provided = {}          # crate -> sciezka przepisu
 for rt in recipes.glob("*/*/recipe.toml"):
-    if "Gh0s777tt/eos-" not in rt.read_text(encoding="utf-8", errors="replace"):
+    if "E-ForgeDev/eos-" not in rt.read_text(encoding="utf-8", errors="replace"):
         continue
     src = rt.parent / "source"
     root_toml = src / "Cargo.toml"

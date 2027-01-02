@@ -3,9 +3,9 @@
 # entropy + shared PCIe INTx IRQ + sched_yield/signal x0 fix + the virtual-timer-IRQ
 # registration fix + the userspace-level-INTx mask/EOI deadlock fix + KERNEL_DEBUG flood gate + ACPI PL011 RXE serial-input fix. Rebased onto current
 # redox-os/kernel mainline (July). Upstream: https://gitlab.redox-os.org/redox-os/kernel.git
-git = "https://gitlab.com/e-os/eos-kernel.git"
+git = "https://gitlab.com/E-ForgeDev/eos-kernel.git"
 branch = "eos-july"
-rev = "8f037f29f0cd87d9bca2772fcd5187aa49fc99b1"
+rev = "7ae6c294fed8c594cfd6532a16cd556864c23800"
 
 [build]
 template = "custom"

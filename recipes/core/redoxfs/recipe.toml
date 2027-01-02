@@ -1,6 +1,6 @@
 [source]
 # E-OS vendored mirror of redox-os/redoxfs (edit freely; sync via scripts/sync-forks.sh).
-git = "https://gitlab.com/e-os/eos-redoxfs.git"
+git = "https://gitlab.com/E-ForgeDev/eos-redoxfs.git"
 branch = "master"
 # What this pin carries beyond upstream redoxfs:
 #   U-081  vendored cpufeatures — from_utf8_unchecked -> validated from_utf8 (UB fix)
@@ -15,7 +15,7 @@ branch = "master"
 #          syncs first (eos-coreutils!2), so move both pins together.
 #   the cached pages of a deleted file are dropped before its node id is used again
 #          (eos-redoxfs!7)
-rev = "f45b6ed3e6143cb9a4cde9c4eff172980e680db8"
+rev = "9383eb80bff0eabce59824fd4f8dc08a0ceeef95"
 
 [build]
 template = "custom"

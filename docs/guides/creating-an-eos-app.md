@@ -2,18 +2,18 @@
 title: Creating an E-OS app
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Creating an E-OS app
 
 The pattern every first-party E-OS GUI app follows, so a new one starts in minutes
 instead of re-discovering the Redox/Slint plumbing. Reference implementations:
-[`eos-notes`](https://gitlab.com/e-os/eos-notes) (notes, SQLite/WAL) and
-[`eos-guard`](https://gitlab.com/e-os/eos-guard) (file-integrity monitor, blake3).
+[`eos-notes`](https://gitlab.com/E-ForgeDev/eos-notes) (notes, SQLite/WAL) and
+[`eos-guard`](https://gitlab.com/E-ForgeDev/eos-guard) (file-integrity monitor, blake3).
 
 > **Why a shared pattern?** Modern GUI toolkits don't run on Redox out of the box.
-> The [`eos-ui`](https://gitlab.com/e-os/eos-ui) crate solves it once — Slint's
+> The [`eos-ui`](https://gitlab.com/E-ForgeDev/eos-ui) crate solves it once — Slint's
 > software renderer over `orbclient`, plus font bootstrap — and every app reuses it.
 > See [ARCHITECTURE.md](../../ARCHITECTURE.md) and
 > [design-desktop-environment.md](../architecture/desktop-environment.md).
@@ -48,7 +48,7 @@ gui = ["dep:slint", "dep:eos-ui"]   # GUI is a Redox-target concern
 
 [dependencies]
 slint  = { version = "1.17", default-features = false, features = ["compat-1-0", "std", "renderer-software", "unstable-fontique-010"], optional = true }
-eos-ui = { git = "https://github.com/Gh0s777tt/eos-ui.git", rev = "<pin>", optional = true }
+eos-ui = { git = "https://github.com/E-ForgeDev/eos-ui.git", rev = "<pin>", optional = true }
 # add rusqlite = { version = "0.31", features = ["bundled"] } if you need storage
 
 [build-dependencies]

@@ -1,7 +1,7 @@
 [book]
 title = "E-OS Documentation"
 description = "Documentation for E-OS — a downstream distribution of Redox OS."
-authors = ["Gh0s777tt"]
+authors = ["E-ForgeDev"]
 src = "docs"
 language = "en"
 
@@ -15,8 +15,8 @@ default-theme = "navy"
 preferred-dark-theme = "navy"
 # Point contributors at GitLab — the source of truth (GitHub is a read-only
 # mirror; edits/MRs opened there go nowhere).
-git-repository-url = "https://gitlab.com/e-os/e-os"
-edit-url-template = "https://gitlab.com/e-os/e-os/-/edit/main/{path}"
+git-repository-url = "https://gitlab.com/E-ForgeDev/e-os"
+edit-url-template = "https://gitlab.com/E-ForgeDev/e-os/-/edit/main/{path}"
 no-section-label = false
 additional-js = ["mermaid.min.js", "mermaid-init.js"]
 

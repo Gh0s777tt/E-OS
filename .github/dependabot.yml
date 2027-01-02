@@ -21,7 +21,7 @@ version: 2
 #     advisories only on the vendored root) and the scanner workflows in
 #     .github/workflows/. A green Dependabot proves nothing.
 #
-#   * gitlab.com/e-os/e-os is the source of truth; this repository is a push-mirror of
+#   * gitlab.com/E-ForgeDev/e-os is the source of truth; this repository is a push-mirror of
 #     every branch. A Dependabot PR opened here cannot be merged into the source of
 #     truth — it is a signal to go make the same bump on GitLab, where Renovate
 #     (renovate.json, `renovate` job in .gitlab-ci.yml) is the nominal updater. Do not

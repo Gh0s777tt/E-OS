@@ -940,7 +940,7 @@ dependencies = [
 [[package]]
 name = "redox-pkg"
 version = "0.3.1"
-source = "git+https://gitlab.com/e-os/eos-pkgutils.git?rev=ec08f22aa63d2e96e8f8100afd91b6d94172e943#ec08f22aa63d2e96e8f8100afd91b6d94172e943"
+source = "git+https://gitlab.com/E-ForgeDev/eos-pkgutils.git?rev=ec08f22aa63d2e96e8f8100afd91b6d94172e943#ec08f22aa63d2e96e8f8100afd91b6d94172e943"
 dependencies = [
  "hex",
  "libc",

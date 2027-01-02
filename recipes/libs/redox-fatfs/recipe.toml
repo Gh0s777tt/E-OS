@@ -1,7 +1,7 @@
 [source]
 # E-OS vendored mirror of redox-os/redox-fatfs (edit freely; sync via scripts/sync-forks.sh).
-git = "https://gitlab.com/e-os/eos-redox-fatfs.git"
+git = "https://gitlab.com/E-ForgeDev/eos-redox-fatfs.git"
 branch = "master"
-rev = "26caa0908977976c424762f10ba4ed2176cba2a3"
+rev = "4fcd21a8ed20bff518ace74ff9df23b2319a6b6d"
 [build]
 template = "cargo"

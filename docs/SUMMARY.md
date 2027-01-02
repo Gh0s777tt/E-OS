@@ -7,6 +7,8 @@
 
 - [A visual tour (screenshots)](guides/screenshots.md)
 - [Install](getting-started/install.md)
+- [The project in detail](reference/project-overview.md)
+- [Projekt szczegółowo](reference/project-overview.pl.md)
 - [Packages](reference/packages.md)
 - [Forks & vendored components](architecture/forks.md)
 - [Architecture](architecture/overview.md)

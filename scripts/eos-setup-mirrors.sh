@@ -19,7 +19,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="${EOS_REPOS_MANIFEST:-$HERE/repos.toml}"
-GH_USER="${GITHUB_MIRROR_USER:-Gh0s777tt}"
+GH_USER="${GITHUB_MIRROR_USER:-E-ForgeDev}"
 APPLY=0; [ "${1:-}" = "--apply" ] && APPLY=1
 
 command -v glab >/dev/null || { echo "glab not found"; exit 1; }

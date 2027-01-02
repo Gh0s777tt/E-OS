@@ -2,9 +2,9 @@
 # branding assets (greeter backdrop, wallpaper, launcher icon). Bump `rev`
 # to the eos-orbdata tip after any asset change (see repos.toml + docs/architecture/forks.md).
 [source]
-git = "https://gitlab.com/e-os/eos-orbdata.git"
+git = "https://gitlab.com/E-ForgeDev/eos-orbdata.git"
 branch = "master"
-rev = "f2ff51a81fb4c70fb5f525a169b2dc309e484322"
+rev = "398358775787ef9a4cd18b8a34bd6fe61a91746a"
 
 [build]
 template = "custom"

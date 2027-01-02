@@ -5,7 +5,7 @@
 #
 # For each pure mirror (the components E-OS vendors but does not patch) this
 # fetches the matching redox-os upstream and, with --push, fast-forwards our
-# Gh0s777tt/eos-<name> mirror to it. Run it periodically to pull upstream fixes;
+# E-ForgeDev/eos-<name> mirror to it. Run it periodically to pull upstream fixes;
 # then bump the `rev = ` pins in the recipes to the new heads and rebuild.
 #
 # Auth for --push: ambient git credentials (gh auth / credential helper / SSH),
@@ -36,8 +36,8 @@ rc=0
 printf '%-14s %-12s %-12s %s\n' COMPONENT OURS UPSTREAM STATUS
 for name in $MIRRORS; do
   up="https://gitlab.redox-os.org/redox-os/${name}.git"
-  ours="https://github.com/Gh0s777tt/eos-${name}.git"
-  [ -n "$TOK" ] && ourspush="https://x-access-token:${TOK}@github.com/Gh0s777tt/eos-${name}.git" || ourspush="$ours"
+  ours="https://github.com/E-ForgeDev/eos-${name}.git"
+  [ -n "$TOK" ] && ourspush="https://x-access-token:${TOK}@github.com/E-ForgeDev/eos-${name}.git" || ourspush="$ours"
 
   git clone -q --bare "$ours" m.git 2>/dev/null || { printf '%-14s %s\n' "$name" "CLONE_FAIL"; rc=1; continue; }
   o=$(git -C m.git rev-parse HEAD 2>/dev/null)

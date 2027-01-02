@@ -1,8 +1,8 @@
 [source]
 # E-OS vendored mirror of redox-os/redoxer (edit freely; sync via scripts/sync-forks.sh).
-git = "https://gitlab.com/e-os/eos-redoxer.git"
+git = "https://gitlab.com/E-ForgeDev/eos-redoxer.git"
 branch = "master"
-rev = "974c1482c2b2663873603a052e8df8161cd97da8"
+rev = "648f84c21cd2a3415bec8f8df744902642ae13b5"
 
 [build]
 template = "cargo"

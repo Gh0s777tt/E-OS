@@ -13,7 +13,7 @@ A public issue discloses the problem to everyone before a fix exists.
 
 **Use one of these instead:**
 
-1. **GitHub Security Advisories** — <https://github.com/Gh0s777tt/E-OS/security/advisories/new>
+1. **GitHub Security Advisories** — <https://github.com/E-ForgeDev/E-OS/security/advisories/new>
    (*Security → Report a vulnerability*). Preferred: private thread, CVE path.
 2. **Email** — `dzierzawskii98.dam@gmail.com`
 

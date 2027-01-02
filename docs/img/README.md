@@ -2,7 +2,7 @@
 title: docs/img — web-optimized screenshot copies for the docs site
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # docs/img — web-optimized screenshot copies for the docs site

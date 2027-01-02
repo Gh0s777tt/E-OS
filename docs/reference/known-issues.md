@@ -2,7 +2,7 @@
 title: Known Issues
 status: current
 last-reviewed: 2027-01-02
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🐞 Known Issues
@@ -474,8 +474,8 @@ first**, then a flood of `failed to generate random data: ENODEV`, then `nvmed`,
 | `R-401c` | aarch64 has **no MSI**; `nvmed` falls back to INTx but hard-codes `intx:false`, and the INTx IRQ is only *routed* when Redox boots from a **device tree**, not ACPI. | **base:** `nvmed` runs in INTx mode on non-x86. **Boot:** `-machine virt,acpi=off` forces device-tree boot, so the PCIe interrupt-map exists. |
 | `R-401d` | the kernel reserved shared PCIe **INTx** GIC SPIs *exclusively* → `nvmed` failed with `open IRQ: EEXIST`. | **kernel:** allow shared phandle-IRQ opens (`irq_trigger` already fans out to every handle). |
 
-The kernel & base fixes live in the **`Gh0s777tt/eos-kernel`** and
-**`Gh0s777tt/eos-base`** forks (the `core/kernel` / `core/base` recipes are pinned
+The kernel & base fixes live in the **`E-ForgeDev/eos-kernel`** and
+**`E-ForgeDev/eos-base`** forks (the `core/kernel` / `core/base` recipes are pinned
 to them, so a fresh clone reproduces). Clean upstream patches + a submission guide
 are in [`upstream/`](../../upstream/README.md).
 
@@ -538,7 +538,7 @@ branch in `libc.so` made `whoami`/`ls`/`env` work with zero crashes, and the fau
 symbolizes to the exact `brk #1` at `relibc_start_v1+0xf48` (a `handle_alloc_error`/abort
 landing pad reached from the `cmn w0,#0x84; b.cs` error check right after the yield `svc`).
 
-**Fix (relibc).** The [`Gh0s777tt/eos-relibc`](https://github.com/Gh0s777tt/eos-relibc)
+**Fix (relibc).** The [`E-ForgeDev/eos-relibc`](https://github.com/E-ForgeDev/eos-relibc)
 fork (`eos` @ `beb93474`, recipe pinned) issues the yield for its side effect but does not
 treat its unreliable result as fatal on aarch64; **x86_64 keeps the strict check**.
 Verified by binary disasm + boot: `whoami`/`uname`/`ls`/`env` all run, zero aborts.
@@ -553,7 +553,7 @@ temporary). So a signal delivered to a context during its yield saved the stale 
 and `sigreturn` restored it over the real return (`0`) — breaking the first
 signal-receiving `fork`+`exec` program (`whoami` was hit; init-spawned daemons were not).
 The kernel now commits the yield return **before** the signal check (`cfg`-scoped to
-aarch64), fixed in [`eos-kernel`](https://github.com/Gh0s777tt/eos-kernel) `@ 97ca1607` and
+aarch64), fixed in [`eos-kernel`](https://github.com/E-ForgeDev/eos-kernel) `@ 97ca1607` and
 validated on the **unpatched-relibc** image (`whoami`/`uname`/`ls` run, 0 aborts). With the
 kernel fixed, relibc has been **reverted to strict upstream** (`core/relibc` re-pinned to
 `@ bcc1a0d4`); the production image was rebuilt with strict upstream relibc on the R-401e
@@ -591,7 +591,7 @@ Two distinct mechanisms, both masked for most workloads by lucky zeroed memory:
   current binary emits it).
 
 **Fix:** explicit per-arch offset conventions in the
-[`eos-relibc`](https://github.com/Gh0s777tt/eos-relibc) fork, branch `eos-tls` `@ 0d30e9ea`
+[`eos-relibc`](https://github.com/E-ForgeDev/eos-relibc) fork, branch `eos-tls` `@ 0d30e9ea`
 (one clean commit over upstream `bcc1a0d4`; `core/relibc` re-pinned): x86/x86_64 keep the
 backwards layout but with alignment-correct placement and a correctly signed TLSDESC;
 aarch64/riscv64 use forward, `p_align`-aligned start-based offsets with the aarch64 TCB bias

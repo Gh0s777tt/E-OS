@@ -2,7 +2,7 @@
 title: Ścieżka budowania — od przepisu do obrazu
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Ścieżka budowania — od przepisu do obrazu

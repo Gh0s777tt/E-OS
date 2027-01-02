@@ -2,7 +2,7 @@
 title: Test coverage
 status: generated
 last-reviewed: written by scripts/eos-coverage-report.sh
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Test coverage

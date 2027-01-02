@@ -2,7 +2,7 @@
 title: E-OS In-OS Update System — Engineering Design
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 <!-- E-OS design document — produced 2026-07-13 by the roadmap audit. This is an engineering DESIGN PROPOSAL (maps to the R-7xx series in ROADMAP.md), not a shipped spec. -->

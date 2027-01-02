@@ -2,7 +2,7 @@
 title: Tokeny — wszystko za jednym posiedzeniem
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Tokeny — wszystko za jednym posiedzeniem
@@ -52,7 +52,7 @@ drugie, a kompromitacja bota daje dostęp do wydań.
 
 To jedyna z tych rzeczy, którą załatwia **pole wyboru**, i dlatego jest pierwsza.
 
-1. Otwórz **gitlab.com/e-os/e-os → Settings → Merge requests**.
+1. Otwórz **gitlab.com/E-ForgeDev/e-os → Settings → Merge requests**.
 2. Zaznacz **„Pipelines must succeed"**.
 3. Zapisz (*Save changes*).
 
@@ -97,7 +97,7 @@ scripts/eos-setup-mirrors.sh --apply      # dopiero teraz ustawia lustra
 
 ## 4. `GITLAB_TOKEN` — wydania
 
-1. **gitlab.com/e-os/e-os → Settings → Access tokens** → *Add new token*.
+1. **gitlab.com/E-ForgeDev/e-os → Settings → Access tokens** → *Add new token*.
 2. Nazwa `semantic-release`, rola **Maintainer**, zakres **`api`**, wygaśnięcie 90 dni.
 3. **Settings → CI/CD → Variables → Add variable**:
    * Key: `GITLAB_TOKEN`
