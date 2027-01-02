@@ -2,7 +2,7 @@
 # E-OS vendored mirror of redox-os/installer (edit freely; sync via scripts/sync-forks.sh).
 git = "https://gitlab.com/E-ForgeDev/eos-installer.git"
 branch = "master"
-rev = "c2df750f07a3efcd18a992b180593f46558c9c1f"
+rev = "ad495585e3d0cbeeadfcc4b5b01927ffae4ea395"
 
 [build]
 template = "cargo"
