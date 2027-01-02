@@ -20,6 +20,10 @@
 #      shared a block with the storage IRQ, so the same RMW masked it. Measured: typing
 #      `user` at the login prompt echoes back character by character.
 #
+# EOS_SMOKE_SETUP=1 installs through `eos-setup-apply`, the helper behind the installer's window,
+# instead: bad plans are refused without a write, and the installed system must let the new account
+# in without asking for anything again. Together with EOS_SMOKE_FDE=1 onto an encrypted disk.
+#
 # The installer binary is `redox_installer_tui` -- NOT `installer_tui`, which this file
 # used to invoke and which does not exist in the image (`ion: command not found`).
 set -uo pipefail

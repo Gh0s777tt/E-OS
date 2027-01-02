@@ -335,7 +335,7 @@ fi
 vendored=""
 for name in $(sed -n 's/^[[:space:]]*name[[:space:]]*=[[:space:]]*"\(eos-[a-z0-9-]*\)".*/\1/p' repos.toml 2>/dev/null); do
   case "$name" in
-    eos-control|eos-sysmon|eos-ui|eos-guard|eos-notes) continue ;;  # type A, may live here
+    eos-setup|eos-control|eos-sysmon|eos-ui|eos-guard|eos-notes) continue ;;  # type A, may live here
   esac
   for d in "src/$name" "vendor/$name" "$name"; do
     if [ -d "$d" ] && git ls-files --error-unmatch "$d" >/dev/null 2>&1; then

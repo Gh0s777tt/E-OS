@@ -1,0 +1,16 @@
+[source]
+# E-OS original app — the installer's window, and the helper that alone may write to a disk.
+# Replaces `installer-gui` in the image; `redox_installer_tui` stays. ADR-0011.
+git = "https://gitlab.com/E-ForgeDev/eos-setup.git"
+branch = "main"
+rev = "23134d2806cac6c585e68b267820b5efee6593e6"
+
+[build]
+template = "custom"
+script = """
+cookbook_cargo_packages eos-setup eos-setup-apply
+mkdir -pv "${COOKBOOK_STAGE}/usr/share/ui/apps" "${COOKBOOK_STAGE}/usr/share/icons/apps"
+cp -v "${COOKBOOK_SOURCE}/gui/assets/00_eos-setup" "${COOKBOOK_STAGE}/usr/share/ui/apps/00_eos-setup"
+# The real directory, not the symlink `/usr/share/ui/icons` (PR-017, see eos-control).
+cp -v "${COOKBOOK_SOURCE}/gui/assets/eos-setup.png" "${COOKBOOK_STAGE}/usr/share/icons/apps/eos-setup.png"
+"""

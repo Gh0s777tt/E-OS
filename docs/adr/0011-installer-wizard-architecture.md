@@ -33,6 +33,14 @@ ma · **[NIEZWERYFIKOWANE]** — nie potwierdzone, z podaniem, co sprawdzić.
 
 ---
 
+> **Wdrożone 2027-01-02, częściowo i inaczej niż niżej.** Powstało osobne repozytorium `eos-setup` z trzema
+> częściami: biblioteka kroków i reguł bez okna, okno (Slint przez `eos-ui`) bez uprawnień oraz pomocnik
+> `eos-setup-apply`, który jako jedyny pisze po dysku i sprawdza cały plan jeszcze raz. Rozmawiają potokiem,
+> po jednym JSON w wierszu. Pomocnik dostaje prawa roota dopiero po haśle, przez `/scheme/sudo`.
+> Silnikiem pozostaje `eos-installer` (`medium::install`), wspólny z `redox_installer_tui`.
+> Okno ma osiem kroków zamiast jedenastu stanów. Nie ma profili, wyboru pakietów, pliku odpowiedzi,
+> instalacji obok innego systemu ani klucza odzyskiwania. Reszta tego dokumentu opisuje propozycję.
+
 ## Kontekst
 
 ### 1. Pytanie „nowy silnik czy rozszerzenie" jest już rozstrzygnięte przez drzewo

@@ -3,8 +3,9 @@
 # Hosting model: GitLab = source of truth (dev + CI); GitHub = read-only mirror.
 # Copies of eos-base, eos-relibc and eos-userutils live under E-ForgeDev since 2026-12-28, and
 # those of eos-orbital, eos-orbutils, eos-orbdata, eos-kernel, eos-pkgutils, eos-redoxfs and
-# eos-coreutils since 2026-12-29, and eos-installer since 2027-01-01; the per-repo `github` field
-# decides, `github_owner` is only the default for the rest.
+# eos-coreutils since 2026-12-29, eos-installer since 2027-01-01 and eos-setup since 2027-01-02
+# (eos-setup is under E-ForgeDev on GitLab as well); the per-repo `gitlab` and `github` fields
+# decide, `github_owner` is only the default for the rest.
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
 [meta]
@@ -32,7 +33,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/base.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/base"
 pinned_branch = "eos-july"
-pinned_rev    = "25df1cf7202b7b58548ea6c6342fcf9d2d84dca5"
+pinned_rev    = "674c6fe80525a0b96a877e216eef9b6fb57432cb"
 
 [[repo]]
 name   = "eos-bootloader"
@@ -117,7 +118,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/installer.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/installer"
 pinned_branch = "master"
-pinned_rev    = "b0af0e480a2cf2ee877dc9e586b1478e5c3b80af"
+pinned_rev    = "c2df750f07a3efcd18a992b180593f46558c9c1f"
 
 [[repo]]
 name   = "eos-ion"
@@ -250,7 +251,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/orbutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbutils"
 pinned_branch = "master"
-pinned_rev    = "90fb632e9450316fd6e5a6361ea7240d7bfe2ff3"
+pinned_rev    = "6a2eb21f62ab4424b4b0d705c6eb5e3aec38570d"
 
 [[repo]]
 name   = "eos-guard"
@@ -294,6 +295,17 @@ pinned_in_recipe = true
 recipe        = "recipes/gui/eos-sysmon"
 pinned_branch = "main"
 pinned_rev    = "b50f81a8b7fde5c85b2440e673d95b06b47950ac"
+
+[[repo]]
+name   = "eos-setup"
+role   = "gui"
+type   = "A"
+github = "https://github.com/E-ForgeDev/eos-setup.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-setup.git"
+pinned_in_recipe = true
+recipe        = "recipes/gui/eos-setup"
+pinned_branch = "main"
+pinned_rev    = "23134d2806cac6c585e68b267820b5efee6593e6"
 
 [[repo]]
 name   = "eos-control"

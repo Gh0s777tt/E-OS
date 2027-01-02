@@ -22,6 +22,9 @@ fsrule = "source"
 [recipes.eos-notes]
 fsrule = "source"
 
+[recipes.eos-setup]
+fsrule = "source"
+
 [recipes.eos-sheets]
 fsrule = "source"
 

@@ -26,6 +26,13 @@ weryfikacji adwersaryjnej (67 obalonych). Każda poprawka poniżej ma pomiar w o
 stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z właściwego powodu.
 
 ### Added
+- **Nowy instalator w oknie: osiem kroków, po polsku i angielsku — `eos-setup`, piny `eos-base`, `eos-installer` i `eos-orbutils`.**
+  - Ikona „Instaluj E-OS" na pulpicie nośnika zastępuje dawne okno `installer-gui`. Instalator tekstowy zostaje.
+  - Okno pyta o język, klawiaturę, licencję, sieć, dysk, szyfrowanie, konto, nazwę komputera i strefę czasową (`R-603b`, `R-603d`). Nic nie jest zapisywane, zanim nie przepiszesz kodu dysku (`R-604b`, `R-604c`).
+  - Okno działa bez uprawnień. Po dysku pisze tylko mały pomocnik `eos-setup-apply`, który sprawdza wszystko jeszcze raz.
+  - Zainstalowany system zna założone konto i nie pyta o nie drugi raz. Instalator nie zostaje na dysku.
+  - Układ klawiatury „Polski (programisty)" z prawym Altem, także na ekranie logowania.
+  - `EOS_SMOKE_SETUP=1` w `ci-install-smoke.sh` instaluje przez pomocnika i loguje się na nowe konto.
 - **Instalator pokazuje, co jest na dysku, i zostawia system, który startuje — pin `eos-installer` `b0af0e48` (`eos-installer!8`).**
   - Instalacja z okna kończyła się błędem przy 100 % i zostawiała dysk bez programu rozruchowego. Okno używało innego `redoxfs` niż instalator tekstowy.
   - Okno otwarte z ikony nie widziało dysków. Teraz pyta o hasło, a błędne odrzuca z komunikatem.
