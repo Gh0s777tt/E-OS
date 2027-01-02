@@ -1,7 +1,7 @@
 ---
 title: Topologia repozytoriów
 status: current
-last-reviewed: 2026-08-30
+last-reviewed: 2027-01-02
 owner: Gh0s777tt
 ---
 
@@ -15,7 +15,7 @@ przypięte rewizje z lustra GitHuba.
 flowchart LR
     subgraph GL["GitLab — źródło prawdy"]
         META["E-OS<br/>meta / orkiestracja"]
-        A["Typ A — komponenty własne<br/>eos-control · eos-sysmon · eos-ui<br/>eos-guard · eos-notes"]
+        A["Typ A — komponenty własne<br/>eos-control · eos-setup · eos-sysmon · eos-ui<br/>eos-guard · eos-notes"]
         B["Typ B — vendorowane lustra<br/>eos-ion · eos-netutils · eos-extrautils<br/>eos-orbclient · …"]
         C["Typ C — forki z łatkami<br/>eos-kernel · eos-base · eos-relibc<br/>eos-bootloader · eos-userutils"]
         D["Typ D — repozytoria pakietów<br/>eos-pkg-x86_64 · eos-pkg-aarch64"]

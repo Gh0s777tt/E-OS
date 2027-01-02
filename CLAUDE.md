@@ -493,7 +493,7 @@ Listy poniżej są **sprawdzane maszynowo** wobec `repos.toml` przez `scripts/eo
 
 ### Typ A — komponenty własne E-OS
 
-`E-OS` · `eos-control` · `eos-guard` · `eos-notes` · `eos-sysmon` · `eos-ui` · `eos-sheets` · `eos-slides` · `eos-drive` · `eos-store` · `eos-website` · `eos-support`
+`E-OS` · `eos-control` · `eos-setup` · `eos-guard` · `eos-notes` · `eos-sysmon` · `eos-ui` · `eos-sheets` · `eos-slides` · `eos-drive` · `eos-store` · `eos-website` · `eos-support`
 
 ### Typ B — vendorowane lustra upstreamu *(READ-ONLY)*
 

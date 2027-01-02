@@ -699,6 +699,9 @@ build-image-x86_64:
       mkdir -p "$SMOKE_ROOT/ci-smoke"
       export EOS_SMOKE_WORK="$SMOKE_ROOT/ci-smoke"
     - bash scripts/ci-install-smoke.sh "$MEDIUM_FILE" 5400 --arch x86_64
+    # The same medium through the helper of the installer's window: bad plans are refused, then an
+    # encrypted disk, and a login to the account chosen there.
+    - EOS_SMOKE_SETUP=1 EOS_SMOKE_FDE=1 bash scripts/ci-install-smoke.sh "$MEDIUM_FILE" 5400 --arch x86_64
     # Same reason as the aarch64 job above: two 1.4 GiB images do not fit a 1 GiB cap, and
     # a failed upload turns a green verification red. This job is manual and has never run,
     # so this is corrected here rather than discovered the first time someone triggers it.

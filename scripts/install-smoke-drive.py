@@ -11,6 +11,9 @@ Two modes:
   verify <monitor-sock> <serial-sock> <budget-s> <logfile>
       boot whatever disk is attached and assert it reaches a login prompt.
 
+With EOS_SMOKE_SETUP=1 `install` goes through `eos-setup-apply`, the half of the installer's
+window that writes to the disk, and `verify` logs in to the account made there.
+
 Why serial and not the QEMU monitor's sendkey: serial input IS delivered to the guest
 (U-161). The long-standing note claiming otherwise predates the R-F16 GIC fix, which had
 been masking the UART's interrupt line. sendkey is still used for exactly one thing --
@@ -18,6 +21,7 @@ dismissing the bootloader's video-mode menu, which reads the emulated keyboard r
 than the serial line.
 """
 import codecs
+import json
 import os
 import re
 import socket
@@ -75,6 +79,12 @@ DISK_PASSWORD = "eosdisk"        # only used when EOS_SMOKE_FDE=1
 #     EOS_SMOKE_DECLINE="1 2" bash scripts/ci-install-smoke.sh <image> ...
 DECLINE = os.environ.get("EOS_SMOKE_DECLINE", "").strip()
 FDE = os.environ.get("EOS_SMOKE_FDE") == "1"
+SETUP = os.environ.get("EOS_SMOKE_SETUP") == "1"
+# The bootloader's disk password has to pass the same policy when the window asks for it.
+if SETUP:
+    DISK_PASSWORD = "eos-smoke-disk-key"
+SETUP_USER = "smoke"
+SETUP_HOST = "smoke-pc"
 
 # One knob for "this guest is slower than the one these windows were measured on", instead
 # of editing eleven constants by hand and having them drift apart. MEASURED on x86_64 under
@@ -608,6 +618,125 @@ def run_install(con, target_img=None):
     return ok
 
 
+def _shell(con, line):
+    """Send a command and wait until the shell shows a fresh prompt.
+
+    Ion loses the first character of a line that arrives while the previous command is ending.
+    """
+    start = len(con.buf)
+    con.send(line)
+    limit = time.time() + w(20)
+    con.sock.settimeout(0.3)
+    try:
+        while time.time() < limit and not con.dead:
+            size = len(con.buf)
+            con.pump(0.3)
+            plain = re.sub(r"\x1b\][^\x07]*\x07|\x1b\[[0-9;?]*[a-zA-Z]", "", con.buf[start:])
+            if len(con.buf) == size and plain.endswith("# "):
+                return
+    finally:
+        con.sock.settimeout(2)
+
+
+def _ask_helper(con, requests, until, what, window):
+    """Run `eos-setup-apply` with `requests` and return its answers.
+
+    The requests go through a file, typed in short pieces: a serial line drops characters of a long
+    one. The window uses a pipe; the helper cannot tell the difference.
+    """
+    _shell(con, "rm -f /tmp/setup.in")
+    for request in requests:
+        line = json.dumps(request, separators=(",", ":"))
+        for i in range(0, len(line), 60):
+            _shell(con, "echo -n '%s' >> /tmp/setup.in" % line[i:i + 60])
+        _shell(con, "echo >> /tmp/setup.in")
+    con.mark()
+    start = con.marker
+    con.send("eos-setup-apply < /tmp/setup.in; echo SETUP-END")
+    # The typed command is echoed, so the end marker has to stand on a line of its own.
+    if not con.expect(until + r"|[\r\n]SETUP-END", what, window=window):
+        return None
+    con.expect(r"[\r\n]SETUP-END|(?<=SETUP-END)", "the helper ending", window=w(60), optional=True)
+    answers = []
+    for line in con.buf[start:].replace("\r", "\n").split("\n"):
+        # The engine's own progress shares the console and may not have ended its line.
+        if '{"response"' in line:
+            try:
+                answers.append(json.loads(line[line.index('{"response"'):]))
+            except ValueError:
+                pass
+    return answers
+
+
+def run_setup(con, target_img):
+    answers = _ask_helper(con, [{"request": "disks"}], r'"response":"disks"',
+                          "the helper listing the disks", w(120))
+    disks = [d for a in answers or [] if a.get("response") == "disks" for d in a["disks"]]
+    for disk in disks:
+        print("install-smoke:     %s %s %s" % (disk["code"], disk["size"], disk["refusal"]))
+    usable = [d for d in disks if d["refusal"] is None and d["size"]]
+    if not usable:
+        print("install-smoke: FAIL -- the helper offered no usable disk")
+        return False
+    disk = max(usable, key=lambda d: d["size"])
+    plan = {"disk": disk, "typed_code": disk["code"], "disk_password": DISK_PASSWORD if FDE else None,
+            "account": {"username": SETUP_USER, "password": PASSWORD}, "hostname": SETUP_HOST,
+            "timezone": "Europe/Warsaw", "keymap": "pl", "network": "dhcp"}
+
+    # Everything that must be refused, in one run, and the disk must not notice. The last one names
+    # a disk that exists but is not the one in the plan.
+    refused = [dict(plan, typed_code=disk["code"] + "X"), dict(plan, hostname="-x"),
+               dict(plan, account={"username": "root", "password": PASSWORD}),
+               dict(plan, account={"username": SETUP_USER, "password": "short"}),
+               dict(plan, disk=dict(disk, size=disk["size"] + 512))]
+    before = _disk_fingerprint(target_img)
+    answers = _ask_helper(con, [{"request": "install", "plan": p} for p in refused],
+                          r'(?:"response":"failed"[\s\S]*?){%d}' % len(refused),
+                          "the helper refusing %d bad plans" % len(refused), w(120))
+    failed = [a for a in answers or [] if a.get("response") == "failed"]
+    if len(failed) != len(refused) or any(a["written"] for a in failed):
+        print("install-smoke: FAIL -- not every bad plan was refused before writing: %r" % failed)
+        return False
+    if _disk_fingerprint(target_img) != before:
+        print("install-smoke: FAIL -- the target disk CHANGED while bad plans were being refused")
+        return False
+    print("install-smoke:   the target disk is untouched by the refusals")
+
+    answers = _ask_helper(con, [{"request": "install", "plan": plan}],
+                          r'"response":"(?:installed|failed)"', "the installation ending",
+                          max(w(120), int(con.deadline - time.time())))
+    if not any(a.get("response") == "installed" for a in answers or []):
+        print("install-smoke: FAIL -- %r" % (answers or [])[-1:])
+        return False
+    phases = [a["phase"] for a in answers if a.get("response") == "progress"]
+    print("install-smoke:   phases: " + " ".join(dict.fromkeys(phases)))
+    return True
+
+
+def verify_setup(con):
+    """The installed system knows the chosen account, asks for nothing again and has no installer."""
+    for _ in range(3):
+        con.send(SETUP_USER)
+        if con.expect(r"password:", "the password prompt", window=w(40), optional=True):
+            break
+    con.send(PASSWORD)
+    seen = con.expect_either({"a shell prompt": r"%s[:@][^\n]*[$#]|:~\$" % SETUP_USER,
+                              "the first-boot password prompt": r"new password:",
+                              "a rejected login": r"Login incorrect"},
+                             "the login of the account made by the installer", window=w(90))
+    if seen != "a shell prompt":
+        print("install-smoke: FAIL -- expected to be logged in at once")
+        return False
+    for command, want in (("cat /etc/hostname", SETUP_HOST),
+                          ("readlink /etc/localtime", "Europe/Warsaw"),
+                          ("ls /home", SETUP_USER),
+                          ("ls /usr/bin/eos-setup /usr/share/ui/apps/00_eos-setup", "no such file")):
+        con.send(command)
+        if not con.expect(r"[\r\n][^\r\n]*" + want, "%s -> %s" % (command, want), window=w(30)):
+            return False
+    return True
+
+
 def verify_fde(con, monitor_path):
     """Prove the installed disk is REALLY encrypted -- three falsifiable steps, not one.
 
@@ -674,16 +803,18 @@ def main():
     con = Console(serial_path, int(budget), logfile)
     # verify-fde dismisses the menu itself, AFTER unlocking -- see verify_fde().
     if mode == "verify-fde":
-        return 0 if verify_fde(con, monitor_path) else 1
+        return 0 if verify_fde(con, monitor_path) and (not SETUP or verify_setup(con)) else 1
 
     con.dismiss_boot_menu(monitor_path, toggle_live=os.environ.get("EOS_SMOKE_TOGGLE_LIVE") == "1")
 
     if mode == "verify":
-        return 0 if con.expect(r"login:", "a login prompt on the installed disk") else 1
+        if not con.expect(r"login:", "a login prompt on the installed disk"):
+            return 1
+        return 0 if not SETUP or verify_setup(con) else 1
 
     if not login(con):
         return 1
-    return 0 if run_install(con, target_img) else 1
+    return 0 if (run_setup if SETUP else run_install)(con, target_img) else 1
 
 
 if __name__ == "__main__":

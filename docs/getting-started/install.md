@@ -1,7 +1,7 @@
 ---
 title: Installing E-OS
 status: current
-last-reviewed: 2026-08-31
+last-reviewed: 2027-01-02
 owner: Gh0s777tt
 ---
 
@@ -40,7 +40,7 @@ Default logins: **`user`** (no password) · **`root`** / `password`
 ### The installation medium (USB)
 
 Besides the pre-installed `harddrive.img`, E-OS builds a **bootable installation
-medium** — it boots the full system (greeter + `installer-gui`) so you can try it and
+medium** — it boots the full system (greeter + installer) so you can try it and
 then install to a real disk, exactly like a Linux live USB:
 
 ```sh
@@ -73,22 +73,25 @@ and it is not cosmetic:
 
 ## 2. Graphical install (recommended)
 
-E-OS includes **`redox_installer_gui`** — open **“Installer”** from the desktop
-launcher (the red **E** menu). It walks you through:
+Open **“Instaluj E-OS”** on the desktop of the medium. The window (`eos-setup`) speaks Polish and
+English and has eight steps:
 
-- choosing the **target disk**,
-- a **RedoxFS disk-encryption password (recommended)** → encrypted root
-  (see [encryption.md](../guides/encryption.md)); an empty password installs unencrypted,
+1. the language of the installer and the keyboard layout,
+2. the licence (AGPL-3.0; there is no key and no activation),
+3. the network: automatic, a fixed address, or later,
+4. the **disk**: every disk with its size, its code and what is on it now,
+5. **encryption** of the disk (on unless you turn it off; see
+   [encryption.md](../guides/encryption.md)),
+6. your account,
+7. the computer's name and the time zone,
+8. a summary. Nothing is written before you retype the **code of the disk** here, such as `NVME-05`.
 
-then writes E-OS to the disk. Reboot and remove the install medium.
+First it asks for the password you use on the medium, because it writes to a disk. At the end, choose
+**Restart** and remove the medium. Log in with the account you made; the accounts of the medium are
+not on the disk, and `root` is locked. Administer the system with `sudo`.
 
-> ⚠️ **It does not create accounts, and it does not let you pick packages.** The
-> installer clones the defaults from the image config, so a fresh install lands
-> with the shipped accounts — a **passwordless `user`** and **`root` / `password`**
-> — and the package set baked into the image. You are not asked to change them
-> during install: the first login forces a password change instead (the OOBE, on
-> both the text console and the graphical greeter). Account/hostname/locale
-> collection at install time is `R-603`, still open.
+> ⚠️ **The whole disk is erased.** Installing next to another system is not possible yet (`R-609`).
+> The disk password is typed in the boot loader, which always uses the US layout.
 
 ## 3. Text install (headless)
 
@@ -98,8 +101,9 @@ For servers / no-GUI installs, run the TUI installer:
 redox_installer_tui            # prompts for disk + RedoxFS password
 ```
 
-The TUI has the same limits as the GUI above: no account creation, no package
-selection (`installer_tui` TODO#3 is unimplemented — `R-603`).
+Without options it clones the medium with its accounts; the first login then forces a new password.
+`redox_installer_tui --setup` also asks for the account, the computer's name, the time zone and the
+keyboard.
 
 Both front-ends drive the same engine (`redox_installer`); a config-file install is also
 supported, where `[general] encrypt_disk = "…"` enables FDE non-interactively:

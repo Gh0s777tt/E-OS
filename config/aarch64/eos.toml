@@ -11,6 +11,11 @@ filesystem_size = 1400
 # not the historical BOOTX64.EFI default that boots to the EFI shell.
 target = "aarch64-unknown-redox"
 
+# The window of the installer. It takes the place of upstream's `installer-gui`, which cannot
+# encrypt, set up a network or go back, and runs as a whole with the rights it needs for the disk.
+# It removes itself from the system it installs.
+[packages.eos-setup]
+
 # ── E-OS original apps ───────────────────────
 # U-086: E-OS Notes — Crimson notes app (Slint + SQLite/WAL), the first E-OS
 #   original application. Recipe: recipes/gui/eos-notes.
@@ -75,6 +80,8 @@ target = "aarch64-unknown-redox"
 # the box. (The extra COSMIC apps — store/settings/reader — are deferred; see the
 # note by [packages] below.)
 [packages]
+# Replaced by eos-setup, see above.
+installer-gui = "ignore"
 eos = {}
 
 # COSMIC desktop apps: cosmic-store/settings/reader deferred — they pull

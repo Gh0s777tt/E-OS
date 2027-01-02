@@ -1,7 +1,7 @@
 ---
 title: Known Issues
 status: current
-last-reviewed: 2026-12-29
+last-reviewed: 2027-01-02
 owner: Gh0s777tt
 ---
 
@@ -12,6 +12,17 @@ aarch64 was broken for part of August; the cause and the fix are recorded below.
 Resolved items are kept below for the record.
 
 ---
+
+## `sudo` in a pipe ends with an error
+
+`sudo cat file | less` prints `Bad file number` and stops (measured 2027-01-02, x86_64, COSMIC Terminal).
+`sudo` asks for the password on its standard output, which is the pipe here and not the terminal
+(`eos-userutils` `src/bin/sudo.rs`, `read_passwd(&mut io::stdout())`). Without the pipe it works.
+
+## "Restart" in E-OS Control does not restart
+
+Read from the source, not measured: `eos-power` writes `reboot` to `/scheme/sys/kstop`, and the kernel
+knows `reset`; the installer had the same mistake and got `Invalid argument`. Use `sudo shutdown -r`.
 
 ## 🟢 A power cut could make the disk unbootable, because nothing flushed the drive's cache (FIXED in QEMU 2026-12-29, `R-706`)
 
