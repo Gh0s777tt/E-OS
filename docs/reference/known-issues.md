@@ -36,8 +36,21 @@ ranges that a program still maps (`eos-redoxfs!7`). With the fix the same steps 
 is there after Notes is closed and opened.
 
 **What remains:** images built before this fix have the fault, and a file it damaged cannot be repaired.
-`eos-installer` and `eos-setup` still use an older `eos-redoxfs` while they copy the system. Not measured on
-aarch64 or on a real computer.
+Not measured on aarch64 or on a real computer.
+
+## 🟢 The installer said "finished" before the disk had stored the system (FIXED 2027-01-02)
+
+The installer never told the disk to empty its write cache: `File::flush` in Rust does nothing. Right
+after an installation the disk could hold the bootloader and only a part of the system, and a power cut
+or a stick pulled out at that moment would leave it so. Found by reading the code and seen in a trace of
+QEMU's NVMe disk: no flush at the end of an installation. No damaged installation was observed.
+
+**Fix:** the installer syncs the disk before it writes the bootloader, and again before it reports that
+it is done (`eos-installer!11`, used by the window since `eos-setup!3`). The trace now shows both. The
+installer also copies the system with the current `eos-redoxfs`, so the fault above is gone there too.
+
+**What remains:** `redox_installer --skip-partition` still does not sync. Not measured with a power cut,
+on aarch64 or on a real computer.
 
 ## 🟢 A power cut could make the disk unbootable, because nothing flushed the drive's cache (FIXED in QEMU 2026-12-29, `R-706`)
 

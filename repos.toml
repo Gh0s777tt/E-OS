@@ -118,7 +118,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/installer.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/installer"
 pinned_branch = "master"
-pinned_rev    = "c2df750f07a3efcd18a992b180593f46558c9c1f"
+pinned_rev    = "ad495585e3d0cbeeadfcc4b5b01927ffae4ea395"
 
 [[repo]]
 name   = "eos-ion"
@@ -305,7 +305,7 @@ gitlab = "https://gitlab.com/E-ForgeDev/eos-setup.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-setup"
 pinned_branch = "main"
-pinned_rev    = "ce2966e3869cdce5e277e488d8ff2d80b1aa8966"
+pinned_rev    = "c18674e1678b9f5e91b4858f438c58dfad7fbf2a"
 
 [[repo]]
 name   = "eos-control"
