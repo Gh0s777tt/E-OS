@@ -24,6 +24,8 @@ cp -v "${COOKBOOK_RECIPE}/manifest" "${COOKBOOK_STAGE}/usr/share/ui/apps/20_cosm
 APPID="com.system76.CosmicFiles"
 mkdir -pv "${COOKBOOK_STAGE}/usr/share/applications/"
 cp -v "${COOKBOOK_SOURCE}/res/${APPID}.desktop" "${COOKBOOK_STAGE}/usr/share/applications/"
+# E-OS: our name and icon on the desktop and in the menu
+sed -i -e 's|^Name=.*|Name=Pliki|' -e 's|^Icon=.*|Icon=/usr/share/icons/apps/system-file-manager.png|' "${COOKBOOK_STAGE}/usr/share/applications/${APPID}.desktop"
 mkdir -pv "${COOKBOOK_STAGE}/usr/share/metainfo/"
 cp -v "${COOKBOOK_SOURCE}/res/${APPID}.metainfo.xml" "${COOKBOOK_STAGE}/usr/share/metainfo/"
 mkdir -pv "${COOKBOOK_STAGE}/usr/share/icons/"

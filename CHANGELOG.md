@@ -26,6 +26,11 @@ weryfikacji adwersaryjnej (67 obalonych). Każda poprawka poniżej ma pomiar w o
 stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z właściwego powodu.
 
 ### Added
+- **Nowe ikony i grafitowy wygląd programów, polskie nazwy — piny 10 repozytoriów.**
+  - Jeden zestaw ikon na pulpicie, w doku i w menu. Kontrola, Ochrona i Notatki mają kolory i przyciski instalatora (`eos-control!7`, `eos-guard!8`, `eos-notes!4`, `eos-orbdata!3`, `eos-setup!1`).
+  - Menu ma polskie kategorie, a „Zdjęcia" bez podanego pliku otwierają tapetę zamiast błędu (`eos-orbutils!5`).
+  - „COSMIC Files", „COSMIC Terminal" i „COSMIC Text Editor" nazywają się na pulpicie Pliki, Terminal i Edytor. Ich okna są nadal po angielsku.
+  - Arkusze, Slajdy, Chmura i Sklep mówią w oknie, że są w budowie (`eos-sheets!5`, `eos-slides!5`, `eos-drive!5`, `eos-store!4`).
 - **Nowy instalator w oknie: osiem kroków, po polsku i angielsku — `eos-setup`, piny `eos-base`, `eos-installer` i `eos-orbutils`.**
   - Ikona „Instaluj E-OS" na pulpicie nośnika zastępuje dawne okno `installer-gui`. Instalator tekstowy zostaje.
   - Okno pyta o język, klawiaturę, licencję, sieć, dysk, szyfrowanie, konto, nazwę komputera i strefę czasową (`R-603b`, `R-603d`). Nic nie jest zapisywane, zanim nie przepiszesz kodu dysku (`R-604b`, `R-604c`).
@@ -459,6 +464,7 @@ stan po, i kontrolę negatywną pokazującą, że bramka teraz czerwieni się z 
 - **U-227** — `ROADMAP.md` i `ROADMAP-v2.md` scalone w **jedną** roadmapę po angielsku, 1861 linii: jeden rejestr przedmiotowy jako źródło statusu, widok czasowy wyprowadzony z niego, jedna legenda zamiast trzech alfabetów. 236 z 237 identyfikatorów obecnych (brakujący `V2-Nx` to wzorzec rodziny); kolizje `R-70x`/`R-80x` rozstrzygnięte w Aneksie B, wycofane identyfikatory wypisane w Aneksie C z powodem. `ROADMAP-v2.md` zastąpiony wskaźnikiem — **nie skasowany**, pełny tekst pod `git show 87e8194b1:ROADMAP-v2.md` (zweryfikowane: 122 262 bajty, zgodne z Aneksem C.2) ([`85acaffef`](https://gitlab.com/e-os/e-os/-/commit/85acaffef), `docs(roadmap): scal ROADMAP i ROADMAP-v2 w jedną roadmapę po angielsku`)
 
 ### Fixed
+- **Nowy plik mógł zostać nadpisany zawartością skasowanego — pin `eos-redoxfs` `f45b6ed3` (`eos-redoxfs!7`).** Wystarczyło otworzyć Ochronę, zamknąć ją i otworzyć Notatki: baza notatek była zniszczona. System plików pamiętał strony skasowanego pliku pod numerem, który dostawał następny nowy plik. Sprawdzone na obrazie x86_64 w QEMU, przed poprawką i po niej; szczegóły w `docs/reference/known-issues.md`.
 - **`eos-coreutils` jest forkiem z naszymi łatkami (typ C), nie lustrem (typ B).** Od `eos-coreutils!2` niesie własny kod w `shutdown`, a spis tego nie mówił, więc nocne zadanie `mirror-drift` było czerwone. Poprawione w `repos.toml`, `CLAUDE.md`, README i dokumentacji; `sync-forks.sh` już go nie synchronizuje.
 - **System podaje wersję `0.2.0 "Identity"`, tak jak nazwa nośnika (`G-17`, `S-18`).** Baner logowania, `/etc/os-release`, `Welcome.txt`, `eos-welcome` i `eos info` mówiły `0.1.0 "Genesis"`. Nowa kontrola 28 w `ci-integrity.sh` (`scripts/eos-check-version.py`) porównuje je z `EOS_VERSION`.
 - **`docs-pdf` znowu tworzy PDF dokumentacji.** Chromium 156 z opcją `--virtual-time-budget` kończy się kodem 0 i nie zapisuje pliku, niezależnie od podanego czasu. `scripts/docs-pdf.sh` już jej nie używa; diagramy Mermaid są w PDF także bez niej (5 z 5 wydruków, w tym 2 na jednym rdzeniu). Po błędzie skrypt pokazuje kod i komunikaty przeglądarki, które wcześniej trafiały do `/dev/null`.

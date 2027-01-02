@@ -10,7 +10,7 @@
 [source]
 git = "https://gitlab.com/e-os/eos-store.git"
 branch = "main"
-rev = "5d7e2c71b3089611a4ac617846c7a774119d4714"
+rev = "1d165fc16f72f139c460154d24d56fd748a4a5e8"
 
 [build]
 template = "custom"

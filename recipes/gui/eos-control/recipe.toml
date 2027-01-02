@@ -4,7 +4,7 @@
 # repos remain, archived). Dev + CI: https://gitlab.com/e-os/eos-control.
 git = "https://gitlab.com/e-os/eos-control.git"
 branch = "main"
-rev = "0f4238ae3c94025fac1ab328d10affc42b4b1efd"
+rev = "fc64086035488d056a230d4e2ee74fa47ff447cc"
 
 [build]
 template = "custom"

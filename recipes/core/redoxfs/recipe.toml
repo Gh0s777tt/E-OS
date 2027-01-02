@@ -13,7 +13,9 @@ branch = "master"
 #   the disk cache is flushed before and after a header (eos-redoxfs!5), and transactions
 #          share a header while mounted (eos-redoxfs!6). Needs a coreutils `shutdown` that
 #          syncs first (eos-coreutils!2), so move both pins together.
-rev = "92ee4be302db27bb4bc5c41e6beb8217de32d860"
+#   the cached pages of a deleted file are dropped before its node id is used again
+#          (eos-redoxfs!7)
+rev = "f45b6ed3e6143cb9a4cde9c4eff172980e680db8"
 
 [build]
 template = "custom"

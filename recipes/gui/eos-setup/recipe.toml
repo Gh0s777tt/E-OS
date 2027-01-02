@@ -3,7 +3,7 @@
 # Replaces `installer-gui` in the image; `redox_installer_tui` stays. ADR-0011.
 git = "https://gitlab.com/E-ForgeDev/eos-setup.git"
 branch = "main"
-rev = "23134d2806cac6c585e68b267820b5efee6593e6"
+rev = "1ef0a04be86b0a64b0fd841d001a60885cca2210"
 
 [build]
 template = "custom"

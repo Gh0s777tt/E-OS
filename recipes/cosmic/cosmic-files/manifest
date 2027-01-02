@@ -1,4 +1,4 @@
-name=COSMIC File Manager
+name=Pliki
 binary=/bin/cosmic-files
 icon=/ui/icons/apps/system-file-manager.png
 author=Jeremy Soller
