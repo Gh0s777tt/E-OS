@@ -3,7 +3,7 @@
 # Dev + CI: https://gitlab.com/e-os/eos-notes (recipes fetch the GitHub mirror).
 git = "https://gitlab.com/e-os/eos-notes.git"
 branch = "main"
-rev = "53a31baf8cefd567a197cfbd339585771d424439"
+rev = "b9905be5a9b4054c6c3dacea41dae4408249b7f0"
 
 [build]
 template = "custom"

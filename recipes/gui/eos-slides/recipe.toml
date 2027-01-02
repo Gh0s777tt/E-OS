@@ -10,7 +10,7 @@
 [source]
 git = "https://gitlab.com/e-os/eos-slides.git"
 branch = "main"
-rev = "4cde52b0767549ac539c157eb512f9ecf2982bd9"
+rev = "00bc93f02d2fb8927624c8c92bf6e1f17887c94f"
 
 [build]
 template = "custom"

@@ -4,7 +4,7 @@
 [source]
 git = "https://gitlab.com/e-os/eos-orbdata.git"
 branch = "master"
-rev = "ab736396cb8597af99d33c9a0d5eacff4a62eee6"
+rev = "f2ff51a81fb4c70fb5f525a169b2dc309e484322"
 
 [build]
 template = "custom"

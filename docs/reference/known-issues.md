@@ -24,6 +24,21 @@ Resolved items are kept below for the record.
 Read from the source, not measured: `eos-power` writes `reboot` to `/scheme/sys/kstop`, and the kernel
 knows `reset`; the installer had the same mistake and got `Invalid argument`. Use `sudo shutdown -r`.
 
+## 🟢 A new file could be overwritten with the contents of a deleted one (FIXED 2027-01-02)
+
+Opening E-OS Guard, closing it and then opening E-OS Notes left `notes.db` with Guard's data in it, and
+Notes did not start again. Measured in QEMU x86_64. RedoxFS kept the pages of a memory-mapped file by
+node id after the last close. SQLite deletes its shared-memory file on close, the next new file gets
+the same id, and its first `fsync` wrote the old pages into it.
+
+**Fix:** the pages of a deleted file are dropped before its id is used again, and `fsync` writes only
+ranges that a program still maps (`eos-redoxfs!7`). With the fix the same steps work, and a saved note
+is there after Notes is closed and opened.
+
+**What remains:** images built before this fix have the fault, and a file it damaged cannot be repaired.
+`eos-installer` and `eos-setup` still use an older `eos-redoxfs` while they copy the system. Not measured on
+aarch64 or on a real computer.
+
 ## 🟢 A power cut could make the disk unbootable, because nothing flushed the drive's cache (FIXED in QEMU 2026-12-29, `R-706`)
 
 RedoxFS writes new blocks first and the header that points to them last. That is safe only if the

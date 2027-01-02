@@ -69,7 +69,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/redoxfs.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/redoxfs"
 pinned_branch = "master"
-pinned_rev    = "92ee4be302db27bb4bc5c41e6beb8217de32d860"
+pinned_rev    = "f45b6ed3e6143cb9a4cde9c4eff172980e680db8"
 
 [[repo]]
 name   = "eos-relibc"
@@ -215,7 +215,7 @@ upstream = "https://gitlab.redox-os.org/redox-os/orbdata.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbdata"
 pinned_branch = "master"
-pinned_rev    = "ab736396cb8597af99d33c9a0d5eacff4a62eee6"
+pinned_rev    = "f2ff51a81fb4c70fb5f525a169b2dc309e484322"
 
 [[repo]]
 name   = "eos-orbital"
@@ -251,29 +251,29 @@ upstream = "https://gitlab.redox-os.org/redox-os/orbutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbutils"
 pinned_branch = "master"
-pinned_rev    = "6a2eb21f62ab4424b4b0d705c6eb5e3aec38570d"
+pinned_rev    = "62455cd422a51b75e1f79e5a85053f3368a63631"
 
 [[repo]]
 name   = "eos-guard"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-guard.git"
+github = "https://github.com/E-ForgeDev/eos-guard.git"
 gitlab = "https://gitlab.com/e-os/eos-guard.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-guard"
 pinned_branch = "main"
-pinned_rev    = "3bcde7d9ab7d449f5703ae5a1c298231728113e6"
+pinned_rev    = "2db767cd051e9acee2c94fe3c1ae3c93facfc661"
 
 [[repo]]
 name   = "eos-notes"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-notes.git"
+github = "https://github.com/E-ForgeDev/eos-notes.git"
 gitlab = "https://gitlab.com/e-os/eos-notes.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-notes"
 pinned_branch = "main"
-pinned_rev    = "53a31baf8cefd567a197cfbd339585771d424439"
+pinned_rev    = "b9905be5a9b4054c6c3dacea41dae4408249b7f0"
 
 [[repo]]
 name   = "eos-ui"
@@ -305,18 +305,18 @@ gitlab = "https://gitlab.com/E-ForgeDev/eos-setup.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-setup"
 pinned_branch = "main"
-pinned_rev    = "23134d2806cac6c585e68b267820b5efee6593e6"
+pinned_rev    = "1ef0a04be86b0a64b0fd841d001a60885cca2210"
 
 [[repo]]
 name   = "eos-control"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-control.git"
+github = "https://github.com/E-ForgeDev/eos-control.git"
 gitlab = "https://gitlab.com/e-os/eos-control.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-control"
 pinned_branch = "main"
-pinned_rev    = "0f4238ae3c94025fac1ab328d10affc42b4b1efd"
+pinned_rev    = "fc64086035488d056a230d4e2ee74fa47ff447cc"
 
 # ── lib ─────────────────────────────────────────────────────────
 [[repo]]
@@ -378,49 +378,49 @@ pinned_in_recipe = false
 name   = "eos-sheets"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-sheets.git"
+github = "https://github.com/E-ForgeDev/eos-sheets.git"
 gitlab = "https://gitlab.com/e-os/eos-sheets.git"
 # Spreadsheet. Created 2026-09-03 (owner decision Q13); E-OS is the primary platform.
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-sheets"
 pinned_branch = "main"
-pinned_rev    = "fdba3b750729e3221c2cd1dc39e33050fb42bf5c"
+pinned_rev    = "484f9e1a86f4ef060ab73e59dc51f34fb790da74"
 
 [[repo]]
 name   = "eos-slides"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-slides.git"
+github = "https://github.com/E-ForgeDev/eos-slides.git"
 gitlab = "https://gitlab.com/e-os/eos-slides.git"
 # Presentations. Created 2026-09-03 (Q13).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-slides"
 pinned_branch = "main"
-pinned_rev    = "4cde52b0767549ac539c157eb512f9ecf2982bd9"
+pinned_rev    = "00bc93f02d2fb8927624c8c92bf6e1f17887c94f"
 
 [[repo]]
 name   = "eos-drive"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-drive.git"
+github = "https://github.com/E-ForgeDev/eos-drive.git"
 gitlab = "https://gitlab.com/e-os/eos-drive.git"
 # Cloud-drive client; the server crate follows the E-Cloud server edition (CS-001).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-drive"
 pinned_branch = "main"
-pinned_rev    = "91832a7993fdd6fa2d765309e66307516c6fb302"
+pinned_rev    = "8dc6e81a1c6543176d223fd9b04f6699803a62e6"
 
 [[repo]]
 name   = "eos-store"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-store.git"
+github = "https://github.com/E-ForgeDev/eos-store.git"
 gitlab = "https://gitlab.com/e-os/eos-store.git"
 # App store client over the signed package index (V2-MS13..15).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-store"
 pinned_branch = "main"
-pinned_rev    = "5d7e2c71b3089611a4ac617846c7a774119d4714"
+pinned_rev    = "1d165fc16f72f139c460154d24d56fd748a4a5e8"
 
 [[repo]]
 name   = "eos-website"
