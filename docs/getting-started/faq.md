@@ -2,7 +2,7 @@
 title: E-OS FAQ
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # ❓ E-OS FAQ
@@ -65,5 +65,5 @@ not for daily/production use yet.
 
 ### Who makes E-OS?
 
-Maintained by **Damian ([@Gh0s777tt](https://github.com/Gh0s777tt))**, building on
+Maintained by **Damian ([@E-ForgeDev](https://github.com/E-ForgeDev))**, building on
 the work of the entire Redox OS community.

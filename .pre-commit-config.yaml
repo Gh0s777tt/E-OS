@@ -340,7 +340,7 @@ repos:
       # read by the gates themselves: ci-integrity.sh checks 6, 7 and 11 all parse them".
       # They do not parse them. Nothing under scripts/ owns a TOML parser at all — checked
       # by grepping the whole directory for `tomllib`, zero hits:
-      #   * check 6  -> eos-source-rules.sh:35, `grep -rl "Gh0s777tt/eos-" recipes/*/*/recipe.toml`
+      #   * check 6  -> eos-source-rules.sh:35, `grep -rl "E-ForgeDev/eos-" recipes/*/*/recipe.toml`
       #   * check 7  -> eos-check-repo-types.py, which imports `re, sys` and splits the
       #                 manifest on the literal string `[[repo]]`
       #   * check 11 -> `sed -n 's/^...name = "\(eos-...\)"...//p' repos.toml`

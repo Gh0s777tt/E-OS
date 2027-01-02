@@ -2,7 +2,7 @@
 title: E-OS Full-Disk Encryption (RedoxFS)
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🔒 E-OS Full-Disk Encryption (RedoxFS)
@@ -36,7 +36,7 @@ The whole chain is in place:
 > (logging it as a generic *"BlockIo error: Required key not available"* and skipping
 > the device), so the caller — which only prompts for a password on `ENOKEY` — saw
 > `ENOENT` and gave up. Fixed by propagating `ENOKEY`/`EKEYREJECTED` from the scan
-> ([`eos-bootloader@083d9fae`](https://github.com/Gh0s777tt/eos-bootloader)); the
+> ([`eos-bootloader@083d9fae`](https://github.com/E-ForgeDev/eos-bootloader)); the
 > BIOS path was already correct. This affected **both** aarch64 and x86_64 under UEFI.
 > **Not an upstream gap:** mainline `redox-os/bootloader` already fixes it (commit
 > `f520862`, via a `seen_enokey` flag) — the E-OS bootloader fork was pinned to a rev

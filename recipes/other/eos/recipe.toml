@@ -34,8 +34,8 @@ echo "  Accounts"
 echo "    - user     root     — the first login makes you set a password (OOBE)."
 echo ""
 echo "  Docs & source"
-echo "    - Handbook:  https://e-os.gitlab.io/e-os/"
-echo "    - Source:    https://gitlab.com/e-os/e-os   (AGPL-3.0; GitHub is a read-only mirror)"
+echo "    - Handbook:  https://e-forgedev.gitlab.io/e-os/"
+echo "    - Source:    https://gitlab.com/E-ForgeDev/e-os   (AGPL-3.0; GitHub is a read-only mirror)"
 echo ""
 WELCOME
 chmod 0755 "${COOKBOOK_STAGE}/usr/bin/eos-welcome"
@@ -112,6 +112,6 @@ chmod 0755 "${COOKBOOK_STAGE}/usr/bin/eos"
 cat > "${COOKBOOK_STAGE}/usr/share/eos/eos-release" <<'RELEASE'
 E-OS 0.2.0 (Identity)
 A hardened AGPL-3.0 downstream of Redox OS.
-https://gitlab.com/e-os/e-os
+https://gitlab.com/E-ForgeDev/e-os
 RELEASE
 '''

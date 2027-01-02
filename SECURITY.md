@@ -2,7 +2,7 @@
 title: Security policy
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Security policy
@@ -13,7 +13,7 @@ owner: Gh0s777tt
 
 Two private channels, both real and monitored:
 
-1. **GitHub Security Advisories** — <https://github.com/Gh0s777tt/E-OS/security/advisories/new>
+1. **GitHub Security Advisories** — <https://github.com/E-ForgeDev/E-OS/security/advisories/new>
    (*Security → Report a vulnerability*). Preferred: it gives a private thread and a CVE path.
 2. **Email** — `dzierzawskii98.dam@gmail.com`
 

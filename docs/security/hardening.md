@@ -2,7 +2,7 @@
 title: E-OS Hardening Guide
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🔧 E-OS Hardening Guide
@@ -41,7 +41,7 @@ work through the checklist below.
    sha256sum -c SHA256SUMS
    ```
    Or **build from source** — E-OS recipes are pinned to the
-   `github.com/Gh0s777tt/eos-*` forks and reproduce all branding from a clean clone.
+   `github.com/E-ForgeDev/eos-*` forks and reproduce all branding from a clean clone.
 
 5. **Minimize the package set.** The desktop image is large. For servers /
    appliances, build a slimmer config (e.g. `CONFIG_NAME=server` or a custom

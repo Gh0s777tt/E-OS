@@ -1,10 +1,10 @@
 [source]
 # E-OS original app #2 — Crimson filesystem integrity monitor (blake3 + SQLite,
 # Slint GUI over the shared eos-ui Orbital backend).
-# Dev + CI: https://gitlab.com/e-os/eos-guard (recipes fetch the GitHub mirror).
-git = "https://gitlab.com/e-os/eos-guard.git"
+# Dev + CI: https://gitlab.com/E-ForgeDev/eos-guard (recipes fetch the GitHub mirror).
+git = "https://gitlab.com/E-ForgeDev/eos-guard.git"
 branch = "main"
-rev = "2db767cd051e9acee2c94fe3c1ae3c93facfc661"
+rev = "858d899653e8dc25c1ab0704665322aa3f01f948"
 
 [build]
 template = "custom"

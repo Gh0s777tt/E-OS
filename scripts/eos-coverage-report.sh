@@ -130,7 +130,7 @@ EOF
 if [ -n "$WRITE" ]; then
   mkdir -p "$(dirname "$WRITE")"
   {
-    printf -- '---\ntitle: Test coverage\nstatus: generated\nlast-reviewed: written by scripts/eos-coverage-report.sh\nowner: Gh0s777tt\n---\n\n'
+    printf -- '---\ntitle: Test coverage\nstatus: generated\nlast-reviewed: written by scripts/eos-coverage-report.sh\nowner: E-ForgeDev\n---\n\n'
     printf '# Test coverage\n\n'
     printf '**Generated — do not edit by hand.** `scripts/eos-coverage-report.sh` writes this file and\n'
     printf 'fails when a gated crate falls under its floor; the floors live in `coverage-floors.toml`,\n'

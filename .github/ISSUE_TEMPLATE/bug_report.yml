@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for reporting! For **security** vulnerabilities, use
-        [private reporting](https://github.com/Gh0s777tt/E-OS/security/advisories/new) instead.
+        [private reporting](https://github.com/E-ForgeDev/E-OS/security/advisories/new) instead.
   - type: checkboxes
     attributes:
       label: Pre-flight

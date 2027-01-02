@@ -1,8 +1,8 @@
 [source]
 # E-OS vendored mirror of redox-os/pkgar (edit freely; sync via scripts/sync-forks.sh).
-git = "https://gitlab.com/e-os/eos-pkgar.git"
+git = "https://gitlab.com/E-ForgeDev/eos-pkgar.git"
 branch = "master"
-rev = "78e644ad5fa8d5eddfc15fed71ea3e93fea71b5e"
+rev = "b9ca7a2cb8b0e42c7c13443d818d885da9908493"
 
 [build]
 template = "cargo"

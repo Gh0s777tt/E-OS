@@ -1,9 +1,9 @@
 [source]
 # E-OS original app — Crimson notes (Slint software renderer + SQLite/WAL).
-# Dev + CI: https://gitlab.com/e-os/eos-notes (recipes fetch the GitHub mirror).
-git = "https://gitlab.com/e-os/eos-notes.git"
+# Dev + CI: https://gitlab.com/E-ForgeDev/eos-notes (recipes fetch the GitHub mirror).
+git = "https://gitlab.com/E-ForgeDev/eos-notes.git"
 branch = "main"
-rev = "b9905be5a9b4054c6c3dacea41dae4408249b7f0"
+rev = "a9ff5ffb5f58b7ed18c55c1a6bc1255b79565155"
 
 [build]
 template = "custom"

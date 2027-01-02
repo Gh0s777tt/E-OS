@@ -2,7 +2,7 @@
 title: Architecture
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Architecture
@@ -199,7 +199,7 @@ graph LR
 ```mermaid
 graph TD
   UP["static.redox-os.org<br/><b>PINNED</b> — key pinned in-tree at keys/upstream-redox-pkg.pub.toml"]:::warn
-  MIR["github.com/Gh0s777tt mirror<br/>22 of 26 recipes fetch from here"]:::warn
+  MIR["github.com/E-ForgeDev mirror<br/>22 of 26 recipes fetch from here"]:::warn
   BLD["build machine<br/>4 private keys live here"]:::warn
   IMGX["signed image + pinned keys"]:::ok
   DEVU["device — user account<br/>25 schemes, no raw IP, <b>no sandbox</b>"]:::warn

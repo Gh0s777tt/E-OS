@@ -8,9 +8,9 @@
 # Pinned to the first commit of the repository, created 2026-09-03 (owner decision Q13).
 
 [source]
-git = "https://gitlab.com/e-os/eos-drive.git"
+git = "https://gitlab.com/E-ForgeDev/eos-drive.git"
 branch = "main"
-rev = "8dc6e81a1c6543176d223fd9b04f6699803a62e6"
+rev = "f0d8c265668e16ea6eeca9cef771ea288f1832a8"
 
 [build]
 template = "custom"

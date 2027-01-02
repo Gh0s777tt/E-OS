@@ -8,9 +8,9 @@
 # Pinned to the first commit of the repository, created 2026-09-03 (owner decision Q13).
 
 [source]
-git = "https://gitlab.com/e-os/eos-sheets.git"
+git = "https://gitlab.com/E-ForgeDev/eos-sheets.git"
 branch = "main"
-rev = "484f9e1a86f4ef060ab73e59dc51f34fb790da74"
+rev = "5d43f8295a21ba1d23dfce87ccdba88309e5f972"
 
 [build]
 template = "custom"

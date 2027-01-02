@@ -23,7 +23,7 @@ TARGET="${1:-x86_64-unknown-redox}"
 ARCH="${TARGET%%-*}"
 REPO="repo/${TARGET}"
 PUB="build/id_ed25519.pub.toml"
-REMOTE="${EOS_PKG_REMOTE:-https://github.com/Gh0s777tt/eos-pkg-${ARCH}.git}"
+REMOTE="${EOS_PKG_REMOTE:-https://github.com/E-ForgeDev/eos-pkg-${ARCH}.git}"
 
 [ -d "$REPO" ] || { echo "error: $REPO not found — run a build first"; exit 1; }
 [ -f "$REPO/repo.toml" ] || { echo "error: $REPO/repo.toml missing"; exit 1; }
@@ -50,7 +50,7 @@ cp "$PUB" "$stage/pkg/"
 {
   echo "# E-OS binary packages -- $TARGET"
   echo
-  echo "Signed .pkgar packages for [E-OS](https://gitlab.com/e-os/e-os), served over GitHub"
+  echo "Signed .pkgar packages for [E-OS](https://gitlab.com/E-ForgeDev/e-os), served over GitHub"
   echo "Pages. **Published by a script; do not commit here by hand** -- every publish replaces"
   echo "this branch with a single orphan commit."
   echo
@@ -74,7 +74,7 @@ cp "$PUB" "$stage/pkg/"
   echo "covered by the signature."
   echo
   echo "This repository is an artefact host. Source, issues and history live in the"
-  echo "[E-OS repository](https://gitlab.com/e-os/e-os)."
+  echo "[E-OS repository](https://gitlab.com/E-ForgeDev/e-os)."
 } > "$stage/README.md"
 
 # R-703: sign the repo.toml MANIFEST (which lists every package's blake3 hash)
@@ -132,7 +132,7 @@ cat > "$stage/index.html" <<HTML
 <p>${n} signed .pkgar packages · build_id ${build_id:-unknown}</p>
 <p>Index: <a href="pkg/${TARGET}/repo.toml">pkg/${TARGET}/repo.toml</a> ·
 Key: <a href="pkg/id_ed25519.pub.toml">pkg/id_ed25519.pub.toml</a> ·
-<a href="https://github.com/Gh0s777tt/E-OS">github.com/Gh0s777tt/E-OS</a></p>
+<a href="https://github.com/E-ForgeDev/E-OS">github.com/E-ForgeDev/E-OS</a></p>
 HTML
 
 git -C "$stage" init -q -b main

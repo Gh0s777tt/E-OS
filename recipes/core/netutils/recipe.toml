@@ -1,8 +1,8 @@
 [source]
 # E-OS vendored mirror of redox-os/netutils (edit freely; sync via scripts/sync-forks.sh).
-git = "https://gitlab.com/e-os/eos-netutils.git"
+git = "https://gitlab.com/E-ForgeDev/eos-netutils.git"
 branch = "master"
-rev = "d3f578488802717318fcdb6f01fe4243cf401cff"
+rev = "9e4dabbb7b438db91b453a817035732241e0e0dc"
 
 [build]
 template = "cargo"

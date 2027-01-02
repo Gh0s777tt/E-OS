@@ -2,7 +2,7 @@
 title: Contributing
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Contributing to E-OS
@@ -29,7 +29,7 @@ through it.
 | `shellcheck`, `gitleaks`, `osv-scanner`, `hadolint` | local gates; CI runs the same |
 
 ```bash
-git clone https://gitlab.com/e-os/e-os.git && cd e-os
+git clone https://gitlab.com/E-ForgeDev/e-os.git && cd e-os
 brew install lefthook && lefthook install     # local gates before every push
 bash scripts/eos-build.sh x86_64
 bash scripts/ci-boot-smoke.sh ~/eos-artifacts/eos-x86_64-harddrive.img 300 --arch x86_64

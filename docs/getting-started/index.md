@@ -2,7 +2,7 @@
 title: Getting Started with E-OS
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🚀 Getting Started with E-OS
@@ -28,7 +28,7 @@ Welcome! This guide takes you from zero to a booting E-OS desktop.
 ## 2. Get the source
 
 ```bash
-git clone https://github.com/Gh0s777tt/E-OS.git eos
+git clone https://github.com/E-ForgeDev/E-OS.git eos
 cd eos
 ```
 

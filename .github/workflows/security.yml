@@ -355,7 +355,7 @@ jobs:
       # `zricethezav/gitleaks:latest` image — a strict improvement on the same scan.
       #
       # GITLEAKS_LICENSE is not set and is not needed: gitleaks-action requires a licence
-      # key for repositories owned by a GitHub *organisation*. Gh0s777tt/E-OS is owned by
+      # key for repositories owned by a GitHub *organisation*. E-ForgeDev/E-OS is owned by
       # a user account. If this repo ever moves under an org, this job stops working and
       # that is the reason.
       - name: gitleaks
@@ -370,7 +370,7 @@ jobs:
       # protection), free on public repos, and push protection is the only control in this
       # file's subject area that rejects a secret BEFORE it reaches the remote. Writing a
       # step here that pretended to do it would be a step that scans nothing. Enable it in
-      # the UI on Gh0s777tt/E-OS; gitleaks above stays either way, because it reads a
+      # the UI on E-ForgeDev/E-OS; gitleaks above stays either way, because it reads a
       # config this project maintains and GitHub's scanner does not.
 
   # ────────────────────────────────────────────────────────────────────────────────────

@@ -2,13 +2,13 @@
 title: CI/CD & automation
 status: current
 last-reviewed: 2026-09-01
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # CI/CD & automation
 
-E-OS defines CI in two places. **GitLab** (`gitlab.com/e-os`,
-[`.gitlab-ci.yml`](https://github.com/Gh0s777tt/E-OS/blob/main/.gitlab-ci.yml)) is the
+E-OS defines CI in two places. **GitLab** (`gitlab.com/E-ForgeDev`,
+[`.gitlab-ci.yml`](https://github.com/E-ForgeDev/E-OS/blob/main/.gitlab-ci.yml)) is the
 source of truth and the pipeline that gates merge requests. **GitHub Actions**
 (`.github/workflows/`) runs on the read-only mirror and exists because the GitLab
 pipeline stopped measuring anything on 2026-08-28: every job fails in ~0 s with
@@ -39,15 +39,15 @@ budget and time out). It only picks up on a runner you register.
 
 - **Secrets** — `gitleaks` scans the whole history (`GIT_DEPTH: 0`) on every push.
 - **Supply chain** — `cargo-deny` checks RustSec advisories, licenses, banned/duplicate
-  crates and crate sources ([`deny.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/deny.toml)).
+  crates and crate sources ([`deny.toml`](https://github.com/E-ForgeDev/E-OS/blob/main/deny.toml)).
 - **Format / lint / test** — `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`
-  on the E-OS host tooling, against the shared [`rustfmt.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/rustfmt.toml) / [`clippy.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/clippy.toml).
+  on the E-OS host tooling, against the shared [`rustfmt.toml`](https://github.com/E-ForgeDev/E-OS/blob/main/rustfmt.toml) / [`clippy.toml`](https://github.com/E-ForgeDev/E-OS/blob/main/clippy.toml).
 - **Pins** — `pin-check` fails if any recipe pin drifts from its fork tip (`repos.toml`).
-- **Docs** — `pages` publishes the mdBook to <https://e-os.gitlab.io/e-os/>; `docs-currency`
+- **Docs** — `pages` publishes the mdBook to <https://e-forgedev.gitlab.io/e-os/>; `docs-currency`
   fails an MR that changes code without touching docs (opt-out: put `docs: n/a` in the MR) and
   advises on new public items lacking a doc-comment. `docs-pdf` (self-hosted `eos-heavy`, tags +
   schedules, `allow_failure`) renders the whole manual to a downloadable `eos-docs.pdf` via
-  [`scripts/docs-pdf.sh`](https://github.com/Gh0s777tt/E-OS/blob/main/scripts/docs-pdf.sh)
+  [`scripts/docs-pdf.sh`](https://github.com/E-ForgeDev/E-OS/blob/main/scripts/docs-pdf.sh)
   (mdBook `print.html` → headless Chromium — no fragile PDF plugin). Generate it locally the same way:
   `scripts/docs-pdf.sh`.
 
@@ -112,7 +112,7 @@ The job:
    - checks that every source sits on its pinned revision and every package carries the
      expected key, then exports the disk, the medium with its certificate, and the SBOM;
 3. **boot-smokes** the disk and the medium headlessly with
-   [`scripts/ci-boot-smoke.sh`](https://github.com/Gh0s777tt/E-OS/blob/main/scripts/ci-boot-smoke.sh)
+   [`scripts/ci-boot-smoke.sh`](https://github.com/E-ForgeDev/E-OS/blob/main/scripts/ci-boot-smoke.sh)
    (QEMU `virt`/`cortex-a72`, same invocation as `out/rf08_boot.sh`; asserts the boot
    reaches the login prompt);
 4. installs from the medium onto a blank disk and boots it (`scripts/ci-install-smoke.sh`).
@@ -221,7 +221,7 @@ The shell executor runs as your login user, so it shares your `podman` machine a
 and `git` resolve under the service's minimal environment.
 
 **Shared with the other repositories in the group, 2026-09-03.** The runner was created as a
-*project* runner bound to `e-os/e-os`, and every other repository in the group inherited only the
+*project* runner bound to `E-ForgeDev/e-os`, and every other repository in the group inherited only the
 shared runners — the ones whose minutes are exhausted. The visible symptom was not a red pipeline
 but a stuck one: `eos-website`'s jobs sat at `stuck_pending_no_matching_runners`, because their
 `tags: [eos-heavy]` matched no runner *that project could see*, and its Pages site therefore had
@@ -230,8 +230,8 @@ but a stuck one: `eos-website`'s jobs sat at `stuck_pending_no_matching_runners`
 ```sh
 # The runner is unlocked and run_untagged=false, so enabling it elsewhere is additive:
 # only jobs that ASK for the tag land on this Mac.
-glab api -X POST projects/e-os%2Feos-website/runners -f runner_id=54369740
-glab api projects/e-os%2Feos-website/runners?type=project_type   # -> the runner is listed
+glab api -X POST projects/E-ForgeDev%2Feos-website/runners -f runner_id=54369740
+glab api projects/E-ForgeDev%2Feos-website/runners?type=project_type   # -> the runner is listed
 ```
 
 Enabled for `eos-website`, `eos-support`, `eos-ui` and the seven product repositories
@@ -342,7 +342,7 @@ The job then runs on `main` and skips itself until the variable exists.
 ### 3. Dependency updates — Renovate (replaces Dependabot)
 
 Dependabot's `github-actions` ecosystem was dropped (dead pipeline); Renovate on GitLab
-replaces it. Config is in [`renovate.json`](https://github.com/Gh0s777tt/E-OS/blob/main/renovate.json):
+replaces it. Config is in [`renovate.json`](https://github.com/E-ForgeDev/E-OS/blob/main/renovate.json):
 
 1. Create a GitLab PAT with scope **`api`**; add it as a masked variable `RENOVATE_TOKEN`.
    (A stale/rotated token here makes `renovate` fail with *"Authentication failure"* — the
@@ -384,4 +384,4 @@ include:
 Install [lefthook](https://github.com/evilmartians/lefthook) once (`brew install lefthook`,
 then `lefthook install`). It mirrors the light tier locally: `rustfmt`/`gitleaks` on
 commit, `clippy`/integrity on push, and Conventional-Commits enforcement on the message
-([`lefthook.yml`](https://github.com/Gh0s777tt/E-OS/blob/main/lefthook.yml)).
+([`lefthook.yml`](https://github.com/E-ForgeDev/E-OS/blob/main/lefthook.yml)).

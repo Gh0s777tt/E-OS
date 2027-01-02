@@ -1,7 +1,7 @@
 # E-OS host-tooling CI. Build, test and measure the two Rust manifests, and run the
 # project's own integrity gates.
 #
-# WHY THIS FILE EXISTS AT ALL. GitLab (gitlab.com/e-os/e-os) is the source of truth and
+# WHY THIS FILE EXISTS AT ALL. GitLab (gitlab.com/E-ForgeDev/e-os) is the source of truth and
 # .gitlab-ci.yml is the real pipeline; GitHub is a push-mirror of every branch. Since
 # 2026-08-28 every GitLab job on the shared-runner LIGHT tier has failed in ~0 s with
 # `ci_quota_exceeded` (finding C-7), so `rust-checks`, `coverage` and `integrity` have not

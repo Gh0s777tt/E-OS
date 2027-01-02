@@ -2,7 +2,7 @@
 title: Building E-OS — internals & troubleshooting
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🔧 Building E-OS — internals & troubleshooting

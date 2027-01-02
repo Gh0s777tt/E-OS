@@ -2,7 +2,7 @@
 title: Design: E-OS Desktop Environment — "Crimson" (red/black glassmorphic shell)
 status: current
 last-reviewed: 2026-12-29
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Design: E-OS Desktop Environment — "Crimson" (red/black glassmorphic shell)

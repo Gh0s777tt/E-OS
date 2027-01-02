@@ -2,7 +2,7 @@
 title: eos-power: privileged reboot / shutdown from the GUI
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # eos-power: privileged reboot / shutdown from the GUI

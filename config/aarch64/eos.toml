@@ -151,10 +151,10 @@ VERSION_CODENAME=identity
 ID=eos
 ID_LIKE=redox-os
 ANSI_COLOR="1;31"
-HOME_URL="https://gitlab.com/e-os/e-os"
-DOCUMENTATION_URL="https://e-os.gitlab.io/e-os/"
-SUPPORT_URL="https://gitlab.com/e-os/e-os/-/issues"
-BUG_REPORT_URL="https://gitlab.com/e-os/e-os/-/issues"
+HOME_URL="https://gitlab.com/E-ForgeDev/e-os"
+DOCUMENTATION_URL="https://e-forgedev.gitlab.io/e-os/"
+SUPPORT_URL="https://gitlab.com/E-ForgeDev/e-os/-/issues"
+BUG_REPORT_URL="https://gitlab.com/E-ForgeDev/e-os/-/issues"
 """
 
 # Login banner (/etc/issue) — overrides userutils' default Redox banner.
@@ -170,7 +170,7 @@ data = """
      #####  #####  #####
 
   E-OS 0.2.0 "Identity"  -  a Rust microkernel OS
-  built on Redox * AGPL-3.0 * https://gitlab.com/e-os/e-os
+  built on Redox * AGPL-3.0 * https://gitlab.com/E-ForgeDev/e-os
 
   Accounts:  user  *  root   -   the first login makes you set a password
 
@@ -181,7 +181,7 @@ data = """
 path = "/etc/motd"
 postinstall = true
 data = """
-Welcome to E-OS - forged in Rust.  https://gitlab.com/e-os/e-os
+Welcome to E-OS - forged in Rust.  https://gitlab.com/E-ForgeDev/e-os
 Type  eos-welcome  for a quick start.
 """
 
@@ -197,8 +197,8 @@ Quick start: open a terminal and run  eos-welcome
   - Install to disk:  launch "Installer" from the desktop (optional full-disk
     encryption is offered during install — recommended).
   - Accounts:  user  *  root  — the first login makes you set a password (OOBE).
-  - Handbook:  https://e-os.gitlab.io/e-os/
-  - Source:    https://gitlab.com/e-os/e-os  (AGPL-3.0; GitHub is a read-only mirror)
+  - Handbook:  https://e-forgedev.gitlab.io/e-os/
+  - Source:    https://gitlab.com/E-ForgeDev/e-os  (AGPL-3.0; GitHub is a read-only mirror)
 """
 
 # A starter file for the desktop-icons layer (DE Phase 3): the `desktop`

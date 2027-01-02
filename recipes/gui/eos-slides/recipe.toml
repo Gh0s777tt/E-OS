@@ -8,9 +8,9 @@
 # Pinned to the first commit of the repository, created 2026-09-03 (owner decision Q13).
 
 [source]
-git = "https://gitlab.com/e-os/eos-slides.git"
+git = "https://gitlab.com/E-ForgeDev/eos-slides.git"
 branch = "main"
-rev = "00bc93f02d2fb8927624c8c92bf6e1f17887c94f"
+rev = "e343e8efe38da87f93db86a1ec2e524aeb131643"
 
 [build]
 template = "custom"

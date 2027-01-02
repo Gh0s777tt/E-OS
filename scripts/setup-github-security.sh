@@ -2,8 +2,8 @@
 # E-OS — GitHub repository security configuration, applied and then VERIFIED.
 #
 # Companion to docs/security/github-configuration.md. Read §0 of that page before running
-# this with anything other than --dry-run. Short version: github.com/Gh0s777tt/E-OS is a
-# push-mirror of gitlab.com/e-os/e-os. A branch rule here gates nothing — code arrives by
+# this with anything other than --dry-run. Short version: github.com/E-ForgeDev/E-OS is a
+# push-mirror of gitlab.com/E-ForgeDev/e-os. A branch rule here gates nothing — code arrives by
 # push, never through a pull request — and it can REJECT the mirror push. So this script
 # sets the controls that do real work on a copy of a tree (secret scanning, Dependabot,
 # private vulnerability reporting, the Actions allowlist) and leaves branch rules alone
@@ -31,7 +31,7 @@
 
 set -uo pipefail
 
-REPO="Gh0s777tt/E-OS"
+REPO="E-ForgeDev/E-OS"
 RULESET_NAME="eos-main"
 DRY_RUN=0
 RULESET_MODE="skip"       # skip | evaluate | active
@@ -55,7 +55,7 @@ Usage:
   scripts/setup-github-security.sh [options]
 
 Options:
-  --repo OWNER/REPO      Repository to configure        (default: Gh0s777tt/E-OS)
+  --repo OWNER/REPO      Repository to configure        (default: E-ForgeDev/E-OS)
   --dry-run              Write nothing. Read every setting and report drift.
                          Still exits non-zero if the live config differs — use this
                          as the scheduled check, not just as a preview.

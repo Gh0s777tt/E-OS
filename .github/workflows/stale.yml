@@ -58,7 +58,7 @@ jobs:
     # Forks inherit workflows. Without this guard, anyone who forks E-OS and
     # leaves Actions on gets a bot labelling and closing THEIR issues in this
     # project's voice. The mirror is the only place this should ever run.
-    if: github.repository == 'Gh0s777tt/E-OS'
+    if: github.repository == 'E-ForgeDev/E-OS'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # A job-level block REPLACES the top-level grant rather than adding to it, so
@@ -110,7 +110,7 @@ jobs:
           # renovate.json really does set
           # `vulnerabilityAlerts: { "labels": ["security"] }` — but the only
           # Renovate runner in this tree is .gitlab-ci.yml's `renovate` job, and
-          # it is `RENOVATE_PLATFORM: gitlab` / `RENOVATE_REPOSITORIES: e-os/e-os`
+          # it is `RENOVATE_PLATFORM: gitlab` / `RENOVATE_REPOSITORIES: E-ForgeDev/e-os`
           # and dormant until a RENOVATE_TOKEN exists. Its output would be GitLab
           # merge requests, which never appear as pull requests on this mirror.
           # What opens PRs HERE is Dependabot, and .github/dependabot.yml labels
@@ -218,8 +218,8 @@ jobs:
 
             🔐 If this turns out to be a security issue, it does not belong in a public
             issue at all. Report it privately instead —
-            https://github.com/Gh0s777tt/E-OS/security/advisories/new — see
-            https://github.com/Gh0s777tt/E-OS/blob/main/SECURITY.md
+            https://github.com/E-ForgeDev/E-OS/security/advisories/new — see
+            https://github.com/E-ForgeDev/E-OS/blob/main/SECURITY.md
 
           close-issue-message: |
             Closed as *not planned*: 30 days with the `stale` label and no activity.

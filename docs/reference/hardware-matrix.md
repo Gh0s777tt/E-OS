@@ -2,7 +2,7 @@
 title: E-OS hardware & driver support matrix (x86_64 + aarch64)
 status: current
 last-reviewed: 2026-12-29
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # 🧩 E-OS hardware & driver support matrix (x86_64 + aarch64)

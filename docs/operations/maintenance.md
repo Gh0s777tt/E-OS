@@ -2,7 +2,7 @@
 title: Maintenance & operations
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Maintenance & operations
@@ -14,7 +14,7 @@ overhaul changed, what now happens **automatically**, and what needs **your deci
 
 **GitLab is the source of truth; GitHub is a read-only mirror.**
 
-- Push to **`gitlab.com/e-os`**. A native GitLab **push mirror** replays it to GitHub.
+- Push to **`gitlab.com/E-ForgeDev`**. A native GitLab **push mirror** replays it to GitHub.
 - **Never** dual-push (a manual GitHub push races the mirror and fails it).
 - ⚠️ **The mirror replays pushes, not deletions.** Deleting a branch on GitLab leaves it
   standing on GitHub — measured 2026-08-22 (`U-139`): all nine branches were still there
@@ -23,8 +23,8 @@ overhaul changed, what now happens **automatically**, and what needs **your deci
   correct, because there is no push for the mirror to race.
 - All CI runs on GitLab (GitHub Actions is disabled account-wide).
 - The **30** repos live in the GitLab group **`e-os`** (all public) and mirror to
-  `github.com/Gh0s777tt`. [`repos.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/repos.toml) is the single source of truth
-  for the list; drive everything with [`scripts/eos-repos.sh`](https://github.com/Gh0s777tt/E-OS/blob/main/scripts/eos-repos.sh).
+  `github.com/E-ForgeDev`. [`repos.toml`](https://github.com/E-ForgeDev/E-OS/blob/main/repos.toml) is the single source of truth
+  for the list; drive everything with [`scripts/eos-repos.sh`](https://github.com/E-ForgeDev/E-OS/blob/main/scripts/eos-repos.sh).
 - **Sync state, re-measured 2026-08-22 (`U-139`):** all **30/30** repositories report the
   same SHA on both hosts for their pinned branch — zero drift. Checked with
   `git ls-remote` against both URLs rather than trusting the mirror's status page.
@@ -38,7 +38,7 @@ overhaul changed, what now happens **automatically**, and what needs **your deci
 | **100% audit** | 3 adversarially-verified workflows → **52 findings** (0 critical, 4 high) in [`docs/audit/AUDIT-2026-07-13.md`](../audit/AUDIT-2026-07-13.md). Upstream drift healthy (0–7 commits). |
 | **Package trust chain** | Publisher signs `repo.toml` (hybrid ed25519+ML-DSA, `eos-repo-sign`); the `pkg` client verifies it against a pinned key (R-703, unit-tested). |
 | **READMEs** | Main README audited + hosting note; consistent README on all 24 related repos. |
-| **Docs** | mdBook completed, live at **<https://e-os.gitlab.io/e-os/>** (GitLab Pages), `ecosystem.md` generated from `repos.toml`, Mermaid diagrams. |
+| **Docs** | mdBook completed, live at **<https://e-forgedev.gitlab.io/e-os/>** (GitLab Pages), `ecosystem.md` generated from `repos.toml`, Mermaid diagrams. |
 | **CI/CD** | Two-tier GitLab CI (light on shared runners, heavy on self-hosted), cargo-deny, Renovate, semantic-release, lefthook hooks. Pipeline **green**. |
 
 ### Notable fixes shipped
@@ -108,7 +108,7 @@ Full click-by-click is in [`docs/operations/ci.md`](ci.md).
 ## Known open work (tracked, not yet done)
 
 From the audit and the security track — see the [audit report](../audit/AUDIT-2026-07-13.md)
-and [`ROADMAP.md`](https://github.com/Gh0s777tt/E-OS/blob/main/ROADMAP.md):
+and [`ROADMAP.md`](https://github.com/E-ForgeDev/E-OS/blob/main/ROADMAP.md):
 
 - **C.2 deployment** — pin the `eos-pkgutils` R-703 branch + bake the pinned key (needs your keygen).
 - **Entropy (K-02/06/08)** — emulated aarch64 RNG is weak under emulation; harden `randd`/kernel.

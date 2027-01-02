@@ -2,7 +2,7 @@
 title: Architektura — diagramy i specyfikacje
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Architektura — diagramy i specyfikacje

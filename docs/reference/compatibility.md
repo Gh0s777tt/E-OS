@@ -213,7 +213,7 @@ dla wszystkich pięciu. Zagrożona jest zgodność producenta z konsumentem.
 
 **Rozkład hostów źródłowych** (zmierzony przez `git grep` po gałęziach): na
 `feat/m1-bootable-medium`, `main` i czterech innych gałęziach **26/26 receptur ciąga z
-`github.com/Gh0s777tt`**, czyli z **lustra**, mimo że ADR-0001 ustala GitLab jako źródło
+`github.com/E-ForgeDev`**, czyli z **lustra**, mimo że ADR-0001 ustala GitLab jako źródło
 prawdy. Jedyna gałąź, gdzie jest odwrotnie (26/26 z `gitlab.com/e-os`), to
 `fix/p0-audit-findings` — patrz §8.
 
@@ -426,7 +426,7 @@ Ten plik przychodzi z `fix/p0-audit-findings` jako nowa kontrola 12.
 Wszystko poniżej to **różnice zmierzone przez `git diff main..<gałąź>`** na plikach przypięć.
 Skutki oznaczone `[PROGNOZA]` wynikają z odczytu kodu bramek, nie z przebiegu po scaleniu.
 
-### 8.1 `e-os/e-os` !3 — `fix/p0-audit-findings`
+### 8.1 `E-ForgeDev/e-os` !3 — `fix/p0-audit-findings`
 
 Największy ruch w macierzy. **38 plików w zakresie przypięć** — i ta liczba jest sumą,
 nie odczytem z jednego `--stat`: `git diff --name-only main..fix/p0-audit-findings --
@@ -434,9 +434,9 @@ nie odczytem z jednego `--stat`: `git diff --name-only main..fix/p0-audit-findin
 
 | Zmiana | Dowód | Skutek dla tej macierzy |
 |---|---|---|
-| **26/26 receptur przełączonych z `github.com/Gh0s777tt` na `gitlab.com/e-os`** | `git diff main..fix/p0-audit-findings -- recipes/` | §4 „rozkład hostów" odwraca się: build przestaje zależeć od lustra, zaczyna od źródła prawdy (ADR-0001) |
+| **26/26 receptur przełączonych z `github.com/E-ForgeDev` na `gitlab.com/e-os`** | `git diff main..fix/p0-audit-findings -- recipes/` | §4 „rozkład hostów" odwraca się: build przestaje zależeć od lustra, zaczyna od źródła prawdy (ADR-0001) |
 | `Cargo.toml:46` + `Cargo.lock:860` też na GitLaba | oba pliki, `git show` | rozjazd z §6.1 **zamknięty po obu stronach naraz** — to jest właśnie ta naprawa |
-| `eos-source-rules.sh` uczy się drugiego hosta | linia 41 — `grep -rlE` z alternatywą na oba hosty | **bez tej zmiany kontrola 6 by pękła**: stary `grep` szukał tylko `Gh0s777tt/eos-`, nie znalazłby nic i skrypt wyszedłby z `found no E-OS-forked recipes — that is itself wrong` |
+| `eos-source-rules.sh` uczy się drugiego hosta | linia 41 — `grep -rlE` z alternatywą na oba hosty | **bez tej zmiany kontrola 6 by pękła**: stary `grep` szukał tylko `E-ForgeDev/eos-`, nie znalazłby nic i skrypt wyszedłby z `found no E-OS-forked recipes — that is itself wrong` |
 | nowa kontrola 12 w `ci-integrity.sh` | `+15` linii, woła `eos-check-tar-pins.py` | zdejmuje `SKIPPED` z §7 — etap `tar-pins` dostaje wreszcie skrypt |
 | allowlista gitleaks dla dwóch kluczy publicznych | `.gitleaks.toml`, linie 41 i 50 | gitleaks przestaje padać (`C-19`). **Zmierzone, nie prognozowane**: skan tej samej historii z tą konfiguracją → `no leaks found` — §7 |
 | `recipes/libs/mpc` dostaje `blake3` na tarballu | `+14` linii do **istniejącego** pliku (`git ls-tree main -- recipes/libs/mpc/` zwraca blob; na `main` plik ma 18 linii) | zamyka jedyną dziurę w powierzchni 6 z §1 — potwierdzone przebiegiem: skrypt kontroli 12 na bieżącym drzewie wypisuje `BAD: 1 recipe(s) … mpc` i wychodzi z 1. `mpc` jest zależnością `gcc13`, czyli kompilatora krzyżowego produkującego każdą binarkę E-OS |
@@ -447,7 +447,7 @@ nie odczytem z jednego `--stat`: `git diff --name-only main..fix/p0-audit-findin
 > względem lustra. Dopóki lustro nadąża, wynik jest ten sam; lustra **nie mają
 > automatycznej synchronizacji**. `[PROGNOZA]` — nie da się tego sprawdzić przed scaleniem.
 
-### 8.2 `e-os/e-os` !4 — `chore/security-hardening`
+### 8.2 `E-ForgeDev/e-os` !4 — `chore/security-hardening`
 
 | Zmiana | Dowód | Skutek |
 |---|---|---|
@@ -462,7 +462,7 @@ linie, ale ten sam plik. **Kolejność ma znaczenie i nie da się jej odgadnąć
 trzeba przepuścić `cargo metadata --locked` (§6.1), bo scalony `Cargo.lock` może nie zgadzać
 się z żadnym z dwóch `Cargo.toml`. `[PROGNOZA]`
 
-### 8.3 `e-os/e-os` !2 — `chore/repo-restructure`
+### 8.3 `E-ForgeDev/e-os` !2 — `chore/repo-restructure`
 
 | Zmiana | Dowód | Skutek |
 |---|---|---|
@@ -490,7 +490,7 @@ się z żadnym z dwóch `Cargo.toml`. `[PROGNOZA]`
 > → `7`. Sześć z nich kończy się na `building.md`; siódma to `cicada`, gdzie przepisana ścieżka
 > to `docs/getting-started/install.md`.
 
-### 8.4 `e-os/e-os` !1 — `chore/docs-rebuild`
+### 8.4 `E-ForgeDev/e-os` !1 — `chore/docs-rebuild`
 
 `git diff --stat main..chore/docs-rebuild` na plikach przypięć jest **pusty**. Zero wpływu
 na tę macierz.

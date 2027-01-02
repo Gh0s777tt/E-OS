@@ -8,9 +8,9 @@
 # Pinned to the first commit of the repository, created 2026-09-03 (owner decision Q13).
 
 [source]
-git = "https://gitlab.com/e-os/eos-store.git"
+git = "https://gitlab.com/E-ForgeDev/eos-store.git"
 branch = "main"
-rev = "1d165fc16f72f139c460154d24d56fd748a4a5e8"
+rev = "4e63548b5e2ca3c45ffec4b0d9ec2c9f9b49dc43"
 
 [build]
 template = "custom"

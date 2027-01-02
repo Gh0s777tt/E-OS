@@ -2,7 +2,7 @@
 title: A visual tour of E-OS
 status: current
 last-reviewed: 2026-12-29
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # A visual tour of E-OS

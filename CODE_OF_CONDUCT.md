@@ -2,7 +2,7 @@
 title: Code of Conduct
 status: current
 last-reviewed: 2026-08-30
-owner: Gh0s777tt
+owner: E-ForgeDev
 ---
 
 # Contributor Covenant Code of Conduct

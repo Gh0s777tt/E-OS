@@ -9,7 +9,7 @@
 # Regenerate pins after any fork bump; `eos-repos.sh pins` verifies rev == fork tip.
 
 [meta]
-github_owner = "Gh0s777tt"       # GitHub = read-only mirror (owner namespace)
+github_owner = "E-ForgeDev"       # GitHub = read-only mirror (owner namespace)
 gitlab_owner = "e-os"            # GitLab = source of truth, group e-os (dev + CI)
 generated    = "2026-07-17"
 
@@ -18,8 +18,8 @@ generated    = "2026-07-17"
 name   = "E-OS"
 role   = "meta"
 type   = "A"
-github = "https://github.com/Gh0s777tt/E-OS.git"
-gitlab = "https://gitlab.com/e-os/e-os.git"
+github = "https://github.com/E-ForgeDev/E-OS.git"
+gitlab = "https://gitlab.com/E-ForgeDev/e-os.git"
 pinned_in_recipe = false
 
 # ── core-critical ───────────────────────────────────────────────
@@ -28,19 +28,19 @@ name   = "eos-base"
 role   = "core-critical"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-base.git"
-gitlab = "https://gitlab.com/e-os/eos-base.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-base.git"
 upstream = "https://gitlab.redox-os.org/redox-os/base.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/base"
 pinned_branch = "eos-july"
-pinned_rev    = "674c6fe80525a0b96a877e216eef9b6fb57432cb"
+pinned_rev    = "5193d9dd93322fcac024fb2c8287f3a532cb22d6"
 
 [[repo]]
 name   = "eos-bootloader"
 role   = "core-critical"
 type   = "C"
 github = "https://github.com/Gh0s777tt/eos-bootloader.git"
-gitlab = "https://gitlab.com/e-os/eos-bootloader.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-bootloader.git"
 upstream = "https://gitlab.redox-os.org/redox-os/bootloader.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/bootloader"
@@ -52,36 +52,36 @@ name   = "eos-kernel"
 role   = "core-critical"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-kernel.git"
-gitlab = "https://gitlab.com/e-os/eos-kernel.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-kernel.git"
 upstream = "https://gitlab.redox-os.org/redox-os/kernel.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/kernel"
 pinned_branch = "eos-july"
-pinned_rev    = "8f037f29f0cd87d9bca2772fcd5187aa49fc99b1"
+pinned_rev    = "7ae6c294fed8c594cfd6532a16cd556864c23800"
 
 [[repo]]
 name   = "eos-redoxfs"
 role   = "core-critical"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-redoxfs.git"
-gitlab = "https://gitlab.com/e-os/eos-redoxfs.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-redoxfs.git"
 upstream = "https://gitlab.redox-os.org/redox-os/redoxfs.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/redoxfs"
 pinned_branch = "master"
-pinned_rev    = "f45b6ed3e6143cb9a4cde9c4eff172980e680db8"
+pinned_rev    = "9383eb80bff0eabce59824fd4f8dc08a0ceeef95"
 
 [[repo]]
 name   = "eos-relibc"
 role   = "core-critical"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-relibc.git"
-gitlab = "https://gitlab.com/e-os/eos-relibc.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-relibc.git"
 upstream = "https://gitlab.redox-os.org/redox-os/relibc.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/relibc"
 pinned_branch = "eos-july"
-pinned_rev    = "e8beeacb0f0ac7d0ebc22087dc323f7faec07a12"
+pinned_rev    = "96d55c76726f338982960fa52861722cb4d1271d"
 
 # ── core ────────────────────────────────────────────────────────
 [[repo]]
@@ -89,31 +89,31 @@ name   = "eos-coreutils"
 role   = "core"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-coreutils.git"
-gitlab = "https://gitlab.com/e-os/eos-coreutils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-coreutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/coreutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/coreutils"
 pinned_branch = "master"
-pinned_rev    = "097d9768fae2f149a6c0a53cd2fd67a66eac1cc8"
+pinned_rev    = "cb8cc281f690e8269e129f2e001ec51805698a2a"
 
 [[repo]]
 name   = "eos-extrautils"
 role   = "core"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-extrautils.git"
-gitlab = "https://gitlab.com/e-os/eos-extrautils.git"
+github = "https://github.com/E-ForgeDev/eos-extrautils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-extrautils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/extrautils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/extrautils"
 pinned_branch = "master"
-pinned_rev    = "afbac08e38e87102e06e0f0b90668e29cf72bf6f"
+pinned_rev    = "af5edc92ccfa36bb22e5359055408a97d0927414"
 
 [[repo]]
 name   = "eos-installer"
 role   = "core"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-installer.git"
-gitlab = "https://gitlab.com/e-os/eos-installer.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-installer.git"
 upstream = "https://gitlab.redox-os.org/redox-os/installer.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/installer"
@@ -124,163 +124,163 @@ pinned_rev    = "c2df750f07a3efcd18a992b180593f46558c9c1f"
 name   = "eos-ion"
 role   = "core"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-ion.git"
-gitlab = "https://gitlab.com/e-os/eos-ion.git"
+github = "https://github.com/E-ForgeDev/eos-ion.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-ion.git"
 upstream = "https://gitlab.redox-os.org/redox-os/ion.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/ion"
 pinned_branch = "master"
-pinned_rev    = "1da444c86705289a40a0bed4c33b9565d1d2f8a1"
+pinned_rev    = "f1049496badc8655cdcbf037312e120eac2159c7"
 
 [[repo]]
 name   = "eos-netdb"
 role   = "core"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-netdb.git"
-gitlab = "https://gitlab.com/e-os/eos-netdb.git"
+github = "https://github.com/E-ForgeDev/eos-netdb.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-netdb.git"
 upstream = "https://gitlab.redox-os.org/redox-os/netdb.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/netdb"
 pinned_branch = "master"
-pinned_rev    = "8977054ec602f5dfc366272d82f81f21fcbe0ee9"
+pinned_rev    = "9b867b306a073bcdb0f6a9b1495a4f862c8d568f"
 
 [[repo]]
 name   = "eos-netutils"
 role   = "core"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-netutils.git"
-gitlab = "https://gitlab.com/e-os/eos-netutils.git"
+github = "https://github.com/E-ForgeDev/eos-netutils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-netutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/netutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/netutils"
 pinned_branch = "master"
-pinned_rev    = "d3f578488802717318fcdb6f01fe4243cf401cff"
+pinned_rev    = "9e4dabbb7b438db91b453a817035732241e0e0dc"
 
 [[repo]]
 name   = "eos-pkgar"
 role   = "core"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-pkgar.git"
-gitlab = "https://gitlab.com/e-os/eos-pkgar.git"
+github = "https://github.com/E-ForgeDev/eos-pkgar.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-pkgar.git"
 upstream = "https://gitlab.redox-os.org/redox-os/pkgar.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/pkgar"
 pinned_branch = "master"
-pinned_rev    = "78e644ad5fa8d5eddfc15fed71ea3e93fea71b5e"
+pinned_rev    = "b9ca7a2cb8b0e42c7c13443d818d885da9908493"
 
 [[repo]]
 name   = "eos-pkgutils"
 role   = "core"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-pkgutils.git"
-gitlab = "https://gitlab.com/e-os/eos-pkgutils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-pkgutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/pkgutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/pkgutils"
 pinned_branch = "eos"
-pinned_rev    = "526ef9dd18ceb05b06caaff7d9fd1a245f03dce1"
+pinned_rev    = "19a731b22d1df5edb83e4102112aa0a660dcdf9b"
 
 [[repo]]
 name   = "eos-userutils"
 role   = "core"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-userutils.git"
-gitlab = "https://gitlab.com/e-os/eos-userutils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-userutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/userutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/core/userutils"
 pinned_branch = "eos-july"
-pinned_rev    = "fb41704e91994e772c399d422473c24dcde1b26e"
+pinned_rev    = "373fcfa8267a210a8a18a4cf76e1d8b8514c8bc8"
 
 # ── gui ─────────────────────────────────────────────────────────
 [[repo]]
 name   = "eos-orbclient"
 role   = "gui"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-orbclient.git"
-gitlab = "https://gitlab.com/e-os/eos-orbclient.git"
+github = "https://github.com/E-ForgeDev/eos-orbclient.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-orbclient.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbclient.git"
 pinned_in_recipe = true
 recipe        = "recipes/demos/orbclient"
 pinned_branch = "master"
-pinned_rev    = "be1d51efce7efdce171e82d1f5fcaf7709cea6d3"
+pinned_rev    = "eb2cd8866aa5d7faaf0b2ec76c2339ebc67a6709"
 
 [[repo]]
 name   = "eos-orbdata"
 role   = "gui"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-orbdata.git"
-gitlab = "https://gitlab.com/e-os/eos-orbdata.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-orbdata.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbdata.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbdata"
 pinned_branch = "master"
-pinned_rev    = "f2ff51a81fb4c70fb5f525a169b2dc309e484322"
+pinned_rev    = "398358775787ef9a4cd18b8a34bd6fe61a91746a"
 
 [[repo]]
 name   = "eos-orbital"
 role   = "gui"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-orbital.git"
-gitlab = "https://gitlab.com/e-os/eos-orbital.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-orbital.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbital.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbital"
 pinned_branch = "master"
-pinned_rev    = "63969d327b73c483bb4dd49328a1b3486f238b4d"
+pinned_rev    = "4b80ef98f3a1615f9720f99112cc1569f8a185bb"
 
 [[repo]]
 name   = "eos-orbterm"
 role   = "gui"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-orbterm.git"
-gitlab = "https://gitlab.com/e-os/eos-orbterm.git"
+github = "https://github.com/E-ForgeDev/eos-orbterm.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-orbterm.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbterm.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbterm"
 pinned_branch = "master"
-pinned_rev    = "c2a1026a0ffb24b85ab37543b9f8d228163e8353"
+pinned_rev    = "9eb404bac36127991a4dbd131f0cb0acc6b1b990"
 
 [[repo]]
 name   = "eos-orbutils"
 role   = "gui"
 type   = "C"
 github = "https://github.com/E-ForgeDev/eos-orbutils.git"
-gitlab = "https://gitlab.com/e-os/eos-orbutils.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-orbutils.git"
 upstream = "https://gitlab.redox-os.org/redox-os/orbutils.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/orbutils"
 pinned_branch = "master"
-pinned_rev    = "62455cd422a51b75e1f79e5a85053f3368a63631"
+pinned_rev    = "c56a34083ad6dec3ae44346ab975a3e8c1a57ff6"
 
 [[repo]]
 name   = "eos-guard"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-guard.git"
-gitlab = "https://gitlab.com/e-os/eos-guard.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-guard.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-guard"
 pinned_branch = "main"
-pinned_rev    = "2db767cd051e9acee2c94fe3c1ae3c93facfc661"
+pinned_rev    = "858d899653e8dc25c1ab0704665322aa3f01f948"
 
 [[repo]]
 name   = "eos-notes"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-notes.git"
-gitlab = "https://gitlab.com/e-os/eos-notes.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-notes.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-notes"
 pinned_branch = "main"
-pinned_rev    = "b9905be5a9b4054c6c3dacea41dae4408249b7f0"
+pinned_rev    = "a9ff5ffb5f58b7ed18c55c1a6bc1255b79565155"
 
 [[repo]]
 name   = "eos-ui"
 role   = "lib"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-ui.git"
-gitlab = "https://gitlab.com/e-os/eos-ui.git"
+github = "https://github.com/E-ForgeDev/eos-ui.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-ui.git"
 # Not pinned in a recipe: eos-ui is a git dependency of eos-notes (and future
 # GUI apps), locked by each consumer's Cargo.lock — not a standalone image pkg.
 pinned_in_recipe = false
@@ -289,12 +289,12 @@ pinned_in_recipe = false
 name   = "eos-sysmon"
 role   = "gui"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-sysmon.git"
-gitlab = "https://gitlab.com/e-os/eos-sysmon.git"
+github = "https://github.com/E-ForgeDev/eos-sysmon.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-sysmon.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-sysmon"
 pinned_branch = "main"
-pinned_rev    = "b50f81a8b7fde5c85b2440e673d95b06b47950ac"
+pinned_rev    = "35756e7bc44e040ddb23d1d1f9a2bbdb9cb2c51b"
 
 [[repo]]
 name   = "eos-setup"
@@ -305,72 +305,72 @@ gitlab = "https://gitlab.com/E-ForgeDev/eos-setup.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-setup"
 pinned_branch = "main"
-pinned_rev    = "1ef0a04be86b0a64b0fd841d001a60885cca2210"
+pinned_rev    = "ce2966e3869cdce5e277e488d8ff2d80b1aa8966"
 
 [[repo]]
 name   = "eos-control"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-control.git"
-gitlab = "https://gitlab.com/e-os/eos-control.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-control.git"
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-control"
 pinned_branch = "main"
-pinned_rev    = "fc64086035488d056a230d4e2ee74fa47ff447cc"
+pinned_rev    = "40c95d4ef645d8395e48d741914235536c21fd41"
 
 # ── lib ─────────────────────────────────────────────────────────
 [[repo]]
 name   = "eos-liborbital"
 role   = "lib"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-liborbital.git"
-gitlab = "https://gitlab.com/e-os/eos-liborbital.git"
+github = "https://github.com/E-ForgeDev/eos-liborbital.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-liborbital.git"
 upstream = "https://gitlab.redox-os.org/redox-os/liborbital.git"
 pinned_in_recipe = true
 recipe        = "recipes/libs/liborbital"
 pinned_branch = "master"
-pinned_rev    = "76ba2e79ac16fbd7a37ef622108e6c60f10cebe2"
+pinned_rev    = "38bfce2361c048a2f30e7a6d5ef27b974e656342"
 
 [[repo]]
 name   = "eos-redox-fatfs"
 role   = "lib"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-redox-fatfs.git"
-gitlab = "https://gitlab.com/e-os/eos-redox-fatfs.git"
+github = "https://github.com/E-ForgeDev/eos-redox-fatfs.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-redox-fatfs.git"
 upstream = "https://gitlab.redox-os.org/redox-os/redox-fatfs.git"
 pinned_in_recipe = true
 recipe        = "recipes/libs/redox-fatfs"
 pinned_branch = "master"
-pinned_rev    = "26caa0908977976c424762f10ba4ed2176cba2a3"
+pinned_rev    = "4fcd21a8ed20bff518ace74ff9df23b2319a6b6d"
 
 # ── dev ─────────────────────────────────────────────────────────
 [[repo]]
 name   = "eos-redoxer"
 role   = "dev"
 type   = "B"
-github = "https://github.com/Gh0s777tt/eos-redoxer.git"
-gitlab = "https://gitlab.com/e-os/eos-redoxer.git"
+github = "https://github.com/E-ForgeDev/eos-redoxer.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-redoxer.git"
 upstream = "https://gitlab.redox-os.org/redox-os/redoxer.git"
 pinned_in_recipe = true
 recipe        = "recipes/dev/redoxer"
 pinned_branch = "master"
-pinned_rev    = "974c1482c2b2663873603a052e8df8161cd97da8"
+pinned_rev    = "648f84c21cd2a3415bec8f8df744902642ae13b5"
 
 # ── pkg ─────────────────────────────────────────────────────────
 [[repo]]
 name   = "eos-pkg-aarch64"
 role   = "pkg"
 type   = "D"
-github = "https://github.com/Gh0s777tt/eos-pkg-aarch64.git"
-gitlab = "https://gitlab.com/e-os/eos-pkg-aarch64.git"
+github = "https://github.com/E-ForgeDev/eos-pkg-aarch64.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-pkg-aarch64.git"
 pinned_in_recipe = false
 
 [[repo]]
 name   = "eos-pkg-x86_64"
 role   = "pkg"
 type   = "D"
-github = "https://github.com/Gh0s777tt/eos-pkg-x86_64.git"
-gitlab = "https://gitlab.com/e-os/eos-pkg-x86_64.git"
+github = "https://github.com/E-ForgeDev/eos-pkg-x86_64.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-pkg-x86_64.git"
 pinned_in_recipe = false
 
 # ── added 2026-09-03 (owner decision Q13; §7.5.4 of the roadmap) ──
@@ -379,55 +379,55 @@ name   = "eos-sheets"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-sheets.git"
-gitlab = "https://gitlab.com/e-os/eos-sheets.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-sheets.git"
 # Spreadsheet. Created 2026-09-03 (owner decision Q13); E-OS is the primary platform.
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-sheets"
 pinned_branch = "main"
-pinned_rev    = "484f9e1a86f4ef060ab73e59dc51f34fb790da74"
+pinned_rev    = "5d43f8295a21ba1d23dfce87ccdba88309e5f972"
 
 [[repo]]
 name   = "eos-slides"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-slides.git"
-gitlab = "https://gitlab.com/e-os/eos-slides.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-slides.git"
 # Presentations. Created 2026-09-03 (Q13).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-slides"
 pinned_branch = "main"
-pinned_rev    = "00bc93f02d2fb8927624c8c92bf6e1f17887c94f"
+pinned_rev    = "e343e8efe38da87f93db86a1ec2e524aeb131643"
 
 [[repo]]
 name   = "eos-drive"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-drive.git"
-gitlab = "https://gitlab.com/e-os/eos-drive.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-drive.git"
 # Cloud-drive client; the server crate follows the E-Cloud server edition (CS-001).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-drive"
 pinned_branch = "main"
-pinned_rev    = "8dc6e81a1c6543176d223fd9b04f6699803a62e6"
+pinned_rev    = "f0d8c265668e16ea6eeca9cef771ea288f1832a8"
 
 [[repo]]
 name   = "eos-store"
 role   = "gui"
 type   = "A"
 github = "https://github.com/E-ForgeDev/eos-store.git"
-gitlab = "https://gitlab.com/e-os/eos-store.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-store.git"
 # App store client over the signed package index (V2-MS13..15).
 pinned_in_recipe = true
 recipe        = "recipes/gui/eos-store"
 pinned_branch = "main"
-pinned_rev    = "1d165fc16f72f139c460154d24d56fd748a4a5e8"
+pinned_rev    = "4e63548b5e2ca3c45ffec4b0d9ec2c9f9b49dc43"
 
 [[repo]]
 name   = "eos-website"
 role   = "web"
 type   = "A"
-github = "https://github.com/Gh0s777tt/eos-website.git"
-gitlab = "https://gitlab.com/e-os/eos-website.git"
+github = "https://github.com/E-ForgeDev/eos-website.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-website.git"
 # Project website, static, i18n-first, GitLab Pages (WS-001, WS-005).
 # Not pinned in a recipe: it is not an image package.
 pinned_in_recipe = false
@@ -436,7 +436,7 @@ pinned_in_recipe = false
 name   = "eos-support"
 role   = "support"
 type   = "A"
-gitlab = "https://gitlab.com/e-os/eos-support.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-support.git"
 # Ticket project — issues only, no code, no mirror (tickets are not mirrored).
 # Not pinned in a recipe (WS-009).
 pinned_in_recipe = false
@@ -445,8 +445,8 @@ pinned_in_recipe = false
 name   = "eos-users"
 role   = "core"
 type   = "C"
-github = "https://github.com/Gh0s777tt/eos-users.git"
-gitlab = "https://gitlab.com/e-os/eos-users.git"
+github = "https://github.com/E-ForgeDev/eos-users.git"
+gitlab = "https://gitlab.com/E-ForgeDev/eos-users.git"
 upstream = "https://gitlab.redox-os.org/redox-os/users.git"
 # Fork of the redox_users crate carrying the argon2id default (#27, R-602g).
 # Not pinned in a recipe: consumers take it through [patch.crates-io] by tag.
